@@ -1319,7 +1319,7 @@ ja: {
     }
     var man = Math.floor(v / 10000);
     var rest = v % 10000;
-    if (man) return group(man) + "만" + (rest ? " " + group(rest) : "") + unit;
+    if (man) return group(man) + "만" + (rest ? " " + group(rest) + (withUnit ? "원" : "") : unit);
     return group(v) + (withUnit ? "원" : "");
   }
   /* Others: KRW 449M */
