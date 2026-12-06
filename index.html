@@ -724,11 +724,11 @@ html[dir="rtl"] .vdr .h-lg{max-width:none !important}
 .fx-head .lead{max-width:600px}
 
 .fx-shell{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(30px,3.6vw,54px);margin-top:clamp(6px,1vw,12px)}
-@media(min-width:960px){.fx-shell{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(30px,4vw,72px);align-items:start}}
+@media(min-width:960px){.fx-shell{grid-template-columns:minmax(0,.64fr) minmax(0,1.36fr);gap:clamp(26px,3.4vw,60px);align-items:start}}
 
 /* ---- stage ------------------------------------------------------------ */
 .fx-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;
-  height:clamp(560px,78vh,820px);perspective:1400px}
+  height:clamp(580px,84vh,900px);perspective:1400px}
 .fx-stage::before{content:"";position:absolute;inset:-14% -34% -6% -34%;pointer-events:none;
   background:radial-gradient(ellipse 40% 38% at 50% 44%,rgba(201,183,149,.26),rgba(140,116,80,.09) 48%,transparent 74%)}
 .fx-stage::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -830,11 +830,19 @@ html[dir="rtl"] .vdr .h-lg{max-width:none !important}
 .fx-shell.is-flying .fx-flash{opacity:1;height:46%;transition:opacity .45s ease-out,height .8s cubic-bezier(.16,1,.3,1)}
 
 @media(max-width:959px){
-  .fx-stage{height:clamp(480px,68vh,640px)}
+  .fx-stage{height:clamp(500px,72vh,660px)}
 }
 @media(prefers-reduced-motion:reduce){
   .fx-stage-inner,.fx-inside,.fx-inside-card,.fx-inside-media img{transition:none!important;animation:none!important}
 }
+
+/* RTL: numbers and Latin unit codes keep their own order inside Arabic prose */
+html[dir="rtl"] .fx-num,html[dir="rtl"] .fx-inside-num,html[dir="rtl"] .fx-count b,
+html[dir="rtl"] .fx-fact .v,html[dir="rtl"] .fx-units b,html[dir="rtl"] .fx-units i,
+html[dir="rtl"] .fx-inside-meta{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .fx-num,html[dir="rtl"] .fx-inside-num,html[dir="rtl"] .fx-count{text-align:right}
+html[dir="rtl"] .fx-cap,html[dir="rtl"] .fx-fact,html[dir="rtl"] .fx-units div{text-align:start}
+html[dir="rtl"] .fx-lv{direction:ltr}
 
 </style>
 </head>
