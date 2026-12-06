@@ -2146,7 +2146,7 @@ var FX_DATA = {"levels":[{"id":"20","label":"20F","kind":"res","y":48,"h":46,"un
    Hover or pick a level to read it; click (or Enter) to fly into the real
    interior of that floor and back out again.                                  */
 var FX = (function(){
-  var D = {}, sel = null, inside = false, built = false, hoverLock = 0;
+  var D = {}, sel = null, inside = false, built = false, hoverLock = 0, keepId = null;
   var shell, stage, inner, picker, numVal, useEl, kindEl, countEl, factsEl, featEl;
   var inNum, inUse, inMeta, inFeat, inUnits, inImg, backBtn, closeBtn;
   var FLASH = 0;
@@ -2231,7 +2231,8 @@ var FX = (function(){
   function enter(){
     var lv = byId(sel); if (!lv || inside) return;
     inside = true;
-    hoverLock = Date.now() + 1400;
+    keepId = sel;
+    hoverLock = Date.now() + 1600;
     inImg.src = IMG[lv.img] || IMG.aerial;
     inImg.alt = lv.label + ' · ' + t('fx.u.' + lv.use);
     shell.classList.add('is-flying');
@@ -2244,14 +2245,16 @@ var FX = (function(){
   function exit(){
     if (!inside) return;
     inside = false;
-    hoverLock = Date.now() + 900;   /* the tower reappears under the cursor: do not re-pick a level */
+    hoverLock = Date.now() + 1100;  /* the tower reappears under the cursor: do not re-pick a level */
     shell.classList.remove('is-inside');
     shell.querySelector('.fx-inside').setAttribute('aria-hidden', 'true');
     setTimeout(function(){ shell.classList.remove('is-flying'); }, 420);
     setTimeout(function(){
+      if (keepId && sel !== keepId){ sel = keepId; render(); }
+      keepId = null;
       var g = inner.querySelector('.fx-lv[data-f="' + sel + '"]');
       if (g) g.focus({ preventScroll: true });
-    }, 500);
+    }, 820);
   }
 
   function buildPicker(){
