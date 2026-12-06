@@ -1340,7 +1340,6 @@ ja: {
       var key = el.getAttribute("data-img");
       if (IMG[key] && el.getAttribute("src") !== IMG[key]) {
         el.setAttribute("src", IMG[key]);
-        if (key !== "aerial") { el.setAttribute("loading", "lazy"); }
         el.setAttribute("decoding", "async");
       }
     }
