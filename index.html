@@ -2146,7 +2146,7 @@ var FX_DATA = {"levels":[{"id":"20","label":"20F","kind":"res","y":48,"h":46,"un
    Hover or pick a level to read it; click (or Enter) to fly into the real
    interior of that floor and back out again.                                  */
 var FX = (function(){
-  var D = {}, sel = null, inside = false, built = false, hoverLock = 0, keepId = null;
+  var D = {}, sel = null, inside = false, built = false, hoverLock = 0, keepId = null, armed = true;
   var shell, stage, inner, picker, numVal, useEl, kindEl, countEl, factsEl, featEl;
   var inNum, inUse, inMeta, inFeat, inUnits, inImg, backBtn, closeBtn;
   var FLASH = 0;
@@ -2232,6 +2232,7 @@ var FX = (function(){
     var lv = byId(sel); if (!lv || inside) return;
     inside = true;
     keepId = sel;
+    armed = false;
     hoverLock = Date.now() + 1600;
     inImg.src = IMG[lv.img] || IMG.aerial;
     inImg.alt = lv.label + ' · ' + t('fx.u.' + lv.use);
@@ -2245,7 +2246,8 @@ var FX = (function(){
   function exit(){
     if (!inside) return;
     inside = false;
-    hoverLock = Date.now() + 1100;  /* the tower reappears under the cursor: do not re-pick a level */
+    armed = false;                  /* the tower reappears under a resting cursor: wait for a real move */
+    hoverLock = Date.now() + 900;
     shell.classList.remove('is-inside');
     shell.querySelector('.fx-inside').setAttribute('aria-hidden', 'true');
     setTimeout(function(){ shell.classList.remove('is-flying'); }, 420);
@@ -2303,7 +2305,7 @@ var FX = (function(){
       (function(g){
         var id = g.getAttribute('data-f');
         function pick(){ select(id); }
-        g.addEventListener('mouseenter', function(){ if (!inside && Date.now() > hoverLock) select(id); });
+        g.addEventListener('mouseenter', function(){ if (armed && !inside && Date.now() > hoverLock) select(id); });
         g.addEventListener('focus', function(){ if (!inside) select(id); });
         g.addEventListener('click', function(e){
           e.stopPropagation();
@@ -2323,6 +2325,7 @@ var FX = (function(){
       })(groups[i]);
     }
 
+    document.addEventListener('mousemove', function(){ if (!inside && Date.now() > hoverLock) armed = true; }, { passive: true });
     document.getElementById('fxEnter').addEventListener('click', function(){ enter(); });
     backBtn.addEventListener('click', exit);
     closeBtn.addEventListener('click', exit);
