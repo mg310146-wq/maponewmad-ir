@@ -120,7 +120,7 @@ button{font:inherit;color:inherit}
 .kicker::before{content:"";width:26px;height:1px;background:currentColor;opacity:.5}
 h1{
   font-size:clamp(38px,7.4vw,112px);line-height:.96;letter-spacing:-.035em;
-  font-weight:700;margin-top:26px;max-width:17ch;
+  font-weight:700;margin-top:26px;max-width:17ch;white-space:pre-line;
 }
 body.lang-ko h1,body.lang-cn h1,body.lang-tw h1,body.lang-ja h1{
   letter-spacing:-.015em;line-height:1.08;font-weight:700;max-width:15ch;
@@ -195,17 +195,17 @@ body.lang-ko h2,body.lang-cn h2,body.lang-tw h2,body.lang-ja h2{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
   background:var(--rule);border:1px solid var(--rule);margin-top:clamp(32px,4vw,52px);
 }
-.tier{background:#fff;padding:clamp(22px,2.6vw,38px)}
+.tier{background:#fff;padding:clamp(22px,2.6vw,38px);display:flex;flex-direction:column}
 .tier .tag{font-size:10px;letter-spacing:.2em;color:var(--muted);display:block}
 .tier h3{font-size:clamp(21px,2.2vw,30px);font-weight:650;letter-spacing:-.02em;margin-top:14px}
 .tier .d{font-size:13.5px;line-height:1.68;color:#4c4c46;margin-top:10px}
 .tier .u{
-  display:inline-block;margin-top:16px;font-size:10.5px;letter-spacing:.14em;
+  align-self:flex-start;display:inline-block;margin-top:16px;font-size:10.5px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:5px 10px;
 }
-.price{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;border-top:1px solid var(--ink);padding-top:20px;margin-top:26px}
+.price{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--ink);padding-top:20px;margin-top:auto}
 .price .v{font-size:clamp(18px,2.1vw,27px);font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-.price .c{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.price .c{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .avg{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 
 .conv{
@@ -216,6 +216,7 @@ body.lang-ko h2,body.lang-cn h2,body.lang-tw h2,body.lang-ja h2{
 .conv h4{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .cvt-in{display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--ink);padding:6px 0 8px;margin-top:18px}
 .cvt-in span{font-size:clamp(18px,2vw,24px);font-weight:600}
+.cvt-in .unit{font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--muted)}
 .cvt-in input{
   border:0;outline:none;background:none;width:100%;min-width:0;
   font-size:clamp(22px,2.8vw,34px);font-weight:600;letter-spacing:-.02em;
@@ -288,6 +289,7 @@ body.lang-ko h2,body.lang-cn h2,body.lang-tw h2,body.lang-ja h2{
 .mkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule-dark);margin-top:clamp(32px,4vw,52px);border:1px solid var(--rule-dark)}
 .mkt>div{background:var(--ink);padding:clamp(20px,2.6vw,34px)}
 .mkt .v{font-size:clamp(30px,4.6vw,62px);font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1}
+.mkt .v.long{font-size:clamp(22px,2.6vw,36px);white-space:nowrap}
 .mkt .l{font-size:12px;line-height:1.62;color:var(--muted-dark);margin-top:16px;max-width:30ch}
 .dark .src{font-size:10.5px;color:#7d7d78;margin-top:26px}
 
@@ -515,7 +517,7 @@ footer{background:var(--ink);color:#b9b9b3;padding:clamp(40px,6vw,68px) 0 36px;f
             <div>
               <h4 data-i18n="s2.convTitle">Convert a unit price</h4>
               <div class="cvt-in">
-                <span>₩</span>
+                <span class="unit">KRW</span>
                 <input id="cvt" type="text" inputmode="numeric" value="620,000,000" aria-label="Unit price in Korean won" autocomplete="off">
               </div>
               <div class="cur-tabs" role="group" aria-label="Display currency">
@@ -639,7 +641,7 @@ footer{background:var(--ink);color:#b9b9b3;padding:clamp(40px,6vw,68px) 0 36px;f
           <p class="l" data-i18n="s5.k1l">Seoul officetel rental yield, September 2026 — the highest on record</p>
         </div>
         <div>
-          <div class="v" data-krw="961000">₩961,000</div>
+          <div class="v long" data-krw="961000">₩961,000</div>
           <p class="l" data-i18n="s5.k2l">Average monthly rent that month, up 4.3% in a year</p>
         </div>
         <div>
@@ -863,7 +865,7 @@ ko: {
 "nav.tag":"프라이빗 레지던스 · 서울",
 "nav.enquire":"문의하기",
 "hero.kicker":"서울 · 마포구 · 2025년 준공",
-"hero.h1":"한강 위, 나만의 주소.",
+"hero.h1":"한강 위,\n나만의 주소.",
 "hero.lede":"마포역에서 88미터, 모든 세대가 복층입니다. 개인 매수자에게 호실 단위로 공급합니다. 외국인도 서울 아파트에 적용되는 허가와 실거주 규정 없이 취득할 수 있습니다.",
 "hero.cta1":"분양가 목록 받기",
 "hero.cta2":"외국인도 가능한 이유",
@@ -969,7 +971,7 @@ ko: {
 "nav.tag":"私人住宅 · 首尔",
 "nav.enquire":"咨询",
 "hero.kicker":"首尔 · 麻浦区 · 2025年竣工",
-"hero.h1":"汉江之上的私属地址。",
+"hero.h1":"汉江之上，\n私属地址。",
 "hero.lede":"距麻浦站88米，全户复式。按户面向个人买家出售。外国买家无需遵守目前适用于首尔公寓的许可与实居规定，即可购买。",
 "hero.cta1":"获取价格表",
 "hero.cta2":"外国人为何可以购买",
@@ -1075,7 +1077,7 @@ ko: {
 "nav.tag":"私人住宅 · 首爾",
 "nav.enquire":"洽詢",
 "hero.kicker":"首爾 · 麻浦區 · 2025 年竣工",
-"hero.h1":"漢江之上的私屬地址。",
+"hero.h1":"漢江之上，\n私屬地址。",
 "hero.lede":"距麻浦站 88 公尺，全戶複層。按戶出售給個人買方。外國買方無須遵守目前適用於首爾公寓的許可與實居規定，即可購入。",
 "hero.cta1":"索取價格表",
 "hero.cta2":"外國人為何可以購買",
@@ -1181,7 +1183,7 @@ ja: {
 "nav.tag":"プライベートレジデンス · ソウル",
 "nav.enquire":"お問い合わせ",
 "hero.kicker":"ソウル · 麻浦区 · 2025年竣工",
-"hero.h1":"漢江の上に、私だけの住所。",
+"hero.h1":"漢江の上に、\n私だけの住所。",
 "hero.lede":"麻浦駅から88メートル、全戸がメゾネット。個人の買主へ1戸単位で販売します。外国人も、ソウルのマンションに課される許可と実居住の規制なしに取得できます。",
 "hero.cta1":"価格表を請求する",
 "hero.cta2":"外国人が購入できる理由",
@@ -1400,7 +1402,7 @@ ja: {
     var els = document.querySelectorAll("[data-krw]");
     for (var i = 0; i < els.length; i++) {
       var v = Number(els[i].getAttribute("data-krw"));
-      els[i].textContent = lang === "ko" ? krwKo(v, true) : "₩" + group(v);
+      els[i].textContent = lang === "ko" ? krwKo(v, true) : "KRW " + group(v);
     }
   }
 
