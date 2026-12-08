@@ -848,7 +848,7 @@ html[dir="rtl"] .fx-lv{direction:ltr}
 
 /* ---- inside v2: plan sheet + unit index --------------------------------- */
 .fx-inside{background:#0a0a0b;display:flex;flex-direction:column}
-.fx-shell.is-inside .fx-inside{position:fixed;inset:0;z-index:80}
+.fx-shell.is-inside .fx-inside{position:fixed;inset:0;z-index:980}
 .fx-inside-media{opacity:.5}
 .fx-shell.is-inside .fx-inside-media{z-index:0}
 .fx-inside-veil{background:linear-gradient(180deg,rgba(6,6,7,.72),rgba(6,6,7,.92) 42%,rgba(6,6,7,.97))}
@@ -875,7 +875,7 @@ html[dir="rtl"] .fx-lv{direction:ltr}
 .fx-in-tools .fx-close{position:static;width:34px;height:34px}
 
 .fx-in-body{position:relative;z-index:2;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,352px);
-  gap:clamp(14px,2vw,30px);padding:clamp(14px,2vw,28px);min-height:0;overflow:hidden;width:100%;max-width:1680px;margin:0 auto;
+  grid-template-rows:minmax(0,1fr);gap:clamp(14px,2vw,30px);padding:clamp(14px,2vw,28px);min-height:0;overflow:hidden;width:100%;max-width:1680px;margin:0 auto;
   transform:translateY(14px);opacity:0;transition:transform .8s var(--ease) .14s,opacity .8s var(--ease) .14s}
 .fx-shell.is-inside .fx-in-body{transform:none;opacity:1}
 @media(max-width:899px){
