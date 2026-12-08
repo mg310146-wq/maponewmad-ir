@@ -848,6 +848,7 @@ html[dir="rtl"] .fx-lv{direction:ltr}
 
 /* ---- inside v2: plan sheet + unit index --------------------------------- */
 .fx-inside{background:#0a0a0b;display:flex;flex-direction:column}
+.fx-shell.is-inside .fx-inside{position:fixed;inset:0;z-index:80}
 .fx-inside-media{opacity:.5}
 .fx-shell.is-inside .fx-inside-media{z-index:0}
 .fx-inside-veil{background:linear-gradient(180deg,rgba(6,6,7,.72),rgba(6,6,7,.92) 42%,rgba(6,6,7,.97))}
@@ -873,8 +874,8 @@ html[dir="rtl"] .fx-lv{direction:ltr}
 .fx-zoom-btn[aria-pressed="true"]{background:rgba(201,183,149,.16);border-color:var(--accent);color:var(--accent)}
 .fx-in-tools .fx-close{position:static;width:34px;height:34px}
 
-.fx-in-body{position:relative;z-index:2;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);
-  gap:clamp(14px,2vw,30px);padding:clamp(14px,2vw,28px);min-height:0;overflow:hidden;
+.fx-in-body{position:relative;z-index:2;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,352px);
+  gap:clamp(14px,2vw,30px);padding:clamp(14px,2vw,28px);min-height:0;overflow:hidden;width:100%;max-width:1680px;margin:0 auto;
   transform:translateY(14px);opacity:0;transition:transform .8s var(--ease) .14s,opacity .8s var(--ease) .14s}
 .fx-shell.is-inside .fx-in-body{transform:none;opacity:1}
 @media(max-width:899px){
@@ -887,7 +888,7 @@ html[dir="rtl"] .fx-lv{direction:ltr}
   box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;padding:clamp(14px,2vw,30px)}
 .fx-sheet::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.5),transparent 68%)}
-.fx-plan-img{position:relative;z-index:1;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+.fx-plan-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;
   filter:contrast(1.06) saturate(.35);transition:opacity .4s var(--ease),transform .6s var(--ease)}
 .fx-plan-img[src=""]{opacity:0}
 .fx-room-img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.96) brightness(.95)}
@@ -909,10 +910,10 @@ html[dir="rtl"] .fx-sheet{background:linear-gradient(200deg,#f6f4ef,#eae7e0)}
 /* side index */
 .fx-in-side{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,16px);min-width:0;min-height:0;overflow:auto;padding-inline-end:2px}
 .fx-in-side .fx-inside-feat{padding:0;border:0;min-height:0;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.8);max-width:none}
-.fx-in-specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;border-top:1px solid rgba(255,255,255,.14)}
-.fx-spec{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}
-.fx-spec .k{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45)}
-.fx-spec .v{display:block;margin-top:3px;font-size:12px;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fx-in-specs{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.14)}
+.fx-spec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}
+.fx-spec .k{font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap}
+.fx-spec .v{font-size:12px;color:#fff;font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .fx-in-block{border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
 .fx-in-label{display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:8px}
 .fx-in-label b{color:var(--accent);font-weight:400}
@@ -943,7 +944,7 @@ html[dir="rtl"] .fx-sheet{background:linear-gradient(200deg,#f6f4ef,#eae7e0)}
   .fx-in-tools{margin-inline-start:auto}
   .fx-in-body{padding:12px;gap:12px}
   .fx-sheet{min-height:44vh}
-  .fx-in-specs{grid-template-columns:minmax(0,1fr)}
+  .fx-in-specs{}
   .fx-in-side .fx-units{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
