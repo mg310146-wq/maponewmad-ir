@@ -2488,6 +2488,9 @@ var FX = (function(){
       shell.classList.add('is-inside');
       shell.querySelector('.fx-inside').setAttribute('aria-hidden', 'false');
       backBtn.focus({ preventScroll: true });
+      var bd = shell.querySelector('.fx-in-body'), sd = shell.querySelector('.fx-in-side');
+      if (bd) bd.scrollTop = 0;
+      if (sd) sd.scrollTop = 0;
     }, 620);
   }
   function exit(){
