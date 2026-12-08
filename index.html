@@ -881,7 +881,10 @@ html.fx-open{overflow:hidden}
   transform:translateY(14px);opacity:0;transition:transform .8s var(--ease) .14s,opacity .8s var(--ease) .14s}
 .fx-shell.is-inside .fx-in-body{transform:none;opacity:1}
 @media(max-width:899px){
-  .fx-in-body{grid-template-columns:minmax(0,1fr);overflow:auto}
+  .fx-in-body{grid-template-columns:minmax(0,1fr);overflow:auto;grid-template-rows:none;grid-auto-rows:auto}
+  .fx-in-side{overflow:visible}
+  .fx-sheet{min-height:52vh}
+  .fx-shell.is-zoomed .fx-sheet{min-height:74vh}
 }
 
 /* the drawing sheet */
@@ -916,7 +919,7 @@ html[dir="rtl"] .fx-sheet{background:linear-gradient(200deg,#f6f4ef,#eae7e0)}
 .fx-spec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}
 .fx-spec .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap}
 .fx-spec .v{font-size:12.5px;color:#fff;font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
-.fx-in-block{border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
+.fx-in-block{border-top:1px solid rgba(255,255,255,.14);padding-top:10px;margin-top:2px}
 .fx-in-label{display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:8px}
 .fx-in-label b{color:var(--accent);font-weight:400}
 .fx-in-side .fx-units{max-height:none;overflow:visible;border-top:0;padding-top:0;grid-template-columns:minmax(0,1fr);gap:0}
@@ -945,7 +948,6 @@ html[dir="rtl"] .fx-sheet{background:linear-gradient(200deg,#f6f4ef,#eae7e0)}
   .fx-tabs button{flex:1;text-align:center}
   .fx-in-tools{margin-inline-start:auto}
   .fx-in-body{padding:12px;gap:12px}
-  .fx-sheet{min-height:44vh}
   .fx-in-specs{}
   .fx-in-side .fx-units{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
