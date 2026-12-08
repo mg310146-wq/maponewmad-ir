@@ -880,12 +880,6 @@ html.fx-open{overflow:hidden}
   grid-template-rows:minmax(0,1fr);gap:clamp(14px,2vw,30px);padding:clamp(14px,2vw,28px);min-height:0;overflow:hidden;width:100%;max-width:1680px;margin:0 auto;
   transform:translateY(14px);opacity:0;transition:transform .8s var(--ease) .14s,opacity .8s var(--ease) .14s}
 .fx-shell.is-inside .fx-in-body{transform:none;opacity:1}
-@media(max-width:899px){
-  .fx-in-body{grid-template-columns:minmax(0,1fr);overflow:auto;grid-template-rows:none;grid-auto-rows:auto}
-  .fx-in-side{overflow:visible}
-  .fx-sheet{min-height:52vh}
-  .fx-shell.is-zoomed .fx-sheet{min-height:74vh}
-}
 
 /* the drawing sheet */
 .fx-sheet{margin:0;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;
@@ -950,6 +944,14 @@ html[dir="rtl"] .fx-sheet{background:linear-gradient(200deg,#f6f4ef,#eae7e0)}
   .fx-in-body{padding:12px;gap:12px}
   .fx-in-specs{}
   .fx-in-side .fx-units{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* mobile overrides last so they win over the base rules above */
+@media(max-width:899px){
+  .fx-in-body{grid-template-columns:minmax(0,1fr);overflow:auto;grid-template-rows:none;grid-auto-rows:auto}
+  .fx-in-side{overflow:visible}
+  .fx-sheet{min-height:52vh}
+  .fx-shell.is-zoomed .fx-sheet{min-height:74vh}
 }
 
 .fx-shell.is-room .fx-plan-empty{display:none}
