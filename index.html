@@ -948,10 +948,10 @@ html[dir="rtl"] .fx-sheet{background:linear-gradient(200deg,#f6f4ef,#eae7e0)}
 
 /* mobile overrides last so they win over the base rules above */
 @media(max-width:899px){
-  .fx-in-body{grid-template-columns:minmax(0,1fr);overflow:auto;grid-template-rows:none;grid-auto-rows:auto}
-  .fx-in-side{overflow:visible}
-  .fx-sheet{min-height:52vh}
-  .fx-shell.is-zoomed .fx-sheet{min-height:74vh}
+  .fx-in-body{display:flex;flex-direction:column;overflow:auto;grid-template-rows:none;grid-template-columns:none}
+  .fx-in-side{overflow:visible;flex:0 0 auto}
+  .fx-sheet{flex:0 0 auto;height:52vh}
+  .fx-shell.is-zoomed .fx-sheet{height:74vh}
 }
 
 .fx-shell.is-room .fx-plan-empty{display:none}
