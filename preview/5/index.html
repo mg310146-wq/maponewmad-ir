@@ -55,8 +55,9 @@ h1,h2,h3{font-weight:400;letter-spacing:-.035em;line-height:1.04}
 /* hero */
 .hero{padding:calc(64px + clamp(26px,4vw,52px)) 0 clamp(30px,5vw,70px)}
 .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,64px);align-items:end}
-.hero h1{font-size:clamp(36px,5.6vw,84px);line-height:.98;margin-top:18px}
-.hero h1 em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;color:var(--clay);letter-spacing:-.02em}
+.hero h1{font-size:clamp(36px,5.6vw,84px);line-height:1.04;margin-top:18px}
+.hero h1 em,.accent{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;color:var(--clay);letter-spacing:-.02em}
+.hero h1 .ko{font-family:var(--sans);font-style:normal;font-weight:300;color:var(--clay);letter-spacing:-.04em}
 .hero .lede{margin-top:22px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
 .hero-meta span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--grey)}
@@ -118,7 +119,7 @@ h1,h2,h3{font-weight:400;letter-spacing:-.035em;line-height:1.04}
 .srow{display:flex;align-items:center;gap:6px}
 .srow .fl{font-family:var(--mono);font-size:9.5px;color:var(--grey);width:42px;flex:0 0 42px;text-align:right}
 .srow .cells{display:flex;gap:2px;flex:1}
-.ucell{flex:1 1 0;min-width:20px;height:20px;background:var(--stone-2);border:1px solid transparent;font-family:var(--mono);font-size:8px;color:var(--ink-2);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.ucell{flex:0 0 36px;height:20px;background:var(--stone-2);border:1px solid transparent;font-family:var(--mono);font-size:9px;color:var(--ink-2);display:flex;align-items:center;justify-content:center;transition:all .2s}
 .ucell:hover{border-color:var(--ink);transform:scale(1.08);z-index:2}
 .ucell.res{background:#e2d9c6}
 .ucell.yacht{background:#ccd5d2}
@@ -241,7 +242,7 @@ body.embed .backhub{display:none}
     <div class="hero-grid">
       <div>
         <p class="mono">ARCHITECTURAL STONE · 개인 분양 · 145 UNITS</p>
-        <h1>빛과 평면을<br><em>나란히</em> 놓고 봅니다.</h1>
+        <h1>빛과 평면을<br><span class="ko">나란히</span> 놓고<br>봅니다.</h1>
         <p class="lede">같은 건물, 열세 개의 평면. 전용 25.8㎡의 스튜디오에서 80.0㎡의 투룸까지, 채광과 층수가 어떻게 달라지는지 한 화면에서 비교하십시오. 모든 세대는 복층입니다.</p>
         <div class="hero-meta">
           <span>주소 <b>마포대로 26</b></span>
@@ -393,7 +394,7 @@ body.embed .backhub{display:none}
       <div class="enq">
         <div>
           <p class="mono">04 / ENQUIRY</p>
-          <h2 style="margin-top:14px">평면과 <em>실제</em>를<br>같이 확인하십시오.</h2>
+          <h2 style="margin-top:14px">평면과 <span class="ko" style="color:var(--clay);font-weight:300">실제</span>를<br>같이 확인하십시오.</h2>
           <p class="lede" style="margin-top:16px">현장 방문 또는 화상으로 호실을 안내합니다. 분양가 목록, 12종 평면도, 임대 조건을 비공개로 보내 드립니다.</p>
           <a class="mail" id="enqMail" href="#">ir@maponewmad.com</a>
         </div>
@@ -464,10 +465,9 @@ body.embed .backhub{display:none}
   }
   function noteFor(ty){
     var t = N.types[ty];
-    var seg = t.seg.join("/");
-    if (seg.indexOf("Co-living") > -1) return "별도 출입구를 둔 코리빙 층. 장기 체류와 서비스드 임대에 맞춘 규모입니다.";
+    if (t.exMax <= 32) return "한 사람이 쓰기 좋은 컴팩트 복층. 코리빙 층에 놓여 단기 체류와 임대 회전에 유리합니다.";
     if (t.exMax >= 74) return "강변을 향한 와이드 테라스가 붙는 대형 타입. 조망을 기준으로 고르는 평면입니다.";
-    if (t.exMax <= 40) return "한 사람이 쓰기 좋은 컴팩트 복층. 단기 체류와 임대 회전에 유리합니다.";
+    if (t.exMax <= 41) return "복층 상부를 침실로 쓰는 소형 타입. 주거와 코리빙 양쪽에 걸쳐 있습니다.";
     return "복층 상부를 침실로 쓰는 표준형. 홀수 층 일부에 테라스가 붙습니다.";
   }
   function themeOf(ty){
@@ -548,7 +548,7 @@ body.embed .backhub{display:none}
           var cls = u.seg === "Residential" ? (u.th === "Yacht" ? "yacht" : "res")
             : u.seg === "Co-living" ? "col" : u.seg === "Retail" ? "ret" : "off";
           var i = N.units.indexOf(u);
-          return '<button class="ucell ' + cls + (u.st ? " lease" : "") + '" data-i="' + i + '" title="' + u.u + '호 · ' + u.ty + ' · ' + N.won(u.p) + '원">' + u.ty + '</button>';
+          return '<button class="ucell ' + cls + (u.st ? " lease" : "") + '" data-i="' + i + '" title="' + u.u + '호 · ' + u.ty + ' · ' + N.won(u.p) + '원">' + (u.ty === "Retail" ? "R" : u.ty === "Office" ? "O" : u.ty) + '</button>';
         }).join("")
       + '</div><span class="sum">' + (us.length || "—") + '</span></div>';
   }).join("");

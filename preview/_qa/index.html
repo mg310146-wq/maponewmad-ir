@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA · 미리보기 검수</title>
+<style>
+  html,body{margin:0;padding:0;background:#222;overflow:hidden;font-family:ui-monospace,Menlo,monospace}
+  iframe{position:absolute;left:0;top:0;border:0;background:#fff;display:block}
+  #panel{position:absolute;top:8px;left:10px;color:#ddd;font-size:12px;line-height:1.5;white-space:pre;z-index:5}
+  #panel b{color:#7fe08a}
+  #panel .bad{color:#ff8a8a}
+</style>
+</head>
+<body>
+<iframe id="f"></iframe>
+<div id="panel">loading…</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var u = q.get("u") || "1";
+  var w = Number(q.get("w") || 1440);
+  var h = Number(q.get("h") || 900);
+  var frame = document.getElementById("f");
+  var panel = document.getElementById("panel");
+  panel.style.left = (w + 14) + "px";
+  frame.style.width = w + "px";
+  frame.style.height = h + "px";
+  document.body.style.width = (w + 400) + "px";
+  document.body.style.height = h + 20 + "px";
+  frame.src = "../" + u + "/index.html?embed=1";
+
+  var FORBID = ["루프탑 수영장", "discount", "할인", "원 공급가액", "정가", "VAT", "부가세"];
+
+  frame.addEventListener("load", function(){
+    setTimeout(run, 700);
+  });
+
+  function run(){
+    var d;
+    try { d = frame.contentDocument; } catch(e){ panel.textContent = "cross-origin"; return; }
+    var win = frame.contentWindow;
+    var de = d.documentElement;
+    var out = [];
+    var htmlW = de.scrollWidth, htmlH = de.scrollHeight, cliW = de.clientWidth;
+
+    /* horizontal overflow on the root */
+    var over = htmlW - cliW;
+    out.push((over > 1 ? "BAD " : "OK  ") + "h-scroll root: scrollW " + htmlW + " vs clientW " + cliW);
+
+    /* offending elements */
+    var off = [];
+    var all = d.querySelectorAll("body *");
+    for (var i = 0; i < all.length; i++){
+      var el = all[i], r = el.getBoundingClientRect();
+      if (r.width > 0 && (r.right > cliW + 1.5 || r.left < -1.5)){
+        var st = win.getComputedStyle(el);
+        if (st.position === "fixed" && (el.classList.contains("backhub"))) continue;
+        off.push(el.tagName.toLowerCase() + "." + (el.className && el.className.toString().split(" ")[0] || "") + " [" + Math.round(r.left) + ".." + Math.round(r.right) + "]");
+        if (off.length > 6) break;
+      }
+    }
+    out.push((off.length ? "BAD " : "OK  ") + "offscreen: " + (off.join(" | ") || "none"));
+
+    /* images */
+    var imgs = [].slice.call(d.querySelectorAll("img"));
+    var broken = imgs.filter(function(im){ return !im.complete || im.naturalWidth === 0; });
+    out.push((broken.length ? "BAD " : "OK  ") + "images: " + imgs.length + " total, broken " + broken.length +
+      (broken.length ? " → " + broken.map(function(b){ return b.getAttribute("src"); }).join(",") : ""));
+
+    /* forbidden text */
+    var text = d.body.innerText || "";
+    var hits = FORBID.filter(function(f){ return text.indexOf(f) > -1; });
+    out.push((hits.length ? "BAD " : "OK  ") + "forbidden: " + (hits.join(",") || "0 hits"));
+
+    /* undefined / NaN leaks */
+    var leaks = (text.match(/undefined|NaN/g) || []).length;
+    out.push((leaks ? "BAD " : "OK  ") + "text leaks: " + leaks);
+
+    /* data + rendering */
+    var unitBtns = d.querySelectorAll("[data-i]").length;
+    var nm = win.NM && win.NM.units ? win.NM.units.length : 0;
+    out.push((nm === 145 ? "OK  " : "BAD ") + "data units: " + nm + " · rendered nodes: " + unitBtns);
+
+    /* main landmarks */
+    var heads = d.querySelectorAll("h1").length, secs = d.querySelectorAll("section").length;
+    out.push("INFO h1 " + heads + " · sections " + secs + " · docH " + htmlH);
+
+    panel.innerHTML = "<b>" + u + "안</b> " + w + "×" + h + "\n" + out.join("\n");
+    window.__qa = {u:u, w:w, h:h, results: out};
+  }
+})();
+</script>
+</body>
+</html>

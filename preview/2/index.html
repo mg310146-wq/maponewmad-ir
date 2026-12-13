@@ -76,8 +76,10 @@ h1,h2,h3{font-weight:400;letter-spacing:-.03em;line-height:1.06}
   position:relative;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;
   padding:7px 10px;background:rgba(237,237,234,.035);border:1px solid transparent;
   transition:background .28s var(--ease),border-color .28s,transform .28s;
-  text-align:left;
+  text-align:left;overflow:hidden;
 }
+.band>*{position:relative;z-index:1}
+.band .fill{position:absolute;left:0;top:0;bottom:0;z-index:0;background:linear-gradient(90deg,rgba(217,160,91,.2),rgba(217,160,91,.04));transition:width .5s var(--ease)}
 .band .fl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-2)}
 .band .use{font-size:10.5px;letter-spacing:.06em;color:var(--dim);display:flex;align-items:center;gap:8px}
 .band .use i{width:5px;height:5px;display:block;background:rgba(237,237,234,.4)}
@@ -138,6 +140,7 @@ body[data-time="night"] .view-sun{background:radial-gradient(circle at 38% 34%,#
 
 /* floor panel under explorer */
 .floorbar{margin-top:clamp(26px,4vw,44px);border-top:1px solid var(--line);padding-top:clamp(18px,2.4vw,28px)}
+#floorResults{margin-top:clamp(30px,4vw,54px);border-top:1px solid var(--line);padding-top:clamp(20px,2.6vw,30px)}
 .floorbar-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
 .floorbar-head h2{font-size:clamp(20px,2.3vw,29px)}
 .floorbar-head .k{font-size:9.5px}
@@ -328,14 +331,16 @@ body.embed .backhub{display:none}
             <button data-t="2">야간 · NIGHT</button>
           </div>
         </div>
-        <div class="floorbar" style="margin-top:0;border-top:0;padding-top:0">
-          <div class="floorbar-head">
-            <h2 id="floorTitle">층을 선택하십시오</h2>
-            <span class="k" id="floorMeta">—</span>
-          </div>
-          <div class="units" id="units"></div>
-        </div>
       </aside>
+    </div>
+
+    <!-- floor results -->
+    <div class="floorbar" id="floorResults">
+      <div class="floorbar-head">
+        <h2 id="floorTitle">층을 선택하십시오</h2>
+        <span class="k" id="floorMeta">—</span>
+      </div>
+      <div class="units" id="units"></div>
     </div>
   </section>
 
@@ -508,6 +513,7 @@ body.embed .backhub{display:none}
     var us = byFloor[f] || [];
     html += '<button class="band ' + cls(useOf(f)) + (us.length ? "" : " empty") + '" data-f="' + f + '"'
       + (us.length ? "" : " tabindex=\"-1\" aria-disabled=\"true\"") + '>'
+      + '<span class="fill" style="width:' + Math.round((us.length / 23) * 100) + '%"></span>'
       + '<span class="dot"></span>'
       + '<span class="fl">' + N.floor(f) + '</span>'
       + '<span class="use"><i></i>' + segLabel(useOf(f)) + '</span>'
