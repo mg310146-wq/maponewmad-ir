@@ -494,6 +494,16 @@ img,video{display:block;max-width:100%}
   </div>
 </div>
 
+<script>
+/* graceful fallback: if the 3D module never boots (old browser, no WebGL), keep the page readable */
+setTimeout(function () {
+  if (window.__scene) return;
+  var c = document.getElementById('gl');
+  var t = document.querySelector('.tower');
+  if (c) c.style.display = 'none';
+  if (t) t.style.background = 'url(../assets/img/aerial.jpg) center/cover no-repeat';
+}, 7000);
+</script>
 <script src="../assets/data.js"></script>
 <script src="../assets/nm.js"></script>
 <script type="importmap">
