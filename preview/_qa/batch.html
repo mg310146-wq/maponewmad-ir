@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA · 전체 검수</title>
+<style>
+  html,body{margin:0;padding:0;background:#1c1c1c;font-family:ui-monospace,Menlo,monospace;color:#ddd}
+  iframe{border:0;background:#fff;display:block;margin:0 0 10px 0}
+  #out{padding:10px;font-size:12px;white-space:pre;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="out">running…</div>
+<div id="frames"></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var list = (q.get("u") || "1,2,3,4,5").split(",");
+  var sizes = [
+    { w: 1440, h: 900, tag: "D" },
+    { w: 390, h: 844, tag: "M" }
+  ];
+  var FORBID = [
+    { label: "루프탑 수영장", re: /루프탑\s*수영장/ },
+    { label: "discount", re: /(^|[^A-Za-z])discount([^A-Za-z]|$)/i },
+    { label: "할인", re: /할인/ },
+    { label: "원 공급가액", re: /원\s*공급가액/ },
+    { label: "정가", re: /(^|[^가-힣])정가([^가-힣]|$)/ },
+    { label: "VAT", re: /(^|[^A-Za-z])VAT([^A-Za-z]|$)/ },
+    { label: "부가세", re: /부가세/ }
+  ];
+  var host = document.getElementById("frames");
+  var out = document.getElementById("out");
+  var jobs = [];
+  list.forEach(function(u){
+    sizes.forEach(function(s){
+      var f = document.createElement("iframe");
+      f.width = s.w; f.height = s.h;
+      f.style.width = s.w + "px"; f.style.height = s.h + "px";
+      f.src = "../" + u + "/index.html?embed=1";
+      host.appendChild(f);
+      jobs.push({ u: u, w: s.w, h: s.h, tag: s.tag, f: f, done: false });
+    });
+  });
+
+  function measure(job){
+    var d, win;
+    try { d = job.f.contentDocument; win = job.f.contentWindow; } catch(e){ return null; }
+    var de = d.documentElement;
+    var htmlW = de.scrollWidth, cliW = de.clientWidth, htmlH = de.scrollHeight;
+    var over = htmlW - cliW;
+    var imgs = [].slice.call(d.querySelectorAll("img"));
+    [].forEach.call(imgs, function(im){ try { im.loading = "eager"; } catch(e){} });
+    var broken = imgs.filter(function(im){ return im.complete && im.naturalWidth === 0; });
+    var pending = imgs.filter(function(im){ return !im.complete; });
+    var text = d.body.innerText || "";
+    var hits = FORBID.filter(function(f){ return f.re.test(text); }).map(function(f){ return f.label; });
+    var leaks = (text.match(/undefined|NaN/g) || []).length;
+    var nm = (win.NM && win.NM.units) ? win.NM.units.length : 0;
+    return {
+      u: job.u, size: job.w + "x" + job.h, tag: job.tag,
+      overflow: over, scrollW: htmlW, clientW: cliW,
+      imgs: imgs.length, broken: broken.map(function(b){ return b.getAttribute("src"); }), pending: pending.length,
+      forbidden: hits, leaks: leaks, units: nm,
+      nodes: d.querySelectorAll("[data-i]").length,
+      docH: htmlH
+    };
+  }
+
+  function tick(){
+    var all = true;
+    jobs.forEach(function(j){
+      if (j.done) return;
+      if (!j.f.contentDocument || !j.f.contentDocument.body) { all = false; return; }
+      j.result = measure(j);
+      if (j.result.pending > 0){ all = false; return; }
+      j.done = true;
+    });
+    if (!all) return setTimeout(tick, 500);
+    var rows = jobs.map(function(j){ return j.result; });
+    window.__qaAll = rows;
+    out.textContent = "done " + rows.length;
+  }
+  setTimeout(tick, 1500);
+})();
+</script>
+</body>
+</html>
