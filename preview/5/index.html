@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>마포 뉴매드 · 5안 스톤 쇼룸</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="마포 뉴매드 개인 분양 프리뷰 — 5안 아키텍처럴 스톤 채광·타입 비교 쇼룸.">
+<style>
+:root{
+  --stone:#f5f2eb;
+  --stone-2:#efeae0;
+  --card:#fbf9f4;
+  --ink:#1d1b17;
+  --ink-2:#3f3b34;
+  --grey:#7d776c;
+  --line:rgba(29,27,23,.14);
+  --line-2:rgba(29,27,23,.28);
+  --clay:#9c6a4a;
+  --moss:#4d5a44;
+  --r:2px;
+  --pad:clamp(18px,4.2vw,68px);
+  --max:1480px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"SF Mono",ui-monospace,"Roboto Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background-color:var(--stone);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;letter-spacing:-.008em;
+  overflow-x:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(29,27,23,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(29,27,23,.045) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ink);color:var(--stone)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
+h1,h2,h3{font-weight:400;letter-spacing:-.035em;line-height:1.04}
+.lede{font-size:clamp(13.5px,1vw,15.5px);line-height:1.85;color:var(--ink-2);max-width:58ch}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);border-bottom:1px solid var(--line);background:rgba(245,242,235,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hd .brand{display:flex;align-items:baseline;gap:10px;font-size:12px;letter-spacing:.28em}
+.hd .brand em{font-family:Georgia,serif;font-size:13px;letter-spacing:0;color:var(--clay)}
+.hd nav{display:flex;gap:26px}
+.hd nav a{font-size:11px;letter-spacing:.06em;color:var(--grey);padding:4px 0;border-bottom:1px solid transparent}
+.hd nav a:hover{color:var(--ink);border-bottom-color:var(--line-2)}
+.hd .cta{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line-2);padding:9px 14px}
+.hd .cta:hover{background:var(--ink);color:var(--stone)}
+
+/* hero */
+.hero{padding:calc(64px + clamp(26px,4vw,52px)) 0 clamp(30px,5vw,70px)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(36px,5.6vw,84px);line-height:.98;margin-top:18px}
+.hero h1 em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;color:var(--clay);letter-spacing:-.02em}
+.hero .lede{margin-top:22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.hero-meta span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--grey)}
+.hero-meta b{color:var(--ink);font-weight:500}
+.section-fig{border:1px solid var(--line);background:var(--card);padding:clamp(14px,2vw,24px);position:relative}
+.section-fig svg{width:100%;height:auto;display:block}
+.section-fig .figcap{display:flex;justify-content:space-between;gap:10px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.section-fig .figcap span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--grey)}
+
+/* section frame */
+.sec{border-top:1px solid var(--line);padding:clamp(46px,6.4vw,92px) 0}
+.sec-head{display:grid;grid-template-columns:180px minmax(0,1fr);gap:clamp(14px,3vw,44px);align-items:start;margin-bottom:clamp(24px,3.4vw,44px)}
+.sec-head .label{display:flex;flex-direction:column;gap:6px}
+.sec-head .label b{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--clay);font-weight:400}
+.sec-head .label span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--grey)}
+.sec-head h2{font-size:clamp(26px,3.6vw,50px)}
+.sec-head .lede{margin-top:14px}
+
+/* compare */
+.pickrow{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px;align-items:center}
+.pickrow .hint{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--grey);margin-left:auto}
+.tchip{font-family:var(--mono);font-size:11px;letter-spacing:.04em;border:1px solid var(--line-2);padding:8px 12px;min-width:46px;text-align:center;transition:all .25s var(--ease)}
+.tchip:hover{border-color:var(--ink);background:var(--stone-2)}
+.tchip.on{background:var(--ink);color:var(--stone);border-color:var(--ink)}
+.cmp{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.cmp.n1{grid-template-columns:1fr}
+.cmp.n2{grid-template-columns:repeat(2,1fr)}
+.cmp.n3{grid-template-columns:repeat(3,1fr)}
+.col{background:var(--card);padding:clamp(14px,1.8vw,22px);display:flex;flex-direction:column;gap:12px;position:relative}
+.col .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.col .ctop b{font-family:Georgia,serif;font-size:clamp(26px,2.6vw,38px);line-height:1;font-weight:400}
+.col .ctop span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--grey);text-align:right;line-height:1.6}
+.col .plan{background:#fff;border:1px solid var(--line);padding:10px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.col .plan img{width:100%;height:100%;object-fit:contain}
+.col .plan .none{font-size:11px;color:var(--grey);text-align:center;line-height:1.6}
+.col dl{border-top:1px solid var(--line)}
+.col dl div{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;align-items:baseline}
+.col dt{color:var(--grey);font-size:11px;letter-spacing:.02em}
+.col dd{text-align:right}
+.col .note{font-size:11.5px;color:var(--grey);line-height:1.7;border-left:2px solid var(--line-2);padding-left:10px}
+.col .go{align-self:flex-start;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px;margin-top:auto}
+.col .go:hover{color:var(--clay);border-color:var(--clay)}
+.emptycmp{border:1px dashed var(--line-2);padding:26px;text-align:center;font-size:12.5px;color:var(--grey)}
+
+/* light section */
+.light{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,4vw,58px);align-items:center}
+.light-fig{border:1px solid var(--line);background:var(--card);padding:clamp(14px,2vw,26px)}
+.light-fig svg{width:100%;height:auto;display:block}
+.notes{display:flex;flex-direction:column;gap:0}
+.notes div{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.notes div:first-child{border-top:1px solid var(--line)}
+.notes .k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--grey)}
+.notes b{font-weight:500;font-size:13.5px;display:block}
+.notes p{font-size:11.5px;color:var(--grey);line-height:1.7;margin-top:3px}
+
+/* stacking */
+.stack-wrap{border:1px solid var(--line);background:var(--card);padding:clamp(12px,1.8vw,20px);overflow-x:auto}
+.stack{display:flex;flex-direction:column;gap:2px;min-width:620px}
+.srow{display:flex;align-items:center;gap:6px}
+.srow .fl{font-family:var(--mono);font-size:9.5px;color:var(--grey);width:42px;flex:0 0 42px;text-align:right}
+.srow .cells{display:flex;gap:2px;flex:1}
+.ucell{flex:1 1 0;min-width:20px;height:20px;background:var(--stone-2);border:1px solid transparent;font-family:var(--mono);font-size:8px;color:var(--ink-2);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.ucell:hover{border-color:var(--ink);transform:scale(1.08);z-index:2}
+.ucell.res{background:#e2d9c6}
+.ucell.yacht{background:#ccd5d2}
+.ucell.col{background:#d9cbae}
+.ucell.ret{background:#e0cfc7}
+.ucell.off{background:#d6dbdc}
+.ucell.lease{opacity:.62}
+.srow .sum{font-family:var(--mono);font-size:9px;color:var(--grey);width:34px;flex:0 0 34px}
+.legend2{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.legend2 span{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--grey);display:flex;align-items:center;gap:6px}
+.legend2 i{width:10px;height:10px;display:block;border:1px solid rgba(29,27,23,.12)}
+
+/* showroom */
+.showhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.showhead .cnt{font-family:var(--mono);font-size:10px;color:var(--grey)}
+.showhead .cnt b{color:var(--ink);font-weight:500}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.scard{background:var(--card);padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:background .25s}
+.scard:hover{background:#fff}
+.scard .stop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.scard .stop b{font-size:14px;font-weight:500}
+.scard .stop em{font-family:var(--mono);font-style:normal;font-size:9.5px;color:var(--clay);letter-spacing:.08em}
+.scard .sthumb{background:#fff;border:1px solid var(--line);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:6px}
+.scard .sthumb img{width:100%;height:100%;object-fit:contain}
+.scard .sthumb .ph{font-size:10px;color:var(--grey);text-align:center;line-height:1.6}
+.scard .smeta{font-size:11px;color:var(--grey)}
+.scard .sprice{font-size:13.5px}
+.scard .sprice small{font-size:9.5px;color:var(--grey);margin-left:3px}
+.morewrap{display:flex;justify-content:center;margin-top:20px}
+.morebtn{border:1px solid var(--line-2);padding:12px 22px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.morebtn:hover{background:var(--ink);color:var(--stone)}
+
+/* enquiry */
+.enq{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,4vw,60px);align-items:end}
+.enq h2{font-size:clamp(28px,3.8vw,54px);line-height:1.04}
+.enq h2 em{font-family:Georgia,serif;font-style:italic;color:var(--clay)}
+.enq .mail{display:inline-block;margin-top:22px;font-family:Georgia,serif;font-size:clamp(17px,2vw,25px);border-bottom:1px solid var(--line-2);padding-bottom:5px}
+.enq .mail:hover{color:var(--clay);border-color:var(--clay)}
+.enq .box{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:12px}
+.enq .box p{font-size:12px;color:var(--grey);line-height:1.8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--stone);padding:13px 20px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:background .3s}
+.btn:hover{background:var(--clay)}
+.btn.line{background:none;color:var(--ink);border:1px solid var(--line-2)}
+.btn.line:hover{background:var(--ink);color:var(--stone)}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 22px;padding:20px var(--pad) 30px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--grey)}
+
+/* detail */
+.sheet{position:fixed;inset:0;z-index:120;display:none}
+.sheet.on{display:block}
+.sheet .scrim{position:absolute;inset:0;background:rgba(29,27,23,.36);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.spane{position:absolute;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--stone);border-left:1px solid var(--line-2);overflow-y:auto;animation:slide .45s var(--ease)}
+@keyframes slide{from{transform:translateX(24px);opacity:.5}to{transform:none;opacity:1}}
+.spane .stop{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(245,242,235,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
+.spane .stop span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--grey)}
+.spane .stop button{font-size:11px;color:var(--grey)}
+.spane .stop button:hover{color:var(--ink)}
+.sbody{padding:16px 16px 30px}
+.sbody .plan{background:#fff;border:1px solid var(--line);padding:12px;display:flex;align-items:center;justify-content:center;min-height:170px}
+.sbody .plan img{width:100%;max-height:330px;object-fit:contain}
+.sbody .plan .none{font-size:11.5px;color:var(--grey);text-align:center;padding:18px;line-height:1.7}
+.sbody .kick{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--clay);margin-top:16px;text-transform:uppercase}
+.sbody h2{font-size:36px;margin-top:4px;font-weight:400}
+.sbody h2 small{font-family:var(--mono);font-size:12px;color:var(--grey);margin-left:8px;letter-spacing:.06em}
+.sbody .price{font-size:21px;margin-top:10px}
+.sbody .price span{font-family:var(--mono);font-size:10px;color:var(--grey);margin-left:6px}
+.sbody dl{display:grid;grid-template-columns:1fr auto;margin-top:16px;border-top:1px solid var(--line)}
+.sbody dt,.sbody dd{padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.sbody dt{color:var(--grey);font-size:11.5px}
+.sbody dd{text-align:right}
+.sbody .acts{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.sbody .fine{font-size:10.5px;color:var(--grey);line-height:1.75;margin-top:12px}
+.backhub{position:fixed;left:var(--pad);bottom:14px;z-index:70;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);background:rgba(251,249,244,.92);border:1px solid var(--line);padding:7px 10px}
+.backhub:hover{color:var(--clay);border-color:var(--clay)}
+body.embed .backhub{display:none}
+
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr}
+  .section-fig{order:-1}
+  .light{grid-template-columns:1fr}
+  .enq{grid-template-columns:1fr}
+  .cmp.n3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .hd nav{display:none}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .sec-head .label{flex-direction:row;align-items:baseline;gap:10px}
+  .cmp.n2,.cmp.n3{grid-template-columns:1fr}
+  .spane{width:100%}
+  .enq .mail{word-break:break-all;font-size:16px}
+}
+@media(max-width:560px){
+  .hero h1{font-size:clamp(32px,9.6vw,44px)}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .scard{padding:10px}
+  .scard .sprice{font-size:12px}
+  .pickrow .hint{margin-left:0;width:100%;margin-top:4px}
+  .notes div{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:380px){.sgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="backhub" href="../index.html">← 시안 비교로</a>
+
+<header class="hd">
+  <div class="brand">MAPO NEWMAD <em>05</em></div>
+  <nav>
+    <a href="#compare">타입 비교</a>
+    <a href="#light">빛과 층</a>
+    <a href="#show">호실 쇼룸</a>
+    <a href="#enq">문의</a>
+  </nav>
+  <a class="cta" id="hdMail" href="#">분양 문의</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="mono">ARCHITECTURAL STONE · 개인 분양 · 145 UNITS</p>
+        <h1>빛과 평면을<br><em>나란히</em> 놓고 봅니다.</h1>
+        <p class="lede">같은 건물, 열세 개의 평면. 전용 25.8㎡의 스튜디오에서 80.0㎡의 투룸까지, 채광과 층수가 어떻게 달라지는지 한 화면에서 비교하십시오. 모든 세대는 복층입니다.</p>
+        <div class="hero-meta">
+          <span>주소 <b>마포대로 26</b></span>
+          <span>규모 <b>B7 – 20F · 97.66m</b></span>
+          <span>준공 <b>2025년 6월</b></span>
+          <span>분양 <b>145실 · 1,711.3억</b></span>
+          <span>역까지 <b>88m</b></span>
+        </div>
+      </div>
+      <figure class="section-fig">
+        <svg viewBox="0 0 560 380" role="img" aria-label="거실 3.92미터, 다락 1.10미터 복층 세대 단면 개념도">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(29,27,23,.18)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <g stroke="rgba(29,27,23,.2)" stroke-width="1">
+            <line x1="40" y1="330" x2="520" y2="330"/>
+            <line x1="40" y1="40" x2="40" y2="330"/>
+          </g>
+          <rect x="70" y="300" width="420" height="30" fill="url(#hatch)" stroke="none"/>
+          <rect x="70" y="150" width="420" height="150" fill="none" stroke="#1d1b17" stroke-width="1.4"/>
+          <rect x="70" y="66" width="420" height="84" fill="none" stroke="#1d1b17" stroke-width="1.4"/>
+          <line x1="70" y1="150" x2="490" y2="150" stroke="#1d1b17" stroke-width="1.4"/>
+          <line x1="70" y1="134" x2="490" y2="134" stroke="rgba(29,27,23,.45)" stroke-width="1" stroke-dasharray="5 4"/>
+          <text x="286" y="176" font-family="monospace" font-size="10" fill="#7d776c" text-anchor="middle">LOFT · 다락 1.10 m</text>
+          <text x="286" y="250" font-family="monospace" font-size="10" fill="#7d776c" text-anchor="middle">LIVING · 거실 3.92 m</text>
+          <text x="286" y="352" font-family="monospace" font-size="9" fill="#7d776c" text-anchor="middle">SLAB</text>
+          <g stroke="#9c6a4a" stroke-width="1">
+            <line x1="510" y1="66" x2="510" y2="300"/>
+            <line x1="504" y1="66" x2="516" y2="66"/>
+            <line x1="504" y1="300" x2="516" y2="300"/>
+            <line x1="504" y1="150" x2="516" y2="150"/>
+          </g>
+          <text x="524" y="190" font-family="monospace" font-size="9" fill="#9c6a4a" transform="rotate(90 524 190)">5.02 m</text>
+          <g stroke="#9c6a4a" stroke-width="1" stroke-dasharray="3 3">
+            <line x1="70" y1="40" x2="490" y2="40"/>
+          </g>
+          <text x="280" y="30" font-family="monospace" font-size="9" fill="#9c6a4a" text-anchor="middle">FULL-HEIGHT GLAZING</text>
+          <circle cx="120" cy="80" r="12" fill="none" stroke="#9c6a4a" stroke-width="1"/>
+          <circle cx="120" cy="80" r="4" fill="#9c6a4a"/>
+          <path d="M132 80h60" stroke="#9c6a4a" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="198" y="84" font-family="monospace" font-size="9" fill="#9c6a4a">북측 채광</text>
+        </svg>
+        <figcaption class="figcap"><span>SECTION · 단면 개념도 · 실제 시공과 다름</span><span>거실 3.92m / 다락 1.10m</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label"><b>01 / COMPARE</b><span>최대 3개</span></div>
+        <div>
+          <h2>세 개까지 나란히.</h2>
+          <p class="lede">평면과 면적, 층수, 채광 조건을 같은 줄에 놓고 비교합니다. 타입을 고르면 아래 쇼룸도 그 타입으로 좁혀집니다.</p>
+        </div>
+      </div>
+      <div class="pickrow" id="pickrow"><span class="hint">선택 <b id="pickCount">0</b> / 3</span></div>
+      <div class="cmp n3" id="cmp"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="light">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label"><b>02 / LIGHT &amp; LEVEL</b><span>층과 채광</span></div>
+        <div>
+          <h2>층이 오르면 빛이 달라집니다.</h2>
+          <p class="lede">같은 타입이라도 층에 따라 조망과 분양가가 달라집니다. 아래 스태킹은 3층부터 20층까지, 호실 번호 순으로 늘어놓은 배치도입니다.</p>
+        </div>
+      </div>
+      <div class="light" style="margin-bottom:clamp(24px,3.4vw,42px)">
+        <figure class="light-fig">
+          <svg viewBox="0 0 600 300" role="img" aria-label="층별 일조와 조망 개념도">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="rgba(156,106,74,.14)"/>
+                <stop offset="1" stop-color="rgba(156,106,74,0)"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="600" height="300" fill="url(#sky)"/>
+            <g stroke="rgba(29,27,23,.14)" stroke-width="1">
+              <line x1="40" y1="250" x2="560" y2="250"/>
+              <line x1="40" y1="250" x2="40" y2="60"/>
+            </g>
+            <g fill="none" stroke="#1d1b17" stroke-width="1.2">
+              <rect x="180" y="70" width="120" height="180"/>
+              <rect x="300" y="70" width="120" height="180"/>
+            </g>
+            <g stroke="rgba(29,27,23,.22)" stroke-width=".8">
+              <line x1="180" y1="100" x2="420" y2="100"/>
+              <line x1="180" y1="130" x2="420" y2="130"/>
+              <line x1="180" y1="160" x2="420" y2="160"/>
+              <line x1="180" y1="190" x2="420" y2="190"/>
+              <line x1="180" y1="220" x2="420" y2="220"/>
+            </g>
+            <path d="M100 70 L240 250" stroke="#9c6a4a" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M60 100 L200 250" stroke="rgba(156,106,74,.4)" stroke-width="1" stroke-dasharray="3 4"/>
+            <text x="470" y="120" font-family="monospace" font-size="9" fill="#7d776c">상층부</text>
+            <text x="470" y="134" font-family="monospace" font-size="9" fill="#7d776c">한강 · 여의도 조망</text>
+            <text x="470" y="215" font-family="monospace" font-size="9" fill="#7d776c">저층부</text>
+            <text x="470" y="229" font-family="monospace" font-size="9" fill="#7d776c">가로 활기 · 근거리</text>
+            <text x="40" y="285" font-family="monospace" font-size="9" fill="#9c6a4a">동지 일조 개념 · 실제와 다름</text>
+          </svg>
+          <figcaption class="figcap"><span>일조 · 조망 개념도</span><span>향은 호실별로 다르며 상담 시 확인</span></figcaption>
+        </figure>
+        <div class="notes">
+          <div><span class="k">CEILING</span><div><b>거실 3.92m · 다락 1.10m</b><p>전 세대 복층. 한 층판이 두 개의 생활 레벨이 됩니다. 호실별로 0.2m 내외 차이가 있습니다.</p></div></div>
+          <div><span class="k">TERRACE</span><div><b>홀수 층 일부에 강변 테라스</b><p>마포대교와 여의도 방향으로 열린 와이드 테라스가 일부 홀수 층에 붙습니다.</p></div></div>
+          <div><span class="k">FLOOR</span><div><b>5–20F 주거 · 3–4F 코리빙</b><p>코리빙은 별도 출입구를 둔 두 개의 연속 층입니다. 상가는 1층, 업무는 지하 2층입니다.</p></div></div>
+          <div><span class="k">PRICE</span><div><b>층과 조망에 따라 조정</b><p>분양가는 계약면적을 기준으로 호실별 산정하며, 최종 금액은 계약으로 확정합니다.</p></div></div>
+        </div>
+      </div>
+      <div class="stack-wrap">
+        <div class="stack" id="stack"></div>
+      </div>
+      <div class="legend2">
+        <span><i style="background:#e2d9c6"></i>주거 · TEPEE</span>
+        <span><i style="background:#ccd5d2"></i>주거 · YACHT</span>
+        <span><i style="background:#d9cbae"></i>코리빙 · CARAVAN / TEPEE</span>
+        <span><i style="background:#e0cfc7"></i>상가</span>
+        <span><i style="background:#d6dbdc"></i>업무</span>
+        <span>호실 번호 순 배치 · 실제 배치와 다를 수 있습니다</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="show">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label"><b>03 / SHOWROOM</b><span>145실</span></div>
+        <div>
+          <h2>호실 쇼룸.</h2>
+          <p class="lede">타입과 층으로 좁혀 보고, 호실을 누르면 평면도와 분양가가 열립니다. 장기임대 중인 호실은 흐리게 표시했습니다.</p>
+        </div>
+      </div>
+      <div class="showhead">
+        <div class="pickrow" id="showFilter" style="border:0;padding:0;margin:0"></div>
+        <p class="cnt" id="showCnt">—</p>
+      </div>
+      <div class="sgrid" id="sgrid"></div>
+      <div class="morewrap"><button class="morebtn" id="moreBtn">더 보기</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="enq">
+    <div class="wrap">
+      <div class="enq">
+        <div>
+          <p class="mono">04 / ENQUIRY</p>
+          <h2 style="margin-top:14px">평면과 <em>실제</em>를<br>같이 확인하십시오.</h2>
+          <p class="lede" style="margin-top:16px">현장 방문 또는 화상으로 호실을 안내합니다. 분양가 목록, 12종 평면도, 임대 조건을 비공개로 보내 드립니다.</p>
+          <a class="mail" id="enqMail" href="#">ir@maponewmad.com</a>
+        </div>
+        <div class="box">
+          <p>관심 타입과 층을 알려 주시면 해당 호실의 평면도와 분양가를 묶어서 보내 드립니다.</p>
+          <p>서울 시간 기준 영업일 하루 안에 회신드립니다.</p>
+          <a class="btn" id="enqBtn" href="#">분양 자료 요청 →</a>
+          <a class="btn line" href="#compare">타입 비교로 돌아가기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <span>서울특별시 마포구 마포대로 26 · 시행사 직접 판매</span>
+  <span>이미지는 CG이며 실제와 다를 수 있습니다.</span>
+  <span>© 2026 MAPO NEWMAD</span>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="scrim" id="scrim"></div>
+  <div class="spane">
+    <div class="stop"><span id="sCrumb">UNIT</span><button id="sClose">닫기 ✕</button></div>
+    <div class="sbody">
+      <div class="plan" id="sPlan"></div>
+      <p class="kick" id="sKick"></p>
+      <h2 id="sTitle">—</h2>
+      <p class="price" id="sPrice"></p>
+      <dl id="sDl"></dl>
+      <div class="acts">
+        <a class="btn" id="sMail" href="#">이 호실 문의하기 →</a>
+        <button class="btn line" id="sClose2">닫기</button>
+      </div>
+      <p class="fine">분양가는 계약면적을 기준으로 호실별 산정한 금액이며 원화로 표시합니다. 층과 조망에 따른 조정을 포함한 최종 금액은 계약으로 확정합니다. 평면도는 안내용이며 실제 시공과 다를 수 있습니다.</p>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/nm.js"></script>
+<script>
+(function(){
+  "use strict";
+  var N = window.NM;
+  if (location.search.indexOf("embed") > -1) document.body.classList.add("embed");
+
+  var gen = N.mailtoGeneral("마포 뉴매드 평면도와 호실별 분양가 목록을 요청드립니다.");
+  document.getElementById("hdMail").href = gen;
+  document.getElementById("enqBtn").href = gen;
+  var em = document.getElementById("enqMail");
+  em.href = gen; em.textContent = N.facts.mail;
+
+  var ORDER = ["A","A-1","B","C","D","E","F","G","H","I","J","K","L"];
+
+  /* ---------- compare ---------- */
+  var state = { picks: ["A", "D", "K"], showType: "all", shown: 16 };
+  var pickrow = document.getElementById("pickrow");
+  var cmp = document.getElementById("cmp");
+  var pickCount = document.getElementById("pickCount");
+
+  pickrow.insertAdjacentHTML("afterbegin", ORDER.map(function(ty){
+    return '<button class="tchip" data-t="' + ty + '">' + ty + '</button>';
+  }).join(""));
+
+  function planSrc(ty){
+    return N.plans[ty.toLowerCase()] || "";
+  }
+  function noteFor(ty){
+    var t = N.types[ty];
+    var seg = t.seg.join("/");
+    if (seg.indexOf("Co-living") > -1) return "별도 출입구를 둔 코리빙 층. 장기 체류와 서비스드 임대에 맞춘 규모입니다.";
+    if (t.exMax >= 74) return "강변을 향한 와이드 테라스가 붙는 대형 타입. 조망을 기준으로 고르는 평면입니다.";
+    if (t.exMax <= 40) return "한 사람이 쓰기 좋은 컴팩트 복층. 단기 체류와 임대 회전에 유리합니다.";
+    return "복층 상부를 침실로 쓰는 표준형. 홀수 층 일부에 테라스가 붙습니다.";
+  }
+  function themeOf(ty){
+    var t = N.types[ty];
+    return t.theme.filter(function(x){ return x && x !== "-"; }).map(N.themeEn).join(" · ") || "—";
+  }
+  function floorRangeOf(ty){
+    var fl = N.types[ty].floors;
+    if (fl.length <= 3) return fl.map(function(f){ return f + "F"; }).join(" · ");
+    return fl[0] + "F – " + fl[fl.length - 1] + "F";
+  }
+
+  function renderCmp(){
+    pickCount.textContent = state.picks.length;
+    [].forEach.call(pickrow.querySelectorAll(".tchip"), function(b){
+      b.classList.toggle("on", state.picks.indexOf(b.getAttribute("data-t")) > -1);
+    });
+    cmp.className = "cmp n" + Math.max(1, state.picks.length);
+    if (!state.picks.length){
+      cmp.innerHTML = '<div class="emptycmp">비교할 타입을 하나 이상 골라 주십시오.</div>';
+      return;
+    }
+    cmp.innerHTML = state.picks.map(function(ty){
+      var t = N.types[ty];
+      var plan = planSrc(ty);
+      var prices = N.units.filter(function(u){ return u.ty === ty; }).map(function(u){ return u.p; });
+      var lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
+      return '<article class="col">'
+        + '<div class="ctop"><b>' + ty + '</b><span>TYPE<br>' + t.n + ' 실</span></div>'
+        + '<div class="plan">' + (plan ? '<img src="' + plan + '" alt="타입 ' + ty + ' 평면도">' : '<span class="none">평면도는<br>문의 시 제공</span>') + '</div>'
+        + '<dl>'
+        + '<div><dt>전용면적</dt><dd>' + t.exMin.toFixed(2) + (t.exMax !== t.exMin ? " – " + t.exMax.toFixed(2) : "") + ' ㎡</dd></div>'
+        + '<div><dt>계약면적</dt><dd>' + t.ctMin.toFixed(2) + (t.ctMax !== t.ctMin ? " – " + t.ctMax.toFixed(2) : "") + ' ㎡</dd></div>'
+        + '<div><dt>테마</dt><dd>' + themeOf(ty) + '</dd></div>'
+        + '<div><dt>층</dt><dd>' + floorRangeOf(ty) + '</dd></div>'
+        + '<div><dt>분양가</dt><dd>' + N.won(lo) + (hi !== lo ? " – " + N.won(hi) : "") + ' 원</dd></div>'
+        + '</dl>'
+        + '<p class="note">' + noteFor(ty) + '</p>'
+        + '<button class="go" data-show="' + ty + '">이 타입 호실 보기 →</button>'
+        + '</article>';
+    }).join("");
+  }
+
+  pickrow.addEventListener("click", function(e){
+    var b = e.target.closest(".tchip");
+    if (!b) return;
+    var ty = b.getAttribute("data-t");
+    var i = state.picks.indexOf(ty);
+    if (i > -1) state.picks.splice(i, 1);
+    else {
+      state.picks.push(ty);
+      if (state.picks.length > 3) state.picks.shift();
+    }
+    renderCmp();
+  });
+  cmp.addEventListener("click", function(e){
+    var b = e.target.closest("[data-show]");
+    if (!b) return;
+    state.showType = b.getAttribute("data-show");
+    state.shown = 16;
+    renderShow();
+    renderShowFilter();
+    document.getElementById("show").scrollIntoView({ behavior: "smooth" });
+  });
+
+  /* ---------- stacking ---------- */
+  var stack = document.getElementById("stack");
+  var byFloor = {};
+  N.units.forEach(function(u){ (byFloor[u.f] = byFloor[u.f] || []).push(u); });
+  var levels = ["20","19","18","17","16","15","14","13","12","11","10","9","8","7","6","5","4","3","1","B1","B2"];
+  stack.innerHTML = levels.map(function(f){
+    var us = (byFloor[f] || []).slice().sort(function(a, b){
+      function n(x){ return parseInt(x.u.replace(/\D/g, ""), 10) || 0; }
+      return n(a) - n(b);
+    });
+    return '<div class="srow"><span class="fl">' + N.floor(f) + '</span><div class="cells">'
+      + us.map(function(u){
+          var cls = u.seg === "Residential" ? (u.th === "Yacht" ? "yacht" : "res")
+            : u.seg === "Co-living" ? "col" : u.seg === "Retail" ? "ret" : "off";
+          var i = N.units.indexOf(u);
+          return '<button class="ucell ' + cls + (u.st ? " lease" : "") + '" data-i="' + i + '" title="' + u.u + '호 · ' + u.ty + ' · ' + N.won(u.p) + '원">' + u.ty + '</button>';
+        }).join("")
+      + '</div><span class="sum">' + (us.length || "—") + '</span></div>';
+  }).join("");
+
+  /* ---------- showroom ---------- */
+  var sgrid = document.getElementById("sgrid");
+  var showCnt = document.getElementById("showCnt");
+  var showFilter = document.getElementById("showFilter");
+  var moreBtn = document.getElementById("moreBtn");
+
+  function renderShowFilter(){
+    var chips = ['<button class="tchip' + (state.showType === "all" ? " on" : "") + '" data-st="all">전체</button>'];
+    ORDER.forEach(function(ty){
+      chips.push('<button class="tchip' + (state.showType === ty ? " on" : "") + '" data-st="' + ty + '">' + ty + '</button>');
+    });
+    showFilter.innerHTML = chips.join("");
+  }
+  showFilter.addEventListener("click", function(e){
+    var b = e.target.closest("[data-st]");
+    if (!b) return;
+    state.showType = b.getAttribute("data-st");
+    state.shown = 16;
+    renderShowFilter();
+    renderShow();
+  });
+
+  var showList = [];
+  function renderShow(){
+    showList = N.units.filter(function(u){ return state.showType === "all" || u.ty === state.showType; });
+    showList = showList.slice().sort(function(a, b){
+      function k(f){ return /^B/.test(f) ? -parseInt(f.slice(1), 10) : parseInt(f, 10); }
+      return (k(b.f) - k(a.f)) || a.u.localeCompare(b.u);
+    });
+    showCnt.innerHTML = '<b>' + showList.length + '</b>실' + (state.showType === "all" ? ' · 전체 145실' : ' · 타입 ' + state.showType);
+    if (!showList.length){
+      sgrid.innerHTML = '<div class="emptycmp" style="grid-column:1/-1">해당 타입의 분양 호실이 없습니다.</div>';
+      moreBtn.style.display = "none";
+      return;
+    }
+    sgrid.innerHTML = showList.slice(0, state.shown).map(function(u){
+      var i = N.units.indexOf(u);
+      var plan = N.plan(u);
+      return '<button class="scard" data-i="' + i + '">'
+        + '<span class="stop"><b>' + u.u + '호</b><em>' + u.ty + '</em></span>'
+        + '<span class="sthumb">' + (plan ? '<img src="' + plan + '" alt="타입 ' + u.ty + ' 평면도" loading="lazy">' : '<span class="ph">평면도<br>문의 시 제공</span>') + '</span>'
+        + '<span class="smeta">' + N.floor(u.f) + ' · ' + N.segKo(u.seg) + ' · 전용 ' + u.ex.toFixed(2) + '㎡</span>'
+        + '<span class="sprice">' + N.won(u.p) + '<small>원</small></span>'
+        + '</button>';
+    }).join("");
+    moreBtn.style.display = showList.length > state.shown ? "block" : "none";
+    moreBtn.textContent = "더 보기 (" + Math.min(state.shown, showList.length) + " / " + showList.length + ")";
+  }
+  moreBtn.addEventListener("click", function(){ state.shown += 16; renderShow(); });
+
+  /* ---------- detail ---------- */
+  var sheet = document.getElementById("sheet");
+  var sPlan = document.getElementById("sPlan");
+  var sKick = document.getElementById("sKick");
+  var sTitle = document.getElementById("sTitle");
+  var sPrice = document.getElementById("sPrice");
+  var sDl = document.getElementById("sDl");
+  var sMail = document.getElementById("sMail");
+  var sCrumb = document.getElementById("sCrumb");
+  var lastFocus = null;
+
+  function openUnit(u){
+    lastFocus = document.activeElement;
+    var plan = N.plan(u);
+    sCrumb.textContent = "UNIT " + u.u + " · FLOOR " + u.f;
+    sPlan.innerHTML = plan
+      ? '<img src="' + plan + '" alt="타입 ' + u.ty + ' 평면도">'
+      : '<div class="none">이 호실의 평면도는<br>문의 시 제공합니다.<br>' + N.facts.mail + '</div>';
+    sKick.textContent = "TYPE " + u.ty + " · " + N.segKo(u.seg) + (u.th && u.th !== "-" ? " · " + N.themeEn(u.th) : "");
+    sTitle.innerHTML = u.u + "호<small>" + N.floor(u.f) + "</small>";
+    sPrice.innerHTML = N.won(u.p) + " 원<span>전용 " + u.ex.toFixed(2) + "㎡ · " + N.pyeong(u.ex) + "평</span>";
+    var rows = [
+      ["층", N.floor(u.f)], ["구역", N.segKo(u.seg)], ["타입", u.ty],
+      ["전용면적", u.ex.toFixed(2) + "㎡ (" + N.pyeong(u.ex) + "평)"],
+      ["계약면적", u.ct.toFixed(2) + "㎡ (" + N.pyeong(u.ct) + "평)"],
+      ["분양가", N.won(u.p) + " 원"]
+    ];
+    if (u.th && u.th !== "-") rows.splice(3, 0, ["테마", N.themeEn(u.th)]);
+    if (u.st) rows.push(["상태", u.st === "lease" ? "장기임대 중" : "임대 중"]);
+    sDl.innerHTML = rows.map(function(r){ return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
+    sMail.href = N.mailto(u);
+    sheet.classList.add("on");
+    document.body.style.overflow = "hidden";
+    document.getElementById("sClose").focus({ preventScroll: true });
+  }
+  function closeSheet(){
+    sheet.classList.remove("on");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  document.getElementById("scrim").addEventListener("click", closeSheet);
+  document.getElementById("sClose").addEventListener("click", closeSheet);
+  document.getElementById("sClose2").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sheet.classList.contains("on")) closeSheet(); });
+
+  stack.addEventListener("click", function(e){
+    var b = e.target.closest("[data-i]");
+    if (!b) return;
+    openUnit(N.units[Number(b.getAttribute("data-i"))]);
+  });
+  sgrid.addEventListener("click", function(e){
+    var b = e.target.closest("[data-i]");
+    if (!b) return;
+    openUnit(N.units[Number(b.getAttribute("data-i"))]);
+  });
+
+  renderCmp();
+  renderShowFilter();
+  renderShow();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>마포 뉴매드 · 개인용 리뉴얼 시안 5종 비교</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="마포 뉴매드 개인 분양 페이지 리뉴얼 시안 1안~5안 비교 프리뷰. 같은 145실 데이터로 만든 다섯 가지 콘셉트.">
+<style>
+:root{
+  --bg:#0c0c0d;
+  --bar:#101011;
+  --bar-2:#161617;
+  --line:rgba(255,255,255,.1);
+  --ink:#f2f1ec;
+  --dim:#8e8b84;
+  --gold:#c9b795;
+  --pad:clamp(14px,2.6vw,32px);
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"SF Mono",ui-monospace,"Roboto Mono",Menlo,Consolas,monospace;
+  --barh:96px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.bar{
+  position:fixed;inset:0 0 auto;z-index:10;height:var(--barh);
+  background:linear-gradient(180deg,var(--bar-2),var(--bar));
+  border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+  padding:10px var(--pad) 12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.row1{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{font-size:11.5px;letter-spacing:.3em;font-weight:500;white-space:nowrap}
+.brand span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--gold);white-space:nowrap}
+.brand i{width:20px;height:1px;background:var(--gold);display:block;align-self:center;opacity:.6}
+
+.segs{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.segs::-webkit-scrollbar{display:none}
+.seg{
+  position:relative;padding:8px 15px;border-radius:999px;white-space:nowrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);
+  transition:color .3s var(--ease),background .3s var(--ease);
+}
+.seg b{font-weight:400}
+.seg:hover{color:var(--ink)}
+.seg.on{color:#0c0c0d;background:var(--gold);font-weight:500}
+.seg.on:hover{color:#0c0c0d}
+.util{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.util .keys{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:#6f6c66}
+.util a,.util button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:10.5px;letter-spacing:.04em;color:#cfccc4;transition:all .3s}
+.util a:hover,.util button:hover{border-color:var(--gold);color:var(--gold)}
+.arrowbtn{width:30px;height:30px;padding:0!important;justify-content:center;font-size:12px}
+
+.row2{display:flex;align-items:center;gap:12px;min-width:0}
+.meta{display:flex;align-items:baseline;gap:10px;min-width:0}
+.meta .num{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--gold)}
+.meta h1{font-size:13.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta p{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.swatch{display:flex;gap:4px;margin-left:auto;flex:0 0 auto}
+.swatch i{width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.16);display:block}
+.swatch span{font-family:var(--mono);font-size:9px;color:#6f6c66;margin-left:4px;align-self:center;white-space:nowrap}
+
+.stage{position:fixed;inset:var(--barh) 0 0;background:#0c0c0d}
+iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.loader{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);transition:opacity .5s var(--ease),visibility .5s}
+.loader.hide{opacity:0;visibility:hidden}
+.loader .ln{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:fall 1.4s infinite}
+@keyframes fall{0%{transform:scaleY(.2);transform-origin:top;opacity:.3}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.2);transform-origin:bottom;opacity:.3}}
+.loader span{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--dim)}
+.corner{position:fixed;right:var(--pad);bottom:12px;z-index:8;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#5f5d58;pointer-events:none}
+.corner b{color:#8e8b84;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media(max-width:980px){
+  :root{--barh:110px}
+  .util .keys{display:none}
+  .meta p{display:none}
+  .brand span{display:none}
+}
+@media(max-width:640px){
+  :root{--barh:124px}
+  :root .bar{--x:0;gap:7px;padding-top:9px}
+  .row1{gap:8px}
+  .brand b{font-size:10px;letter-spacing:.22em}
+  .brand i{display:none}
+  .segs{padding:3px}
+  .seg{padding:7px 11px;font-size:10.5px}
+  .util a span{display:none}
+  .util a{padding:7px 10px}
+  .row2{flex-wrap:wrap;gap:6px 10px}
+  .meta h1{font-size:12px;white-space:normal}
+  .swatch{margin-left:0}
+  .swatch span{display:none}
+  .corner{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="row1">
+    <div class="brand"><b>MAPO NEWMAD</b><i></i><span>PRIVATE / PREVIEW 05</span></div>
+    <nav class="segs" id="segs" aria-label="시안 선택">
+      <button class="seg on" data-i="1" aria-pressed="true"><b>1안</b></button>
+      <button class="seg" data-i="2" aria-pressed="false"><b>2안</b></button>
+      <button class="seg" data-i="3" aria-pressed="false"><b>3안</b></button>
+      <button class="seg" data-i="4" aria-pressed="false"><b>4안</b></button>
+      <button class="seg" data-i="5" aria-pressed="false"><b>5안</b></button>
+    </nav>
+    <div class="util">
+      <span class="keys">← → 또는 1–5</span>
+      <button class="arrowbtn" id="prev" aria-label="이전 시안">←</button>
+      <button class="arrowbtn" id="next" aria-label="다음 시안">→</button>
+      <a id="open" href="1/index.html" target="_blank" rel="noopener" title="새 창에서 크게 보기">새 창 <b>↗</b></a>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="meta">
+      <span class="num" id="num">OPTION 01</span>
+      <h1 id="title">시네마틱 스카이라인 &amp; 3단 몰입형</h1>
+      <p id="desc">다크와 골드의 풀스크린 히어로, 구역 → 층 → 세대로 들어가는 3단 탐색</p>
+    </div>
+    <div class="swatch" id="swatch" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="loader" id="loader"><div class="ln"></div><span id="loadTxt">OPTION 01 LOADING</span></div>
+  <iframe id="frame" title="마포 뉴매드 시안 프리뷰" src="1/index.html?embed=1"></iframe>
+</div>
+<p class="corner"><b>145실 · 1,711.3억</b> 정본 데이터 · 마포역 88m · 2025.06 준공</p>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<script>
+(function(){
+  "use strict";
+  var OPTIONS = {
+    "1": { title: "시네마틱 스카이라인 & 3단 몰입형", desc: "다크와 골드의 풀스크린 히어로, 구역 → 층 → 세대로 들어가는 3단 탐색", colors: ["#0a0a0b", "#c9b795", "#f4f1ea"], tone: "DARK · GOLD" },
+    "2": { title: "타워 입면 핫스팟 & 시간대 조망", desc: "입면에서 층을 직접 클릭, 낮·황혼·야간 슬라이더로 조망 분위기 전환", colors: ["#101214", "#d9a05b", "#7fa6bd"], tone: "GRAPHITE · AMBER" },
+    "3": { title: "포르쉐식 미니멀 에디토리얼 3단 투어", desc: "순백과 딥블랙, 큰 타이포. 입지 → 건축 → 평면으로 이어지는 매거진 스크롤", colors: ["#ffffff", "#0a0a0a", "#d5001c"], tone: "WHITE · BLACK" },
+    "4": { title: "벤토 그리드 & 스마트 분양 허브", desc: "벤토 그리드 히어로와 실시간 용도·층·가격 필터, 원클릭 상담 폼", colors: ["#f1f1ed", "#1f3cff", "#12120f"], tone: "LIGHT · BLUE" },
+    "5": { title: "아키텍처럴 스톤 & 채광·타입 비교 쇼룸", desc: "웜 아이보리와 도면 그리드, 타입 3개 비교와 층별 스태킹 쇼룸", colors: ["#f5f2eb", "#9c6a4a", "#1d1b17"], tone: "STONE · CLAY" }
+  };
+  var order = ["1","2","3","4","5"];
+  var cur = "1";
+
+  var frame = document.getElementById("frame");
+  var loader = document.getElementById("loader");
+  var loadTxt = document.getElementById("loadTxt");
+  var segs = document.getElementById("segs");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var open = document.getElementById("open");
+  var num = document.getElementById("num");
+  var title = document.getElementById("title");
+  var desc = document.getElementById("desc");
+  var swatch = document.getElementById("swatch");
+  var live = document.getElementById("live");
+
+  function pad(n){ return n < 10 ? "0" + n : String(n); }
+
+  function apply(i, push){
+    var o = OPTIONS[i];
+    if (!o) return;
+    cur = i;
+    [].forEach.call(segs.children, function(b){
+      var on = b.getAttribute("data-i") === i;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    num.textContent = "OPTION " + pad(Number(i));
+    title.textContent = o.title;
+    desc.textContent = o.desc;
+    var chips = o.colors.map(function(c){ return "<i style='background:" + c + "'></i>"; }).join("");
+    swatch.innerHTML = chips + "<span>" + o.tone + "</span>";
+    open.href = i + "/index.html";
+    loadTxt.textContent = "OPTION " + pad(Number(i)) + " LOADING";
+    loader.classList.remove("hide");
+    frame.src = i + "/index.html?embed=1";
+    live.textContent = "시안 " + i + "안 · " + o.title;
+    if (push !== false){
+      try { history.replaceState(null, "", "#" + i); } catch(e) { location.hash = i; }
+    }
+    document.title = "마포 뉴매드 시안 " + i + "안 · " + o.title;
+  }
+
+  frame.addEventListener("load", function(){ setTimeout(function(){ loader.classList.add("hide"); }, 120); });
+
+  segs.addEventListener("click", function(e){
+    var b = e.target.closest(".seg");
+    if (!b) return;
+    apply(b.getAttribute("data-i"));
+  });
+  function step(d){
+    var k = order.indexOf(cur) + d;
+    if (k < 0) k = order.length - 1;
+    if (k >= order.length) k = 0;
+    apply(order[k]);
+  }
+  prev.addEventListener("click", function(){ step(-1); });
+  next.addEventListener("click", function(){ step(1); });
+
+  document.addEventListener("keydown", function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "ArrowRight"){ e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); step(-1); }
+    else if (/^[1-5]$/.test(e.key)){ apply(e.key); }
+  });
+
+  var start = (location.hash || "").replace("#", "");
+  apply(OPTIONS[start] ? start : "1", false);
+})();
+</script>
+</body>
+</html>

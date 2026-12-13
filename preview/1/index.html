@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>마포 뉴매드 · 1안 시네마틱 스카이라인</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="마포 뉴매드 개인 분양 프리뷰 — 1안 시네마틱 스카이라인. 마포역 88m, 145실, 전 세대 복층.">
+<style>
+:root{
+  --bg:#0a0a0b;
+  --bg-2:#0e0e10;
+  --bg-3:#131315;
+  --gold:#c9b795;
+  --gold-dim:rgba(201,183,149,.42);
+  --line:rgba(201,183,149,.16);
+  --line-soft:rgba(255,255,255,.09);
+  --ink:#f4f1ea;
+  --ink-2:#cfc9bd;
+  --dim:#8d887e;
+  --pad:clamp(20px,4.4vw,76px);
+  --max:1460px;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.62;font-weight:400;letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  word-break:keep-all;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:#0a0a0b}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{
+  font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;font-weight:500;
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold-dim)}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1.02}
+em{font-family:var(--serif);font-style:italic;color:var(--gold);letter-spacing:-.01em}
+.lede{color:var(--ink-2);font-size:clamp(14px,1.15vw,17px);line-height:1.75;max-width:52ch;font-weight:300}
+
+/* ---------- top bar ---------- */
+.top{
+  position:fixed;inset:0 0 auto 0;z-index:80;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:20px var(--pad);
+  background:linear-gradient(to bottom,rgba(8,8,9,.86),rgba(8,8,9,0));
+  transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s;
+  border-bottom:1px solid transparent;
+}
+.top.solid{background:rgba(9,9,10,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line);padding-top:14px;padding-bottom:14px}
+.brand{font-size:12px;letter-spacing:.42em;font-weight:500;white-space:nowrap}
+.brand span{color:var(--gold)}
+.topsteps{display:flex;gap:26px;font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.topsteps b{color:var(--gold);font-weight:500}
+.topsteps span{position:relative;padding-bottom:4px}
+.topsteps span.on{color:var(--ink)}
+.topsteps span.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold)}
+.topright{display:flex;align-items:center;gap:18px}
+.topcta{
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid var(--gold-dim);padding:9px 16px;color:var(--gold);
+  transition:background .4s var(--ease),color .4s var(--ease);
+  white-space:nowrap;
+}
+.topcta:hover{background:var(--gold);color:#0a0a0b}
+.progress{position:fixed;top:0;left:0;right:0;height:1px;z-index:90;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-dim),var(--gold))}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  transform:scale(1.06);animation:drift 26s ease-out forwards;filter:saturate(.82) contrast(1.04) brightness(.78)}
+@keyframes drift{to{transform:scale(1.14) translate3d(0,-1.2%,0)}}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(120% 80% at 22% 88%,rgba(8,8,9,.9) 0%,rgba(8,8,9,.35) 45%,rgba(8,8,9,0) 72%),
+    linear-gradient(to bottom,rgba(8,8,9,.72) 0%,rgba(8,8,9,.12) 32%,rgba(8,8,9,.55) 74%,var(--bg) 100%);
+}
+.hero-inner{padding:0 var(--pad) clamp(24px,5vh,54px);max-width:var(--max);width:100%;margin:0 auto}
+.hero h1{font-size:clamp(46px,8.6vw,124px);margin:18px 0 0}
+.hero h1 em{display:inline-block;padding-right:.06em}
+.hero .lede{margin-top:22px;max-width:44ch;color:#ded8cc}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;padding:15px 26px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;
+  border:1px solid var(--gold);color:var(--gold);
+  transition:background .45s var(--ease),color .45s var(--ease),gap .45s var(--ease);
+}
+.btn:hover{background:var(--gold);color:#0a0a0b;gap:18px}
+.btn.solid{background:var(--gold);color:#0a0a0b}
+.btn.solid:hover{background:transparent;color:var(--gold)}
+.btn.ghost{border-color:rgba(255,255,255,.22);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink);background:var(--ink);color:#0a0a0b}
+.hero-stats{
+  list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--line);
+  margin:clamp(28px,5vh,58px) 0 0;
+}
+.hero-stats li{padding:16px 18px 2px 0;border-right:1px solid var(--line)}
+.hero-stats li:last-child{border-right:0}
+.hero-stats b{display:block;font-size:clamp(20px,2.3vw,30px);font-weight:300;letter-spacing:-.02em;color:var(--ink)}
+.hero-stats span{display:block;font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-top:6px}
+.scrollcue{
+  position:absolute;right:var(--pad);bottom:clamp(120px,20vh,190px);
+  writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.42em;color:var(--dim);
+  display:flex;align-items:center;gap:14px;
+}
+.scrollcue i{display:block;width:1px;height:56px;background:linear-gradient(var(--gold-dim),transparent);animation:cue 2.6s infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+/* ---------- section shell ---------- */
+section{position:relative}
+.sec-head{display:flex;flex-direction:column;gap:16px;padding:clamp(76px,11vw,148px) 0 clamp(34px,5vw,64px)}
+.sec-head h2{font-size:clamp(30px,4.4vw,60px)}
+.sec-num{font-size:10px;letter-spacing:.32em;color:var(--gold)}
+
+/* ---------- scene ---------- */
+.scene{padding-bottom:clamp(70px,9vw,130px)}
+.scene-media{position:relative;height:clamp(340px,62vh,660px);overflow:hidden;margin-top:8px}
+.scene-media img{width:100%;height:118%;object-fit:cover;filter:saturate(.8) brightness(.72) contrast(1.05);will-change:transform}
+.scene-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,11,.92),rgba(10,10,11,.12) 55%,rgba(10,10,11,.35))}
+.scene-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:clamp(22px,3vw,40px);
+  display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(18px,4vw,60px);align-items:end;
+}
+.scene-cap h3{font-size:clamp(21px,2.5vw,34px);line-height:1.22;letter-spacing:-.02em}
+.scene-cap p{font-size:13px;color:#c9c3b7;line-height:1.8;font-weight:300}
+.scene-cap .big{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,40px);color:var(--gold);display:block;margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);margin-top:1px}
+.facts div{background:var(--bg);padding:clamp(20px,2.4vw,30px)}
+.facts b{display:block;font-size:clamp(17px,1.7vw,22px);font-weight:300;color:var(--ink)}
+.facts span{display:block;margin-top:6px;font-size:11px;color:var(--dim);letter-spacing:.06em}
+
+/* ---------- tour ---------- */
+.tour{background:linear-gradient(to bottom,var(--bg) 0%,var(--bg-2) 22%,var(--bg-2) 100%);border-top:1px solid var(--line-soft)}
+.tour-inner{max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(80px,10vw,150px)}
+.crumb{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px}
+.crumb li{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:10px;transition:color .4s}
+.crumb li::before{content:attr(data-n);font-family:var(--serif);font-size:12px;color:var(--gold-dim)}
+.crumb li.on{color:var(--ink)}
+.crumb li.on::before{color:var(--gold)}
+.crumb li.done{cursor:pointer}
+.crumb li.done:hover{color:var(--gold)}
+.crumb li:not(.on):not(.done)::after{content:"";width:18px;height:1px;background:var(--line-soft)}
+
+.stage{position:relative;margin-top:clamp(28px,4vw,46px);min-height:clamp(380px,54vh,560px)}
+.panel{display:none;animation:panelIn .7s var(--ease) both}
+.panel.on{display:block}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.zone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.zone{
+  position:relative;text-align:left;padding:clamp(22px,2.6vw,34px);
+  border:1px solid var(--line);background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  min-height:clamp(200px,26vh,258px);display:flex;flex-direction:column;justify-content:space-between;
+  transition:border-color .5s var(--ease),transform .5s var(--ease),background .5s var(--ease);
+  overflow:hidden;
+}
+.zone::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.zone:hover,.zone:focus-visible{border-color:var(--gold-dim);transform:translateY(-4px);background:linear-gradient(155deg,rgba(201,183,149,.1),rgba(255,255,255,.015))}
+.zone:hover::after,.zone:focus-visible::after{transform:scaleX(1)}
+.zone .zn{font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:.1em}
+.zone h3{font-size:clamp(19px,2.1vw,27px);margin-top:auto;letter-spacing:-.02em}
+.zone .zm{font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-top:8px}
+.zone .zc{position:absolute;top:clamp(22px,2.6vw,34px);right:clamp(22px,2.6vw,34px);font-size:10px;letter-spacing:.18em;color:var(--gold-dim)}
+.zone p{font-size:12.5px;color:var(--dim);margin-top:14px;line-height:1.7}
+
+.floor-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,64px);align-items:start}
+.floor-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.floor-list button{
+  background:var(--bg-2);padding:11px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  transition:background .35s,color .35s;
+}
+.floor-list button b{font-size:13px;font-weight:400;letter-spacing:.02em}
+.floor-list button i{font-style:normal;font-size:9px;letter-spacing:.1em;color:var(--dim);transition:color .35s}
+.floor-list button:hover,.floor-list button:focus-visible{background:rgba(201,183,149,.14)}
+.floor-list button:hover i{color:var(--gold)}
+.floor-list button.empty{opacity:.3;pointer-events:none}
+.floor-side h3{font-size:clamp(20px,2.2vw,28px);margin-bottom:12px}
+.floor-side p{font-size:13px;color:var(--dim);line-height:1.8;max-width:40ch}
+.floor-side .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.floor-side .mini div{border-top:1px solid var(--line);padding-top:12px}
+.floor-side .mini b{display:block;font-size:19px;font-weight:300;color:var(--gold)}
+.floor-side .mini span{font-size:10.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+
+.unit-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:20px}
+.unit-head h3{font-size:clamp(19px,2vw,26px)}
+.unit-head .u-back{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold-dim);padding-bottom:3px}
+.unit-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.u-card{
+  background:var(--bg-2);text-align:left;padding:18px 18px 20px;position:relative;
+  display:flex;flex-direction:column;gap:10px;transition:background .4s var(--ease);
+}
+.u-card:hover,.u-card:focus-visible{background:rgba(201,183,149,.1)}
+.u-card .utop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.u-card .uno{font-size:15px;letter-spacing:.04em}
+.u-card .uty{font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:.1em}
+.u-card .umeta{font-size:11px;color:var(--dim);letter-spacing:.04em}
+.u-card .uprice{font-size:15px;font-weight:300;color:var(--ink);margin-top:2px}
+.u-card .uprice small{font-size:10px;color:var(--dim);margin-left:4px;letter-spacing:.06em}
+.u-card .ulease{position:absolute;top:14px;right:14px;font-size:8.5px;letter-spacing:.14em;color:var(--gold-dim);border:1px solid var(--gold-dim);padding:2px 5px}
+.u-card .arr{position:absolute;right:16px;bottom:16px;font-size:12px;color:var(--gold-dim);transition:transform .4s var(--ease),color .4s}
+.u-card:hover .arr{transform:translateX(5px);color:var(--gold)}
+
+/* ---------- building band ---------- */
+.band{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);margin-top:clamp(60px,8vw,110px)}
+.band-media{position:relative;min-height:340px;overflow:hidden}
+.band-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.8)}
+.band-media::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(10,10,11,0) 40%,rgba(10,10,11,.55))}
+.band-body{padding:clamp(28px,4vw,64px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.band-body h3{font-size:clamp(23px,2.8vw,38px);line-height:1.15}
+.band-body p{font-size:13.5px;color:var(--ink-2);line-height:1.85;max-width:46ch;font-weight:300}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:10px 26px;font-size:12.5px;border-top:1px solid var(--line);padding-top:20px}
+.spec dt{color:var(--dim);letter-spacing:.06em}
+.spec dd{color:var(--ink-2);text-align:right}
+
+/* ---------- market ---------- */
+.market{padding:clamp(70px,9vw,120px) 0}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.mgrid div{background:var(--bg);padding:clamp(24px,3vw,40px)}
+.mgrid b{display:block;font-family:var(--serif);font-size:clamp(34px,4.4vw,58px);color:var(--gold);font-weight:400;line-height:1;letter-spacing:-.02em}
+.mgrid p{font-size:12.5px;color:var(--dim);margin-top:14px;line-height:1.75}
+.mnote{font-size:11px;color:#6d6961;margin-top:18px;letter-spacing:.03em}
+
+/* ---------- contact ---------- */
+.contact{background:var(--bg-3);border-top:1px solid var(--line)}
+.contact-in{max-width:var(--max);margin:0 auto;padding:clamp(64px,9vw,120px) var(--pad);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.contact h2{font-size:clamp(28px,3.8vw,52px);line-height:1.1}
+.contact .lede{margin-top:18px}
+.contact .mail{display:inline-block;margin-top:8px;font-family:var(--serif);font-size:clamp(19px,2.2vw,28px);color:var(--gold);border-bottom:1px solid var(--gold-dim);padding-bottom:4px}
+.contact .side{border-left:1px solid var(--line);padding-left:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+.contact .side p{font-size:12.5px;color:var(--dim);line-height:1.8}
+.foot{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;padding:22px var(--pad) 34px;font-size:10.5px;color:#68645c;letter-spacing:.06em;border-top:1px solid var(--line-soft)}
+
+/* ---------- unit overlay ---------- */
+.fx{position:fixed;inset:0;z-index:120;display:none;background:rgba(6,6,7,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.fx.on{display:flex;flex-direction:column;animation:fxIn .55s var(--ease) both}
+@keyframes fxIn{from{opacity:0}to{opacity:1}}
+.fx-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad);border-bottom:1px solid var(--line)}
+.fx-bar .fb{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.fx-bar .fc{font-size:10px;letter-spacing:.3em;color:var(--dim)}
+.fx-body{flex:1;overflow-y:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:start;max-width:1240px;width:100%;margin:0 auto;padding:clamp(24px,4vw,56px) var(--pad) 60px}
+.fx-plan{background:#fff;padding:clamp(14px,2vw,26px);position:relative;animation:up .7s .05s var(--ease) both}
+.fx-plan img{width:100%;height:auto}
+.fx-plan figcaption{color:#6a6a66;font-size:10.5px;letter-spacing:.08em;margin-top:12px;display:flex;justify-content:space-between;gap:10px}
+.fx-plan .none{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#8a8a85;font-size:12.5px;text-align:center;padding:20px;background:repeating-linear-gradient(45deg,#fbfbfa,#fbfbfa 12px,#f4f4f1 12px,#f4f4f1 13px)}
+.fx-info{animation:up .7s .12s var(--ease) both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.fx-info .ty{font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.fx-info h3{font-size:clamp(38px,5.4vw,72px);margin:6px 0 0;letter-spacing:-.04em}
+.fx-info h3 small{font-size:.36em;letter-spacing:.02em;color:var(--dim);margin-left:10px;font-family:var(--sans);font-weight:300}
+.fx-price{margin:26px 0 6px;font-size:clamp(22px,2.6vw,32px);color:var(--ink);font-weight:300;letter-spacing:-.01em}
+.fx-price span{font-size:12px;color:var(--dim);margin-left:6px;letter-spacing:.1em}
+.fx-dl{display:grid;grid-template-columns:1fr auto;gap:0;margin-top:22px;border-top:1px solid var(--line-soft)}
+.fx-dl div{display:contents}
+.fx-dl dt,.fx-dl dd{padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px}
+.fx-dl dt{color:var(--dim);letter-spacing:.06em}
+.fx-dl dd{text-align:right;color:var(--ink-2)}
+.fx-mail{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;padding:15px 28px;background:var(--gold);color:#0a0a0b;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:gap .4s var(--ease),background .4s}
+.fx-mail:hover{gap:20px;background:#dccfae}
+.fx-note{font-size:10.5px;color:#6d6961;line-height:1.75;margin-top:18px;max-width:46ch}
+
+/* ---------- back to hub ---------- */
+.backhub{position:fixed;left:var(--pad);bottom:22px;z-index:70;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line-soft);padding:8px 12px;background:rgba(10,10,11,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:color .3s,border-color .3s}
+.backhub:hover{color:var(--gold);border-color:var(--gold-dim)}
+body.embed .backhub{display:none}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .topsteps{display:none}
+  .floor-wrap{grid-template-columns:1fr}
+  .scene-cap{grid-template-columns:1fr;gap:12px}
+  .band{grid-template-columns:1fr}
+  .band-media{min-height:280px}
+  .contact-in{grid-template-columns:1fr}
+  .contact .side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:22px}
+  .fx-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .zone-grid{grid-template-columns:1fr}
+  .zone{min-height:auto;gap:18px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-stats li:nth-child(2){border-right:0}
+  .hero-stats li:nth-child(3),.hero-stats li:nth-child(4){border-top:1px solid var(--line);padding-top:16px}
+  .mgrid{grid-template-columns:1fr}
+  .scrollcue{display:none}
+  .unit-list{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+}
+@media(max-width:560px){
+  .brand{font-size:10.5px;letter-spacing:.3em}
+  .topcta{padding:8px 12px;font-size:9.5px}
+  .hero{min-height:96svh}
+  .hero h1{font-size:clamp(38px,11vw,54px)}
+  .hero-cta .btn{padding:13px 18px}
+  .sec-head{padding-top:64px}
+  .floor-list{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .unit-list{grid-template-columns:1fr 1fr}
+  .u-card{padding:14px}
+  .fx-bar .fc{display:none}
+  .fx-dl dt,.fx-dl dd{padding:9px 0;font-size:11.5px}
+  .contact .mail{font-size:17px;word-break:break-all}
+  .spec{grid-template-columns:1fr;gap:6px}
+  .spec dd{text-align:left;padding-bottom:8px;border-bottom:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="backhub" href="../index.html">← 시안 비교로</a>
+
+<header class="top" id="top">
+  <div class="brand">MAPO <span>NEWMAD</span></div>
+  <nav class="topsteps" aria-label="투어 단계">
+    <span data-step="0" class="on">01 장면</span>
+    <span data-step="1">02 타워</span>
+    <span data-step="2">03 세대</span>
+  </nav>
+  <div class="topright">
+    <a class="topcta" id="topMail" href="#">문의</a>
+  </div>
+</header>
+<div class="progress"><i id="pbar"></i></div>
+
+<main>
+  <section class="hero">
+    <div class="hero-media"><img src="../assets/img/aerial.jpg" alt="해 질 무렵 한강과 마포 뉴매드 타워" fetchpriority="high"></div>
+    <div class="hero-inner">
+      <p class="eyebrow">SEOUL · MAPO-GU · 2025년 6월 준공</p>
+      <h1>한강 위,<br><em>나만의</em> 주소.</h1>
+      <p class="lede">마포역 88미터, 145실 전부가 복층입니다. 거실 층고 3.92미터, 그 위로 다락이 한 층 더 올라갑니다. 개인 매수자에게 호실 단위로 공급합니다.</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#tour">세대 둘러보기 →</a>
+        <a class="btn ghost" href="#contact">분양 자료 요청</a>
+      </div>
+      <ul class="hero-stats">
+        <li><b>145<small style="font-size:.55em;letter-spacing:.1em"> 실</small></b><span>분양 대상</span></li>
+        <li><b>88<small style="font-size:.55em;letter-spacing:.1em"> m</small></b><span>마포역 4번 출구</span></li>
+        <li><b>3.92<small style="font-size:.55em;letter-spacing:.1em"> m</small></b><span>거실 층고</span></li>
+        <li><b>1,711.3<small style="font-size:.55em;letter-spacing:.1em"> 억</small></b><span>145실 합계</span></li>
+      </ul>
+    </div>
+    <div class="scrollcue"><i></i>SCROLL</div>
+  </section>
+
+  <section class="scene">
+    <div class="wrap sec-head reveal">
+      <p class="sec-num">01 — 장면</p>
+      <h2>모퉁이에 역이 있고,<br>앞에는 <em>한강</em>이 있습니다.</h2>
+      <p class="lede">마포대로를 따라 20개 층이 올라갑니다. 1층에는 상가, 지하에는 웰니스 층, 그 위로 복층 주거가 놓입니다. 여의도까지 두 개 역, 광화문까지 다섯 개 역.</p>
+    </div>
+    <div class="scene-media">
+      <img id="parallax" src="../assets/img/river.jpg" alt="한강과 여의도 스카이라인을 마주한 복층 거실과 테라스">
+      <div class="scene-cap">
+        <h3><span class="big">88 metres</span>역이 건물 모퉁이에 붙어 있습니다.</h3>
+        <p>마포역 4번 출구에서 88미터. 공덕에서 공항철도로 갈아타면 김포공항 18분, 인천공항 56분입니다. 홍대·연세대·서강대도 가까운 거리입니다.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="facts reveal">
+        <div><b>서울 마포구 마포대로 26</b><span>대지 2,897.60㎡ · 연면적 38,392.63㎡</span></div>
+        <div><b>지하 7층 ~ 지상 20층 · 97.66m</b><span>용적률 799.94% · 건폐율 59.54%</span></div>
+        <div><b>323실 중 145실</b><span>주거 76 · 코리빙 40 · 상가 19 · 업무 10</span></div>
+        <div><b>조선일보 미래건축 대상 2023</b><span>오피스텔 부문 대상</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="tour">
+    <div class="tour-inner">
+      <div class="sec-head reveal" style="padding-bottom:0">
+        <p class="sec-num">02 — 3단 몰입형 투어</p>
+        <h2>타워에서 <em>세대 안</em>으로.</h2>
+        <p class="lede">구역을 고르고, 층을 고르고, 호실로 들어갑니다. 세 단계면 평면도와 분양가까지 한 번에 확인할 수 있습니다.</p>
+        <ol class="crumb" id="crumb">
+          <li data-go="1" data-n="01" class="on">구역</li>
+          <li data-go="2" data-n="02">층</li>
+          <li data-go="3" data-n="03">세대</li>
+        </ol>
+      </div>
+
+      <div class="stage">
+        <div class="panel on" id="panel1">
+          <div class="zone-grid" id="zones"></div>
+        </div>
+
+        <div class="panel" id="panel2">
+          <div class="floor-wrap">
+            <div>
+              <div class="floor-list" id="floorList" role="group" aria-label="층 선택"></div>
+            </div>
+            <div class="floor-side">
+              <p class="u-back" style="display:none"></p>
+              <h3 id="floorTitle">층을 고르십시오.</h3>
+              <p id="floorDesc">왼쪽에서 층을 누르면 그 층에 남아 있는 호실이 열립니다. 회색으로 표시된 층은 이 구역에 분양 호실이 없습니다.</p>
+              <div class="mini" id="floorMini"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="panel3">
+          <div class="unit-head">
+            <h3 id="unitTitle"></h3>
+            <button class="u-back" id="unitBack">← 층 다시 고르기</button>
+          </div>
+          <div class="unit-list" id="unitList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-media"><img src="../assets/img/bronze.jpg" alt="샴페인 브론즈 루버와 석재 외관 디테일" loading="lazy"></div>
+    <div class="band-body">
+      <p class="sec-num">03 — 건물</p>
+      <h3>브론즈와 석재,<br>그리고 <em>선큰 가든</em>.</h3>
+      <p>지하 3층은 세 개 층에 걸쳐 빛이 들어오는 선큰 가든으로 열립니다. 그 둘레에 실내 수영장, 피트니스 클럽, 와인 라이브러리, 워크 라운지가 한 층에 모입니다.</p>
+      <dl class="spec">
+        <dt>규모</dt><dd>지하 7층 ~ 지상 20층 · 97.66m</dd>
+        <dt>준공</dt><dd>2025년 6월</dd>
+        <dt>주차</dt><dd>260대</dd>
+        <dt>층고</dt><dd>거실 3.92m · 다락 1.10m (호실별 차이)</dd>
+        <dt>어메니티</dt><dd>실내 수영장 · 피트니스 클럽 · 와인 라이브러리 · 선큰 가든 · 컨시어지</dd>
+        <dt>테마</dt><dd>CARAVAN · TEPEE · YACHT</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="market">
+    <div class="wrap">
+      <div class="sec-head reveal" style="padding-bottom:34px">
+        <p class="sec-num">04 — 시장</p>
+        <h2>서울 오피스텔 임대료가<br><em>최고치</em>입니다.</h2>
+      </div>
+      <div class="mgrid reveal">
+        <div><b>5.15%</b><p>2026년 9월 서울 오피스텔 임대수익률, 역대 최고</p></div>
+        <div><b>81.6%</b><p>2026년 1~9월 서울 오피스텔 신규 임대차 가운데 월세 비중</p></div>
+        <div><b>961,000원</b><p>같은 달 평균 월세, 1년 전보다 4.3% 상승</p></div>
+      </div>
+      <p class="mnote">출처: 국토교통부 실거래가 공개시스템, 한국부동산원 오피스텔 가격동향조사(2026년 3분기). 투자 권유가 아닌 일반 정보입니다.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-in">
+      <div>
+        <p class="sec-num">05 — 문의</p>
+        <h2>매도인과<br><em>직접</em> 이야기하십시오.</h2>
+        <p class="lede">호실별 분양가 목록, 평면도, 임대 조건, 방문 일정을 비공개로 보내 드립니다.</p>
+        <a class="mail" id="contactMail" href="#">ir@maponewmad.com</a>
+      </div>
+      <div class="side">
+        <p>분양은 한 곳에서 받습니다. 관심 호실을 알려 주시면 해당 호실의 평면도와 분양가를 함께 보내 드립니다.</p>
+        <p>서울 현장 방문 또는 화상 안내가 가능하며, 한국 시간 기준 영업일 하루 안에 회신드립니다.</p>
+        <a class="btn" id="contactBtn" href="#" style="align-self:flex-start">메일 보내기 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>서울특별시 마포구 마포대로 26 · 시행사 직접 판매</span>
+  <span>이미지는 CG이며 실제와 다를 수 있습니다. 층고·마감·조망은 호실별로 다릅니다.</span>
+  <span>© 2026 마포 뉴매드</span>
+</footer>
+
+<div class="fx" id="fx" role="dialog" aria-modal="true" aria-labelledby="fxTitle">
+  <div class="fx-bar">
+    <button class="fb" id="fxBack">← 돌아가기</button>
+    <div class="fc" id="fxCrumb">UNIT</div>
+    <button class="fb" id="fxClose">닫기 ✕</button>
+  </div>
+  <div class="fx-body">
+    <figure class="fx-plan" id="fxPlanWrap"></figure>
+    <div class="fx-info">
+      <p class="ty" id="fxType"></p>
+      <h3 id="fxTitle">—</h3>
+      <p class="fx-price" id="fxPrice"></p>
+      <dl class="fx-dl" id="fxDl"></dl>
+      <a class="fx-mail" id="fxMail" href="#">이 호실 문의하기 →</a>
+      <p class="fx-note">분양가는 계약면적을 기준으로 호실별 산정한 금액이며 원화로 표시합니다. 층과 조망에 따른 조정을 포함한 최종 금액은 계약으로 확정합니다. 평면도는 안내용이며 실제 시공과 다를 수 있습니다.</p>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/nm.js"></script>
+<script>
+(function(){
+  "use strict";
+  var N = window.NM;
+  if (location.search.indexOf("embed") > -1) document.body.classList.add("embed");
+
+  var topMail = document.getElementById("topMail");
+  var contactMail = document.getElementById("contactMail");
+  var contactBtn = document.getElementById("contactBtn");
+  var general = N.mailtoGeneral("마포 뉴매드 분양 자료와 호실별 분양가 목록을 요청드립니다.");
+  topMail.href = general;
+  contactMail.href = general;
+  contactMail.textContent = N.facts.mail;
+  contactBtn.href = general;
+
+  /* scroll state */
+  var top = document.getElementById("top");
+  var pbar = document.getElementById("pbar");
+  var parallax = document.getElementById("parallax");
+  var steps = [].slice.call(document.querySelectorAll(".topsteps span"));
+  var sections = [document.querySelector(".hero"), document.getElementById("tour"), document.querySelector(".band")];
+
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    pbar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+    top.classList.toggle("solid", y > 60);
+    if (parallax){
+      var r = parallax.parentNode.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight){
+        var p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        parallax.style.transform = "translate3d(0," + (p * -46).toFixed(1) + "px,0)";
+      }
+    }
+    var active = 0;
+    sections.forEach(function(s, i){
+      if (s && s.getBoundingClientRect().top < window.innerHeight * 0.55) active = i;
+    });
+    steps.forEach(function(el, i){ el.classList.toggle("on", i === active); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* reveals */
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    [].forEach.call(document.querySelectorAll(".reveal"), function(el){ io.observe(el); });
+  } else {
+    [].forEach.call(document.querySelectorAll(".reveal"), function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- 3-step tour ---------- */
+  var zones = [
+    { seg: "Residential", n: "01", title: "레지던스", meta: "5F – 20F · 76실", desc: "원룸부터 투룸까지 복층. 타입 A~L, 전용 25.8~80.0㎡." },
+    { seg: "Co-living", n: "02", title: "코리빙", meta: "3F – 4F · 40실", desc: "별도 출입구를 둔 두 개의 연속 층. 장기 체류와 서비스드 임대에 맞춘 규모." },
+    { seg: null, n: "03", title: "상가 · 업무", meta: "1F · B1F · B2F · 29실", desc: "마포대로변 1층 상가 19실과 지하 2층 업무 10실." }
+  ];
+  var zoneHost = document.getElementById("zones");
+  zoneHost.innerHTML = zones.map(function(z, i){
+    return '<button class="zone" data-zone="' + i + '">'
+      + '<span class="zn">' + z.n + '</span>'
+      + '<span class="zc">' + z.meta + '</span>'
+      + '<div><h3>' + z.title + '</h3><p>' + z.desc + '</p></div>'
+      + '</button>';
+  }).join("");
+
+  var crumb = document.getElementById("crumb");
+  var panels = { 1: document.getElementById("panel1"), 2: document.getElementById("panel2"), 3: document.getElementById("panel3") };
+  var state = { step: 1, seg: null, segTitle: "", floor: null };
+
+  function goto(step){
+    state.step = step;
+    Object.keys(panels).forEach(function(k){ panels[k].classList.toggle("on", Number(k) === step); });
+    [].forEach.call(crumb.children, function(li){
+      var g = Number(li.getAttribute("data-go"));
+      li.classList.toggle("on", g === step);
+      li.classList.toggle("done", g < step);
+    });
+  }
+  crumb.addEventListener("click", function(e){
+    var li = e.target.closest("li[data-go]");
+    if (!li) return;
+    var g = Number(li.getAttribute("data-go"));
+    if (g <= state.step) goto(g);
+  });
+
+  var floorList = document.getElementById("floorList");
+  var floorTitle = document.getElementById("floorTitle");
+  var floorDesc = document.getElementById("floorDesc");
+  var floorMini = document.getElementById("floorMini");
+
+  function unitsAt(floor){
+    return N.units.filter(function(u){
+      if (u.f !== floor) return false;
+      return state.seg ? u.seg === state.seg : (u.seg === "Retail" || u.seg === "Office");
+    });
+  }
+
+  function buildFloors(){
+    var levels = N.levels.slice().reverse();
+    floorList.innerHTML = levels.map(function(f){
+      var n = unitsAt(f).length;
+      return '<button data-floor="' + f + '" class="' + (n ? "" : "empty") + '"' + (n ? "" : " tabindex=\"-1\"") + '>'
+        + '<b>' + N.floor(f) + '</b><i>' + (n ? n + "실" : "—") + '</i></button>';
+    }).join("");
+    var segUnits = N.units.filter(function(u){ return state.seg ? u.seg === state.seg : (u.seg === "Retail" || u.seg === "Office"); });
+    var minP = Math.min.apply(null, segUnits.map(function(u){ return u.p; }));
+    var maxP = Math.max.apply(null, segUnits.map(function(u){ return u.p; }));
+    var floors = segUnits.map(function(u){ return u.f; }).filter(function(v, i, a){ return a.indexOf(v) === i; });
+    var upper = floors.filter(function(f){ return !/^B/.test(f); }).map(Number).sort(function(a, b){ return b - a; });
+    floorTitle.textContent = state.segTitle + " · " + segUnits.length + "실";
+    floorDesc.textContent = "분양 중인 층을 누르면 그 층의 호실이 열립니다. 아래에서 구역 전체의 범위를 먼저 볼 수 있습니다.";
+    floorMini.innerHTML =
+      '<div><b>' + N.won(minP) + '</b><span>최저 분양가</span></div>'
+      + '<div><b>' + N.won(maxP) + '</b><span>최고 분양가</span></div>'
+      + '<div><b>' + floors.length + '개 층</b><span>분양 층수</span></div>'
+      + '<div><b>' + (upper.length ? N.floor(String(upper[0])) : "—") + '</b><span>최고층 호실</span></div>';
+  }
+
+  floorList.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-floor]");
+    if (!b) return;
+    openFloor(b.getAttribute("data-floor"));
+  });
+
+  var unitList = document.getElementById("unitList");
+  var unitTitle = document.getElementById("unitTitle");
+
+  function openFloor(floor){
+    state.floor = floor;
+    var list = unitsAt(floor).sort(function(a, b){ return b.p - a.p; });
+    unitTitle.textContent = N.floor(floor) + " · " + list.length + "실";
+    unitList.innerHTML = list.map(function(u){
+      var pos = N.units.indexOf(u);
+      return '<button class="u-card" data-i="' + pos + '">'
+        + (u.st ? '<span class="ulease">' + (u.st === "lease" ? "장기임대" : "임대 중") + '</span>' : '')
+        + '<span class="utop"><span class="uno">' + u.u + '호</span><span class="uty">' + u.ty + '</span></span>'
+        + '<span class="umeta">' + N.floor(u.f) + ' · 전용 ' + u.ex.toFixed(2) + '㎡</span>'
+        + '<span class="uprice">' + N.won(u.p) + '<small>원</small></span>'
+        + '<span class="arr">→</span>'
+        + '</button>';
+    }).join("");
+    goto(3);
+    unitList.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  document.getElementById("unitBack").addEventListener("click", function(){ goto(2); });
+
+  zoneHost.addEventListener("click", function(e){
+    var b = e.target.closest("[data-zone]");
+    if (!b) return;
+    var z = zones[Number(b.getAttribute("data-zone"))];
+    state.seg = z.seg;
+    state.segTitle = z.title;
+    buildFloors();
+    goto(2);
+  });
+
+  /* ---------- unit overlay ---------- */
+  var fx = document.getElementById("fx");
+  var lastFocus = null;
+  var fxPlanWrap = document.getElementById("fxPlanWrap");
+  var fxType = document.getElementById("fxType");
+  var fxTitle = document.getElementById("fxTitle");
+  var fxPrice = document.getElementById("fxPrice");
+  var fxDl = document.getElementById("fxDl");
+  var fxMail = document.getElementById("fxMail");
+  var fxCrumb = document.getElementById("fxCrumb");
+
+  function openUnit(u){
+    lastFocus = document.activeElement;
+    var plan = N.plan(u);
+    fxPlanWrap.innerHTML = plan
+      ? '<img src="' + plan + '" alt="타입 ' + u.ty + ' 평면도"><figcaption><span>TYPE ' + u.ty + ' · 평면도</span><span>안내용</span></figcaption>'
+      : '<div class="none">이 호실의 평면도는 문의 시 제공합니다.<br>' + N.facts.mail + '</div><figcaption><span>' + u.u + '호</span><span>' + N.segKo(u.seg) + '</span></figcaption>';
+    fxType.textContent = "TYPE " + u.ty + " · " + N.segKo(u.seg) + (u.th && u.th !== "-" ? " · " + N.themeEn(u.th) : "");
+    fxTitle.innerHTML = u.u + "호" + '<small>' + N.floor(u.f) + '</small>';
+    fxPrice.innerHTML = N.won(u.p) + " 원" + '<span>전용 ' + u.ex.toFixed(2) + '㎡ · ' + N.pyeong(u.ex) + '평</span>';
+    var rows = [
+      ["층", N.floor(u.f)],
+      ["구역", N.segKo(u.seg)],
+      ["타입", u.ty],
+      ["전용면적", u.ex.toFixed(2) + "㎡ (" + N.pyeong(u.ex) + "평)"],
+      ["계약면적", u.ct.toFixed(2) + "㎡ (" + N.pyeong(u.ct) + "평)"],
+      ["분양가", N.won(u.p) + " 원"]
+    ];
+    if (u.th && u.th !== "-") rows.splice(3, 0, ["테마", N.themeEn(u.th)]);
+    if (u.st) rows.push(["상태", u.st === "lease" ? "장기임대 중" : "임대 중"]);
+    fxDl.innerHTML = rows.map(function(r){ return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
+    fxMail.href = N.mailto(u);
+    fxCrumb.textContent = "FLOOR " + String(u.f).replace("B", "B") + " · UNIT " + u.u;
+    fx.classList.add("on");
+    document.body.style.overflow = "hidden";
+    document.getElementById("fxBack").focus({ preventScroll: true });
+  }
+
+  function closeFx(){
+    fx.classList.remove("on");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  unitList.addEventListener("click", function(e){
+    var b = e.target.closest("[data-i]");
+    if (!b) return;
+    openUnit(N.units[Number(b.getAttribute("data-i"))]);
+  });
+
+  document.getElementById("fxBack").addEventListener("click", closeFx);
+  document.getElementById("fxClose").addEventListener("click", closeFx);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && fx.classList.contains("on")) closeFx();
+  });
+})();
+</script>
+</body>
+</html>
