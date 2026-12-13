@@ -28,7 +28,7 @@
   frame.style.height = h + "px";
   document.body.style.width = (w + 460) + "px";
   document.body.style.height = h + 20 + "px";
-  frame.src = "../" + u + "/index.html?embed=1";
+  frame.src = "../" + u + "/index.html?embed=1&v=" + Date.now() + ";
 
   var FORBID = [
     { label: "루프탑 수영장", re: /루프탑\s*수영장/ },

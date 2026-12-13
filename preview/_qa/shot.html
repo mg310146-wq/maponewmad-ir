@@ -18,8 +18,8 @@
 (function(){
   var q = new URLSearchParams(location.search);
   var u = q.get("u") || "1";
-  document.getElementById("d").src = "../" + u + "/index.html?embed=1";
-  document.getElementById("m").src = "../" + u + "/index.html?embed=1";
+  document.getElementById("d").src = "../" + u + "/index.html?embed=1&v=" + Date.now() + ";
+  document.getElementById("m").src = "../" + u + "/index.html?embed=1&v=" + Date.now() + ";
 })();
 </script>
 </body>

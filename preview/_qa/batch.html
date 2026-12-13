@@ -38,7 +38,7 @@
       var f = document.createElement("iframe");
       f.width = s.w; f.height = s.h;
       f.style.width = s.w + "px"; f.style.height = s.h + "px";
-      f.src = "../" + u + "/index.html?embed=1";
+      f.src = "../" + u + "/index.html?embed=1&v=" + Date.now() + ";
       host.appendChild(f);
       jobs.push({ u: u, w: s.w, h: s.h, tag: s.tag, f: f, done: false });
     });
