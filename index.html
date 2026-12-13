@@ -182,6 +182,7 @@ footer{
   .tagline{font-size:13.5px}
 }
 </style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body class="lang-en">
 
@@ -313,7 +314,8 @@ footer{
   function apply(){
     var d = DICT[lang] || DICT.en;
     root.setAttribute("lang", lang);
-    document.body.className = "lang-" + lang;
+    /* keep the reveal state: replacing className would drop "ready" and blank the page */
+    document.body.className = "lang-" + lang + (document.body.classList.contains("ready") ? " ready" : "");
     document.title = d.title;
     var els = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < els.length; i++){
@@ -358,9 +360,10 @@ footer{
   lang = detect();
   apply();
   bind();
-  window.requestAnimationFrame(function(){
-    document.body.classList.add("ready");
-  });
+  function reveal(){ document.body.classList.add("ready"); }
+  window.requestAnimationFrame(reveal);
+  /* never leave the page blank if the frame callback is missed */
+  window.setTimeout(reveal, 900);
 })();
 </script>
 </body>
