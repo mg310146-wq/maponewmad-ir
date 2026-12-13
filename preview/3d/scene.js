@@ -444,7 +444,7 @@ export function createScene(canvas, opts = {}) {
   ac.fillStyle = ag; ac.fillRect(0, 0, 256, 256);
   const apTex = new THREE.CanvasTexture(apC);
   apTex.colorSpace = THREE.SRGBColorSpace;
-  const apron = new THREE.Mesh(new THREE.PlaneGeometry(170, 150),
+  const apron = new THREE.Mesh(new THREE.PlaneGeometry(320, 280),
     new THREE.MeshBasicMaterial({ map: apTex, transparent: true, opacity: 0.5, depthWrite: false, color: 0xb9b2a4 }));
   apron.rotation.x = -Math.PI / 2;
   apron.position.set(0, 0.03, 6);
