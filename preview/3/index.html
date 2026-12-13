@@ -70,7 +70,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.045em;line-height:.96}
 .sec{border-bottom:1px solid var(--line)}
 .sec-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,64px);align-items:start;padding:clamp(40px,6vw,80px) 0 clamp(24px,3.4vw,44px)}
 .sec-head .idx{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--red);padding-top:8px}
-.sec-head h2{font-size:clamp(28px,4.2vw,58px)}
+.sec-head h2{font-size:clamp(28px,4.2vw,58px);line-height:1.12}
 .sec-head .sub{max-width:46ch;margin-top:18px}
 
 /* 01 position */
@@ -101,7 +101,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.045em;line-height:.96}
 
 /* 03 types */
 .types{padding-bottom:clamp(40px,6vw,76px)}
-.type-row{display:grid;grid-template-columns:96px minmax(0,1fr) 130px 110px 96px 30px;gap:clamp(8px,2vw,26px);align-items:center;padding:clamp(14px,1.8vw,22px) 0;border-top:1px solid var(--line);position:relative;transition:padding .35s var(--ease)}
+.type-row{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr) 130px 110px 96px 30px;gap:clamp(8px,2vw,26px);align-items:center;padding:clamp(14px,1.8vw,22px) 0;border-top:1px solid var(--line);position:relative;transition:padding .35s var(--ease)}
 .type-row:last-child{border-bottom:1px solid var(--line)}
 .type-row::before{content:"";position:absolute;left:-16px;top:0;bottom:0;width:2px;background:var(--red);transform:scaleY(0);transition:transform .35s var(--ease)}
 .type-row:hover::before,.type-row:focus-visible::before{transform:scaleY(1)}
@@ -544,7 +544,7 @@ body.embed .backhub{display:none}
 
   function render(){
     var list = sorted();
-    ucount.innerHTML = '<b>' + list.length + '실</b> / 145실';
+    ucount.innerHTML = state.seg === 'all' ? '<b>145실</b> 전체' : '<b>' + list.length + '실</b> / 145실';
     urows.innerHTML = list.slice(0, state.shown).map(rowHTML).join("");
     moreBtn.style.display = list.length > state.shown ? "" : "none";
     moreBtn.textContent = "더 보기 (" + Math.min(state.shown, list.length) + " / " + list.length + ")";

@@ -602,7 +602,7 @@ body.embed .backhub{display:none}
       function k(f){ return /^B/.test(f) ? -parseInt(f.slice(1), 10) : parseInt(f, 10); }
       return (k(b.f) - k(a.f)) || a.u.localeCompare(b.u);
     });
-    showCnt.innerHTML = '<b>' + showList.length + '</b>실' + (state.showType === "all" ? ' · 전체 145실' : ' · 타입 ' + state.showType);
+    showCnt.innerHTML = '<b>' + showList.length + '</b>실' + (state.showType === "all" ? ' · 전체' : ' · 타입 ' + state.showType);
     if (!showList.length){
       sgrid.innerHTML = '<div class="emptycmp" style="grid-column:1/-1">해당 타입의 분양 호실이 없습니다.</div>';
       moreBtn.style.display = "none";
