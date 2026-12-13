@@ -47,6 +47,12 @@
   function prepare(){
     var d, win;
     try { d = frame.contentDocument; win = frame.contentWindow; } catch(e){ panel.textContent = "cross-origin"; return; }
+    /* hide scrollbars so the content width matches the requested viewport */
+    if (new URLSearchParams(location.search).get("ns") === "1"){
+      var st = d.createElement("style");
+      st.textContent = "html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important}html{scrollbar-width:none}";
+      (d.head || d.documentElement).appendChild(st);
+    }
     /* force every image to load so lazy ones are included */
     [].forEach.call(d.querySelectorAll("img"), function(im){ try { im.loading = "eager"; } catch(e){} });
     if (d.body) win.scrollTo(0, 0);
