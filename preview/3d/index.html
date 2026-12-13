@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>마포 뉴매드 · 3D 시네마틱 시안</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="마포 뉴매드 145실. 한강과 마포대로, 그리고 스물 층의 타워를 3D로 돌려 보고 층과 세대를 열람하는 인터랙티브 시안.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preload" href="media/hero_poster.jpg" as="image">
+<style>
+:root{
+  --bg:#0b0b0c;
+  --bg-2:#111113;
+  --ink:#f4f2ed;
+  --dim:#8b8880;
+  --dim-2:#5f5d58;
+  --gold:#d8c3a0;
+  --gold-2:#b99a6e;
+  --line:rgba(255,255,255,.11);
+  --line-2:rgba(255,255,255,.06);
+  --pad:clamp(18px,3.6vw,54px);
+  --sans:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"SF Mono",ui-monospace,"Roboto Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --sky-glow:rgba(255,190,120,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+.mono{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------------------------------------------------------------- topbar */
+.top{
+  position:fixed;inset:0 0 auto;z-index:40;height:60px;
+  display:flex;align-items:center;gap:18px;
+  padding:0 var(--pad) 0 clamp(16px,3vw,40px);
+  background:linear-gradient(180deg,rgba(8,8,9,.86),rgba(8,8,9,0));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:background .4s var(--ease);
+}
+.top.solid{background:rgba(10,10,11,.92);border-bottom:1px solid var(--line-2)}
+.brand{display:flex;align-items:baseline;gap:9px;flex:0 0 auto}
+.brand b{font-size:12px;letter-spacing:.34em;font-weight:500}
+.brand i{width:16px;height:1px;background:var(--gold);opacity:.75;display:block;align-self:center}
+.brand span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold)}
+.top nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+.top nav a{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--dim);transition:color .3s}
+.top nav a:hover{color:var(--ink)}
+.top .cta{
+  margin-left:8px;border:1px solid rgba(216,195,160,.5);color:var(--gold);
+  padding:7px 14px;border-radius:999px;font-size:10.5px;letter-spacing:.06em;white-space:nowrap;
+  transition:all .3s var(--ease);
+}
+.top .cta:hover{background:var(--gold);color:#151412;border-color:var(--gold)}
+.backhub{
+  position:fixed;left:clamp(16px,3vw,40px);bottom:16px;z-index:30;
+  font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--dim-2);
+  border:1px solid var(--line-2);border-radius:999px;padding:6px 11px;background:rgba(10,10,11,.6);
+  transition:color .3s,border-color .3s;
+}
+.backhub:hover{color:var(--gold);border-color:rgba(216,195,160,.4)}
+
+/* ------------------------------------------------------------------ hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#07080a}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.04);transition:opacity 1.2s linear;
+  filter:saturate(1.07) contrast(1.05) brightness(1.03);
+}
+.hero-media video.b{opacity:0}
+.hero-media::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(110% 80% at 80% 6%,rgba(255,186,120,.10),transparent 62%),
+    linear-gradient(100deg,rgba(8,9,11,.78) 0%,rgba(8,9,11,.42) 34%,rgba(8,9,11,0) 58%),
+    linear-gradient(180deg,rgba(8,9,11,.34) 0%,rgba(8,9,11,.04) 26%,rgba(8,9,11,.48) 74%,rgba(8,9,11,.95) 100%);
+}
+.hero-inner{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 var(--pad) clamp(48px,9vh,104px);
+  max-width:1280px;margin:0 auto;width:100%;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,3.4vh,34px);
+  font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:#cfc7b8;
+}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 2px rgba(216,195,160,.6)}
+.eyebrow .sep{width:26px;height:1px;background:rgba(216,195,160,.45)}
+.hero h1{
+  font-size:clamp(34px,5.6vw,78px);line-height:1.0;letter-spacing:-.035em;font-weight:300;max-width:15ch;
+  text-wrap:balance;
+}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lede{
+  margin-top:clamp(16px,2.6vh,26px);max-width:42ch;
+  font-size:clamp(13px,1.32vw,16px);line-height:1.78;color:#cfcbc2;font-weight:300;
+}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,3.4vh,34px)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 22px;border-radius:999px;font-size:12.5px;letter-spacing:.02em;
+  transition:all .35s var(--ease);
+}
+.btn.solid{background:var(--ink);color:#12110f}
+.btn.solid:hover{background:var(--gold)}
+.btn.ghost{border:1px solid rgba(255,255,255,.28);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn .ar{font-family:var(--mono);font-size:11px;transform:translateY(-.5px)}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,54px);
+  margin-top:clamp(26px,4.6vh,52px);padding-top:clamp(18px,2.6vh,26px);
+  border-top:1px solid rgba(255,255,255,.14);list-style:none;
+}
+.hero-stats li{display:flex;flex-direction:column;gap:5px}
+.hero-stats b{font-size:clamp(17px,1.9vw,23px);font-weight:300;letter-spacing:-.01em}
+.hero-stats b small{font-family:var(--mono);font-size:.5em;letter-spacing:.12em;color:var(--gold);margin-left:3px}
+.hero-stats span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--dim)}
+.scrollcue{
+  position:absolute;right:var(--pad);bottom:clamp(44px,8vh,96px);z-index:2;
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.28em;color:#9c988e;
+}
+.scrollcue i{display:block;width:1px;height:46px;background:linear-gradient(180deg,rgba(216,195,160,.9),transparent);animation:cue 2.4s infinite}
+@keyframes cue{0%{transform:scaleY(.15);transform-origin:top;opacity:0}40%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.15);transform-origin:bottom;opacity:0}}
+
+/* ------------------------------------------------------------------ tower */
+.tower{
+  position:relative;height:100svh;min-height:620px;overflow:hidden;
+  background:
+    radial-gradient(90% 60% at 50% 0%,var(--sky-glow),transparent 70%),
+    linear-gradient(180deg,#08080a,#0d0e11 60%,#0a0a0c);
+}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.tower::after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(120% 100% at 50% 42%,transparent 38%,rgba(6,6,7,.55) 100%),
+    linear-gradient(100deg,rgba(8,8,9,.92) 0%,rgba(8,8,9,.55) 26%,rgba(8,8,9,0) 46%),
+    linear-gradient(180deg,rgba(8,8,9,.55),transparent 22%,transparent 74%,rgba(8,8,9,.72));
+}
+.grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.6'/></svg>");
+}
+.tower-head{
+  position:absolute;left:var(--pad);top:clamp(70px,11vh,104px);z-index:6;max-width:min(46ch,42vw);pointer-events:none;
+}
+.secnum{font-family:var(--mono);font-size:9px;letter-spacing:.26em;color:var(--gold);margin-bottom:12px}
+.tower-head h2{font-size:clamp(20px,2.6vw,34px);font-weight:300;letter-spacing:-.02em;line-height:1.25}
+.tower-head p{margin-top:12px;font-size:12.5px;line-height:1.7;color:#a9a59c;font-weight:300;max-width:36ch}
+.tower-head em{font-style:normal;color:var(--gold)}
+
+/* floor rail */
+.rail{
+  position:absolute;left:var(--pad);bottom:clamp(74px,11vh,96px);z-index:7;
+  display:flex;flex-direction:column-reverse;gap:1px;
+  max-height:min(58vh,520px);overflow-y:auto;scrollbar-width:none;
+  padding-right:6px;mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);
+}
+.rail::-webkit-scrollbar{display:none}
+.fl{
+  display:flex;align-items:center;gap:9px;padding:2.5px 0;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#aca69a;
+  transition:color .2s;white-space:nowrap;
+}
+.fl b{font-weight:400;width:28px;text-align:right}
+.fl i{width:14px;height:1px;background:currentColor;opacity:.5;transition:width .25s var(--ease),opacity .25s}
+.fl span{font-size:8px;letter-spacing:.16em;opacity:0;transition:opacity .25s;color:var(--gold)}
+.fl.on,.fl:hover{color:#fff}
+.fl.on i{width:30px;opacity:1;background:var(--gold)}
+.fl.on span{opacity:1}
+.fl.empty{opacity:.22;pointer-events:none}
+.fl .tag{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.55}
+
+/* panel */
+.panel{
+  position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);z-index:8;
+  width:min(376px,32vw);
+  background:rgba(14,14,16,.82);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--line);border-radius:16px;
+  padding:22px 22px 18px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+  transition:opacity .4s var(--ease),transform .4s var(--ease);
+}
+.panel .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.panel .fl-no{font-family:var(--mono);font-size:34px;letter-spacing:-.02em;line-height:1;font-weight:300}
+.panel .fl-no small{font-size:12px;letter-spacing:.1em;color:var(--gold);margin-left:3px}
+.panel .seg{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--gold);padding-top:5px;text-align:right}
+.panel .sub{margin-top:8px;font-size:11.5px;color:#a5a198;line-height:1.6}
+.panel .cnt{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:baseline}
+.panel .cnt b{font-size:12.5px;font-weight:400}
+.panel .cnt span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim)}
+.ulist{margin-top:6px;max-height:min(38vh,300px);overflow-y:auto;scrollbar-width:thin}
+.ulist::-webkit-scrollbar{width:3px}
+.ulist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16)}
+.urow{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:9px 2px;border-bottom:1px solid var(--line-2);
+  transition:background .2s,padding .2s;
+}
+.urow:hover{background:rgba(255,255,255,.04);padding-left:6px}
+.urow .no{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;width:52px;flex:0 0 auto}
+.urow .ty{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim);flex:0 0 auto}
+.urow .ar2{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--dim-2)}
+.urow .pr{font-size:11.5px;color:#ded9cf;flex:0 0 auto}
+.panel .hint{margin-top:12px;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--dim-2);line-height:1.7}
+.iconbtn{
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:11px;color:var(--dim);transition:all .25s
+}
+.iconbtn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* legend (default panel) */
+.legend{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+.lg{display:flex;align-items:center;gap:10px;font-size:11.5px;color:#c3beb4}
+.lg i{width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+.lg b{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim);font-weight:400}
+
+/* mood */
+.mood{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(18px,3.4vh,30px);z-index:8;
+  display:flex;align-items:center;gap:14px;
+  padding:9px 16px;border-radius:999px;
+  background:rgba(12,12,14,.72);border:1px solid var(--line);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.mood span{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--dim-2);transition:color .3s}
+.mood span.on{color:var(--gold)}
+.mood input{
+  -webkit-appearance:none;appearance:none;width:clamp(96px,14vw,168px);height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#9bb4cf,#e0b183,#243247);outline:none;cursor:pointer;
+}
+.mood input::-webkit-slider-thumb{
+  -webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#f4efe6;
+  box-shadow:0 0 0 4px rgba(244,239,230,.14),0 2px 8px rgba(0,0,0,.6);cursor:grab;
+}
+.mood input::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:#f4efe6;box-shadow:0 0 0 4px rgba(244,239,230,.14)}
+.hintbar{
+  position:absolute;right:var(--pad);bottom:clamp(18px,3.4vh,30px);z-index:6;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:#6f6c66;text-align:right;line-height:1.9;
+}
+.labels{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.lbl{
+  position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.62);
+  display:flex;align-items:center;gap:7px;transition:opacity .4s;
+}
+.lbl i{width:1px;height:14px;background:rgba(255,255,255,.34);display:block}
+.lbl.gold{color:rgba(216,195,160,.9)}
+
+/* ------------------------------------------------------------- unit sheet */
+.sheet{
+  position:fixed;inset:0;z-index:60;display:grid;
+  grid-template-columns:1fr minmax(380px,44%);
+  background:rgba(8,8,9,.94);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;
+}
+.sheet.on{opacity:1;visibility:visible}
+.sheet .planwrap{position:relative;display:grid;place-items:center;padding:clamp(30px,6vh,70px) clamp(20px,4vw,60px);overflow:hidden}
+.sheet .planwrap img{
+  max-width:100%;max-height:76vh;width:auto;object-fit:contain;
+  background:#15161a;border-radius:6px;box-shadow:0 30px 90px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(10px);transition:opacity .5s .1s var(--ease),transform .5s .1s var(--ease);
+}
+.sheet.on .planwrap img{opacity:1;transform:none}
+.sheet .planwrap .ph-empty{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim-2);
+  border:1px dashed var(--line);border-radius:8px;padding:80px 40px;
+}
+.sheet .body{padding:clamp(30px,7vh,80px) clamp(22px,4vw,58px) clamp(30px,6vh,60px);overflow-y:auto;border-left:1px solid var(--line-2)}
+.sheet .body .k{font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--gold)}
+.sheet .body h3{margin:16px 0 4px;font-size:clamp(30px,4vw,46px);font-weight:300;letter-spacing:-.03em;line-height:1}
+.sheet .body h3 small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim);margin-left:8px}
+.sheet .body .subt{font-size:12.5px;color:#a9a59c;margin-top:10px;line-height:1.7}
+.sheet dl{margin-top:28px;border-top:1px solid var(--line-2)}
+.sheet dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line-2)}
+.sheet dt{font-size:11.5px;color:var(--dim)}
+.sheet dd{font-size:13px;font-weight:300}
+.sheet dd.big{font-size:19px;letter-spacing:-.01em}
+.sheet .mail{
+  display:inline-flex;align-items:center;gap:10px;margin-top:30px;
+  padding:14px 22px;border-radius:999px;background:var(--ink);color:#111;font-size:12.5px;
+  transition:background .3s;
+}
+.sheet .mail:hover{background:var(--gold)}
+.sheet .close{
+  position:absolute;right:clamp(16px,3vw,34px);top:clamp(16px,3vw,30px);z-index:2;
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:15px;color:#cfcbc2;transition:all .3s;
+  background:rgba(10,10,11,.6);
+}
+.sheet .close:hover{border-color:var(--gold);color:var(--gold);transform:rotate(90deg)}
+.sheet .nav{position:absolute;left:0;bottom:0;right:0;display:flex;justify-content:center;gap:8px;padding:14px}
+.sheet .nav button{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim);border:1px solid var(--line-2);border-radius:999px;padding:6px 12px}
+.sheet .nav button:hover{color:var(--gold);border-color:rgba(216,195,160,.4)}
+
+/* ------------------------------------------------------------------ close */
+.outro{position:relative;padding:clamp(70px,14vh,150px) var(--pad) clamp(30px,6vh,60px);background:linear-gradient(180deg,#0a0a0c,#070708)}
+.outro-in{max-width:1180px;margin:0 auto}
+.outro h2{font-size:clamp(24px,3.4vw,44px);font-weight:300;letter-spacing:-.025em;line-height:1.22;max-width:22ch}
+.outro h2 em{font-style:normal;color:var(--gold)}
+.outro .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(22px,4vw,54px);margin-top:clamp(34px,6vh,60px)}
+.outro .cols h4{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold);margin-bottom:12px;font-weight:400}
+.outro .cols p,.outro .cols li{font-size:12.5px;line-height:1.85;color:#b3aea4;list-style:none}
+.outro .cols b{color:var(--ink);font-weight:400}
+.foot{
+  max-width:1180px;margin:clamp(40px,8vh,80px) auto 0;padding-top:20px;border-top:1px solid var(--line-2);
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--dim-2);line-height:1.9;
+}
+
+/* ------------------------------------------------------------- responsive */
+@media (max-width:1100px){
+  .panel{width:min(340px,40vw)}
+  .tower-head{max-width:min(40ch,52vw)}
+}
+@media (max-width:860px){
+  .top nav{display:none}
+  .top{height:54px}
+  .hero-inner{padding-bottom:clamp(58px,12vh,90px)}
+  .scrollcue{display:none}
+  .tower{height:auto;min-height:0;padding-bottom:0}
+  #gl{position:relative;height:62svh;min-height:360px}
+  .tower-head{position:relative;left:0;top:0;max-width:none;padding:22px var(--pad) 0;pointer-events:auto}
+  .tower-head p{max-width:none}
+  .rail{
+    position:relative;left:0;bottom:0;flex-direction:row;align-items:center;gap:2px;
+    max-height:none;overflow-x:auto;overflow-y:hidden;padding:14px var(--pad) 10px;
+    mask-image:none;border-top:1px solid var(--line-2);
+  }
+  .fl{flex-direction:column;gap:4px;padding:4px 8px;font-size:9.5px}
+  .fl b{width:auto;text-align:center}
+  .fl i{display:none}
+  .fl span{display:none}
+  .panel{
+    position:relative;right:0;top:0;transform:none;width:auto;margin:0 var(--pad) 14px;
+    border-radius:14px;
+  }
+  .ulist{max-height:none}
+  .mood{position:relative;left:0;bottom:auto;transform:none;margin:6px var(--pad) 18px;width:fit-content}
+  .hintbar{position:relative;right:0;bottom:0;text-align:left;padding:0 var(--pad) 26px;margin-top:0}
+  .labels{display:none}
+  .sheet{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .sheet .planwrap{padding:66px 18px 10px;min-height:46svh}
+  .sheet .planwrap img{max-height:42svh}
+  .sheet .body{border-left:0;border-top:1px solid var(--line-2);padding:24px var(--pad) 40px}
+  .sheet .body h3{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .scrollcue i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="brand"><b>MAPO</b><i></i><span>NEWMAD</span></div>
+  <nav aria-label="바로가기">
+    <a href="#scene">01 장면</a>
+    <a href="#tower">02 타워</a>
+    <a href="mailto:ir@maponewmad.com">CONTACT</a>
+  </nav>
+  <a class="cta" href="mailto:ir@maponewmad.com?subject=%EB%A7%88%ED%8F%AC%20%EB%89%B4%EB%A7%A4%EB%93%9C%20%EB%B6%84%EC%96%91%20%EB%AC%B8%EC%9D%98">분양 문의</a>
+</header>
+
+<main>
+  <!-- ---------------------------------------------------------------- hero -->
+  <section class="hero" id="scene">
+    <div class="hero-media" id="heroMedia">
+      <video id="vidA" class="a" src="media/hero.mp4" poster="media/hero_poster.jpg"
+             autoplay muted playsinline preload="auto" aria-label="해질 무렵 한강에서 마포 뉴매드 타워로 다가가는 드론 영상"></video>
+      <video id="vidB" class="b" src="media/hero.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="dot"></span>MAPO NEWMAD<span class="sep"></span>서울 마포구 마포대로 26</p>
+      <h1>강을 마주한<br><em>스물 층</em>의 주거.</h1>
+      <p class="lede">마포역 4번 출구에서 88미터. 145실 전부가 복층입니다. 거실 층고 3.92미터, 그 위로 다락이 한 층 더 올라갑니다. 2025년 6월 준공.</p>
+      <div class="acts">
+        <a class="btn solid" href="#tower">3D 타워 둘러보기 <span class="ar">↓</span></a>
+        <a class="btn ghost" href="mailto:ir@maponewmad.com">분양 자료 요청</a>
+      </div>
+      <ul class="hero-stats">
+        <li><b>145<small>실</small></b><span>분양 대상</span></li>
+        <li><b>88<small>m</small></b><span>마포역 4번 출구</span></li>
+        <li><b>3.92<small>m</small></b><span>거실 층고</span></li>
+        <li><b>1,711.3<small>억</small></b><span>145실 합계</span></li>
+      </ul>
+    </div>
+    <div class="scrollcue"><i></i>SCROLL</div>
+  </section>
+
+  <!-- --------------------------------------------------------------- tower -->
+  <section class="tower" id="tower" aria-label="3D 타워">
+    <canvas id="gl" aria-label="마포 뉴매드 3D 타워 — 드래그로 회전, 층을 눌러 열람"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="labels" id="labels">
+      <div class="lbl" data-pt="river"><i></i>한강</div>
+      <div class="lbl" data-pt="road"><i></i>마포대로</div>
+      <div class="lbl gold" data-pt="station"><i></i>마포역 4번 출구 · 88m</div>
+    </div>
+
+    <div class="tower-head">
+      <p class="secnum">02 — 3D 타워</p>
+      <h2>손으로 돌리고,<br><em>층을 눌러</em> 열람합니다.</h2>
+      <p>낮과 황혼, 야간의 빛을 슬라이더로 바꿔 보십시오. 층을 누르면 그 층으로 카메라가 내려가고, 분양 가능한 호실이 열립니다.</p>
+    </div>
+
+    <div class="rail" id="rail" aria-label="층 선택"></div>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="ph">
+        <div class="fl-no" id="pFloor">—</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="seg" id="pSeg">SELECT</div>
+          <button class="iconbtn" id="pReset" aria-label="전체 보기" title="전체 보기">↺</button>
+        </div>
+      </div>
+      <p class="sub" id="pSub">층을 누르면 그 층의 분양 호실이 열립니다. 타워를 드래그하면 360도로 돌릴 수 있습니다.</p>
+      <div class="legend" id="pLegend">
+        <div class="lg"><i style="background:#e6e2d9"></i>주거 · 복층<b>76실</b></div>
+        <div class="lg"><i style="background:#b08d62"></i>코리빙<b>40실</b></div>
+        <div class="lg"><i style="background:#8fa6a2"></i>상가<b>19실</b></div>
+        <div class="lg"><i style="background:#7b8794"></i>업무<b>10실</b></div>
+      </div>
+      <div id="pUnits"></div>
+      <p class="hint" id="pHint">DRAG 회전 · WHEEL 확대 · TAP 층 선택<br>합계 145실 · 1,711.3억</p>
+    </aside>
+
+    <div class="mood" role="group" aria-label="시간대 조명">
+      <span data-m="0">낮</span>
+      <input id="mood" type="range" min="0" max="100" value="50" step="1"
+             aria-label="낮·황혼·야간 조명 슬라이더">
+      <span data-m="1" class="on">황혼</span>
+      <span data-m="2">야간</span>
+    </div>
+    <div class="hintbar">REAL-TIME WEBGL · B7–20F<br>마포 뉴매드 · 97.66m</div>
+  </section>
+
+  <!-- --------------------------------------------------------------- outro -->
+  <section class="outro">
+    <div class="outro-in">
+      <h2>323실 중 145실,<br>남은 <em>한 층 한 층</em>을 열어 둡니다.</h2>
+      <div class="cols">
+        <div>
+          <h4>규모</h4>
+          <p>지하 7층 ~ 지상 20층 · 97.66m<br>대지 2,897.60㎡ · 연면적 38,392.63㎡<br>주차 260대</p>
+        </div>
+        <div>
+          <h4>구성</h4>
+          <p>주거 76실 · 코리빙 40실<br>상가 19실 · 업무 10실<br>합계 145실 · 1,711.3억</p>
+        </div>
+        <div>
+          <h4>위치</h4>
+          <p>서울 마포구 마포대로 26<br>마포역 4번 출구 88m<br>공덕 · 여의도 · 광화문 생활권</p>
+        </div>
+        <div>
+          <h4>문의</h4>
+          <p><a href="mailto:ir@maponewmad.com">ir@maponewmad.com</a><br>일괄 매각 · OFF-MARKET<br>개별 호실 문의 가능</p>
+        </div>
+      </div>
+      <div class="foot">
+        <span>© 2026 MAPO NEWMAD · 본 페이지는 내부 검토용 시안입니다.</span>
+        <span>이미지·영상은 CG로 실제와 다를 수 있습니다.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="backhub" href="../index.html">← 시안 비교</a>
+
+<!-- ------------------------------------------------------------ unit sheet -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="세대 상세">
+  <button class="close" id="sheetClose" aria-label="닫기">✕</button>
+  <div class="planwrap" id="sheetPlan"></div>
+  <div class="body">
+    <p class="k" id="sK">RESIDENCE</p>
+    <h3 id="sNo">1201<small id="sTy">B TYPE</small></h3>
+    <p class="subt" id="sSub">마포 뉴매드 · 복층 주거</p>
+    <dl id="sDl"></dl>
+    <a class="mail" id="sMail" href="mailto:ir@maponewmad.com">이 호실 문의하기 <span class="ar">→</span></a>
+    <div class="nav"><button id="sPrev">← 이전</button><button id="sNext">다음 →</button></div>
+  </div>
+</div>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/nm.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
