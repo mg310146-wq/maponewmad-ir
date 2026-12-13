@@ -76,7 +76,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em;line-height:1.02}
 .cell.accent b{color:#fff}
 .cell.accent .ico{background:rgba(255,255,255,.12);color:#fff}
 .cell.accent.blue{background:var(--blue);border-color:var(--blue)}
-.cell.accent.blue .mono,.cell.accent.blue p{color:#c3ccff}
+.cell.accent.blue .mono,.cell.accent.blue p{color:rgba(255,255,255,.82)}
 
 /* section head */
 .shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;padding:clamp(40px,6vw,74px) 0 clamp(16px,2.4vw,26px)}
@@ -328,7 +328,7 @@ body.embed .backhub{display:none}
         <div class="fgroup">
           <h3>분양가 상한 <span id="capLabel">26.6억</span></h3>
           <div class="histo" id="histo"></div>
-          <input class="range" type="range" id="cap" min="469610000" max="2661400000" step="10000000" value="2661400000" aria-label="분양가 상한">
+          <input class="range" type="range" id="cap" min="469610000" max="2661400000" step="any" value="2661400000" aria-label="분양가 상한">
           <div class="rangevals"><span>4.7억</span><span>26.6억</span></div>
         </div>
         <div class="fgroup">
