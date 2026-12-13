@@ -49,7 +49,7 @@ h1,h2,h3{font-weight:400;letter-spacing:-.03em;line-height:1.06}
 .hd .cta:hover{border-color:var(--warm);color:var(--warm)}
 
 /* hero */
-.hero{padding:clamp(96px,13vh,140px) 0 0}
+.hero{padding:clamp(96px,13vh,140px) var(--pad) 0}
 .hero-top{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,5vw,70px);align-items:end}
 .hero h1{font-size:clamp(32px,4.9vw,62px);margin-top:16px}
 .hero h1 span{color:var(--warm)}
@@ -79,7 +79,8 @@ h1,h2,h3{font-weight:400;letter-spacing:-.03em;line-height:1.06}
   text-align:left;overflow:hidden;
 }
 .band>*{position:relative;z-index:1}
-.band .fill{position:absolute;left:0;top:0;bottom:0;z-index:0;background:linear-gradient(90deg,rgba(217,160,91,.2),rgba(217,160,91,.04));transition:width .5s var(--ease)}
+.band .fill{position:absolute;left:0;bottom:0;height:2px;z-index:0;background:rgba(217,160,91,.42);transition:width .5s var(--ease)}
+.band.sel .fill{background:var(--warm);height:3px}
 .band .fl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-2)}
 .band .use{font-size:10.5px;letter-spacing:.06em;color:var(--dim);display:flex;align-items:center;gap:8px}
 .band .use i{width:5px;height:5px;display:block;background:rgba(237,237,234,.4)}

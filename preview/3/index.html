@@ -62,7 +62,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.045em;line-height:.96}
 .hero-meta div b{display:block;font-family:var(--mono);font-size:clamp(15px,1.5vw,19px);font-weight:400;letter-spacing:-.02em}
 .hero-meta div span{display:block;font-size:10.5px;color:var(--grey);margin-top:4px;letter-spacing:.02em}
 .hero-media{position:relative;overflow:hidden;background:#eeeeea}
-.hero-media img{width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.92)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.92)}
 .hero-media .vlabel{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);padding:8px 12px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
 .hero-media .vnum{position:absolute;right:18px;top:18px;background:rgba(10,10,10,.86);color:#fff;padding:9px 12px;font-family:var(--mono);font-size:9px;letter-spacing:.16em}
 
@@ -482,7 +482,7 @@ body.embed .backhub{display:none}
   var planpop = document.getElementById("planpop");
   var typeRows = document.getElementById("typeRows");
   function floorLabel(fl){
-    if (fl.length <= 3) return fl.map(function(f){ return f + "F"; }).join(" · ");
+    if (fl.length <= 4) return fl.map(function(f){ return f + "F"; }).join(" · ");
     return fl[0] + "F – " + fl[fl.length - 1] + "F";
   }
   typeRows.innerHTML = ORDER.map(function(ty){
@@ -544,7 +544,7 @@ body.embed .backhub{display:none}
 
   function render(){
     var list = sorted();
-    ucount.innerHTML = '<b>' + list.length + '실</b> · 145실 중';
+    ucount.innerHTML = '<b>' + list.length + '실</b> / 145실';
     urows.innerHTML = list.slice(0, state.shown).map(rowHTML).join("");
     moreBtn.style.display = list.length > state.shown ? "" : "none";
     moreBtn.textContent = "더 보기 (" + Math.min(state.shown, list.length) + " / " + list.length + ")";

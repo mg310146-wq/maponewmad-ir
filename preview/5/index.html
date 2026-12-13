@@ -53,7 +53,7 @@ h1,h2,h3{font-weight:400;letter-spacing:-.035em;line-height:1.04}
 .hd .cta:hover{background:var(--ink);color:var(--stone)}
 
 /* hero */
-.hero{padding:calc(64px + clamp(26px,4vw,52px)) 0 clamp(30px,5vw,70px)}
+.hero{padding:calc(64px + clamp(26px,4vw,52px)) var(--pad) clamp(30px,5vw,70px)}
 .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,64px);align-items:end}
 .hero h1{font-size:clamp(36px,5.6vw,84px);line-height:1.04;margin-top:18px}
 .hero h1 em,.accent{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;color:var(--clay);letter-spacing:-.02em}
@@ -476,7 +476,7 @@ body.embed .backhub{display:none}
   }
   function floorRangeOf(ty){
     var fl = N.types[ty].floors;
-    if (fl.length <= 3) return fl.map(function(f){ return f + "F"; }).join(" · ");
+    if (fl.length <= 4) return fl.map(function(f){ return f + "F"; }).join(" · ");
     return fl[0] + "F – " + fl[fl.length - 1] + "F";
   }
 
