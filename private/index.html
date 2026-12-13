@@ -418,6 +418,7 @@ footer{background:var(--ink);color:#b9b9b3;padding:clamp(40px,6vw,68px) 0 36px;f
 .uMx:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .uMplan{background:var(--soft);padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--rule)}
 .uMplan img{width:100%;height:auto;background:#fff;border:1px solid var(--rule)}
+.uMcap{margin-top:12px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .uMnone{font-size:12px;color:var(--muted);line-height:1.7}
 .uMinfo{padding:clamp(20px,2.6vw,34px);min-width:0}
 .uMk{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -437,7 +438,7 @@ body.uLock{overflow:hidden}
 
 @media (max-width:900px){
   .uMpanel{grid-template-columns:1fr;max-height:calc(100vh - 24px);margin:12px auto}
-  .uMplan{border-right:0;border-bottom:1px solid var(--rule)}
+  .uMplan{border-right:0;border-bottom:1px solid var(--rule);padding-top:clamp(46px,7vw,60px)}
 }
 @media (max-width:560px){
   .uni-sels{width:100%}
@@ -626,6 +627,7 @@ body.uLock{overflow:hidden}
       <button type="button" class="uMx" id="uMClose" aria-label="Close">&times;</button>
       <div class="uMplan">
         <img id="uMImg" alt="">
+        <p class="uMcap" id="uMCap" hidden></p>
         <p class="uMnone" id="uMNone" hidden></p>
       </div>
       <div class="uMinfo">
@@ -2072,16 +2074,21 @@ var UNITS = [{"u":"2009","seg":"Residential","ty":"J","th":"Yacht","ex":69.62,"c
 
     var img = document.getElementById("uMImg");
     var none = document.getElementById("uMNone");
+    var cap = document.getElementById("uMCap");
     if (u.plan && PLANS[u.plan]){
       img.src = PLANS[u.plan];
       img.alt = T("u.plan") + " · " + u.ty;
       img.hidden = false;
       none.hidden = true;
+      cap.textContent = T("u.plan") + " · " + u.ty;
+      cap.hidden = false;
     } else {
       img.removeAttribute("src");
+      img.setAttribute("alt", "");
       img.hidden = true;
       none.textContent = T("u.planNone");
       none.hidden = false;
+      cap.hidden = true;
     }
 
     var mail = document.getElementById("uMMail");

@@ -70,7 +70,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 main{flex:1 0 auto;display:flex;flex-direction:column}
 .mast{
   padding-top:clamp(48px,9vh,104px);padding-bottom:clamp(36px,6vh,64px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);align-items:end;
 }
+.mast-l{min-width:0}
+.mast-r{display:flex;flex-direction:column;gap:0;margin:0;min-width:clamp(210px,20vw,290px)}
+.mast-r>div{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding:9px 0}
+.mast-r>div:first-child{border-top:0}
+.mast-r dt{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ghost);white-space:nowrap}
+.mast-r dd{margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim);text-align:right}
+.mast-r dd a{color:var(--dim);border-bottom:1px solid var(--line-2);padding-bottom:1px}
+.mast-r dd a:hover{color:var(--accent);border-color:var(--accent)}
 .eyebrow{
   font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);
   display:flex;align-items:center;gap:12px;
@@ -162,6 +171,10 @@ footer{
 }
 
 /* ---------------------------------------------- small screens */
+@media (max-width:900px){
+  .mast{grid-template-columns:minmax(0,1fr);align-items:start}
+  .mast-r{min-width:0;margin-top:clamp(22px,4vh,32px)}
+}
 @media (max-width:720px){
   .door{grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:start}
   .door .n{padding-top:.25em}
@@ -182,9 +195,17 @@ footer{
 
 <main>
   <section class="mast wrap">
-    <p class="eyebrow rv d1" data-i18n="mast.eyebrow">Seoul · Mapo-gu · Delivered 2025</p>
-    <h1 class="rv d1">Mapo <em>Newmad</em></h1>
-    <p class="tagline rv d2" data-i18n-html="mast.tagline">One tower above the Han, <b>eighty-eight metres</b> from Mapo Station. It is offered two ways: whole, to an institution, or unit by unit, to a private buyer.</p>
+    <div class="mast-l">
+      <p class="eyebrow rv d1" data-i18n="mast.eyebrow">Seoul · Mapo-gu · Delivered 2025</p>
+      <h1 class="rv d1">Mapo <em>Newmad</em></h1>
+      <p class="tagline rv d2" data-i18n-html="mast.tagline">One tower above the Han, <b>eighty-eight metres</b> from Mapo Station. It is offered two ways: whole, to an institution, or unit by unit, to a private buyer.</p>
+    </div>
+    <dl class="mast-r rv d2">
+      <div><dt data-i18n="spec.addr.k">Address</dt><dd data-i18n="spec.addr.v">26 Mapo-daero, Mapo-gu, Seoul</dd></div>
+      <div><dt data-i18n="spec.scale.k">Scale</dt><dd data-i18n="spec.scale.v">B7 – 20F · 323 units</dd></div>
+      <div><dt data-i18n="spec.year.k">Delivered</dt><dd data-i18n="spec.year.v">June 2025</dd></div>
+      <div><dt data-i18n="spec.mail.k">Enquiries</dt><dd><a href="mailto:ir@maponewmad.com">ir@maponewmad.com</a></dd></div>
+    </dl>
   </section>
 
   <nav class="doors wrap" aria-label="Choose a page">
@@ -235,6 +256,13 @@ footer{
   "use strict";
   var DICT = {
     en: {
+      "spec.addr.k": "Address",
+      "spec.addr.v": "26 Mapo-daero, Mapo-gu, Seoul",
+      "spec.scale.k": "Scale",
+      "spec.scale.v": "B7 – 20F · 323 units",
+      "spec.year.k": "Delivered",
+      "spec.year.v": "June 2025",
+      "spec.mail.k": "Enquiries",
       "title": "MAPO NEWMAD | Seoul — Institutional & Private",
       "mast.eyebrow": "Seoul · Mapo-gu · Delivered 2025",
       "mast.tagline": "One tower above the Han, <b>eighty-eight metres</b> from Mapo Station. It is offered two ways: whole, to an institution, or unit by unit, to a private buyer.",
@@ -253,6 +281,13 @@ footer{
       "foot.place": "26 Mapo-daero, Mapo-gu, Seoul"
     },
     ko: {
+      "spec.addr.k": "주소",
+      "spec.addr.v": "서울 마포구 마포대로 26",
+      "spec.scale.k": "규모",
+      "spec.scale.v": "지하 7층 – 지상 20층 · 323실",
+      "spec.year.k": "준공",
+      "spec.year.v": "2025년 6월",
+      "spec.mail.k": "문의",
       "title": "마포 뉴매드 | 서울 — 기관 · 개인",
       "mast.eyebrow": "서울 · 마포구 · 2025년 준공",
       "mast.tagline": "한강 위의 한 동, 마포역에서 <b>88m</b>. 두 가지 방식으로 열려 있습니다. 기관에는 145실 일괄로, 개인에게는 호실 단위로.",
