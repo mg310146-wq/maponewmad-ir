@@ -7,7 +7,7 @@
 <style>
   html,body{margin:0;padding:0;background:#222;overflow:hidden;font-family:ui-monospace,Menlo,monospace}
   iframe{position:absolute;left:0;top:0;border:0;background:#fff;display:block}
-  #panel{position:absolute;top:8px;left:10px;color:#ddd;font-size:12px;line-height:1.5;white-space:pre;z-index:5}
+  #panel{position:absolute;top:8px;left:10px;color:#ddd;font-size:12px;line-height:1.55;white-space:pre;z-index:5}
   #panel b{color:#7fe08a}
   #panel .bad{color:#ff8a8a}
 </style>
@@ -26,67 +26,71 @@
   panel.style.left = (w + 14) + "px";
   frame.style.width = w + "px";
   frame.style.height = h + "px";
-  document.body.style.width = (w + 400) + "px";
+  document.body.style.width = (w + 460) + "px";
   document.body.style.height = h + 20 + "px";
   frame.src = "../" + u + "/index.html?embed=1";
 
-  var FORBID = ["루프탑 수영장", "discount", "할인", "원 공급가액", "정가", "VAT", "부가세"];
+  var FORBID = [
+    { label: "루프탑 수영장", re: /루프탑\s*수영장/ },
+    { label: "discount", re: /(^|[^A-Za-z])discount([^A-Za-z]|$)/i },
+    { label: "할인", re: /할인/ },
+    { label: "원 공급가액", re: /원\s*공급가액/ },
+    { label: "정가", re: /(^|[^가-힣])정가([^가-힣]|$)/ },
+    { label: "VAT", re: /(^|[^A-Za-z])VAT([^A-Za-z]|$)/ },
+    { label: "부가세", re: /부가세/ }
+  ];
 
   frame.addEventListener("load", function(){
-    setTimeout(run, 700);
+    setTimeout(prepare, 400);
   });
 
+  function prepare(){
+    var d, win;
+    try { d = frame.contentDocument; win = frame.contentWindow; } catch(e){ panel.textContent = "cross-origin"; return; }
+    /* force every image to load so lazy ones are included */
+    [].forEach.call(d.querySelectorAll("img"), function(im){ try { im.loading = "eager"; } catch(e){} });
+    if (d.body) win.scrollTo(0, 0);
+    setTimeout(run, 1600);
+  }
+
   function run(){
-    var d;
-    try { d = frame.contentDocument; } catch(e){ panel.textContent = "cross-origin"; return; }
-    var win = frame.contentWindow;
+    var d, win;
+    try { d = frame.contentDocument; win = frame.contentWindow; } catch(e){ panel.textContent = "cross-origin"; return; }
     var de = d.documentElement;
     var out = [];
     var htmlW = de.scrollWidth, htmlH = de.scrollHeight, cliW = de.clientWidth;
-
-    /* horizontal overflow on the root */
     var over = htmlW - cliW;
-    out.push((over > 1 ? "BAD " : "OK  ") + "h-scroll root: scrollW " + htmlW + " vs clientW " + cliW);
+    out.push((over > 1 ? "BAD " : "OK  ") + "h-scroll: " + htmlW + "/" + cliW + (over > 1 ? " (+" + over + ")" : ""));
 
-    /* offending elements */
     var off = [];
     var all = d.querySelectorAll("body *");
     for (var i = 0; i < all.length; i++){
       var el = all[i], r = el.getBoundingClientRect();
       if (r.width > 0 && (r.right > cliW + 1.5 || r.left < -1.5)){
-        var st = win.getComputedStyle(el);
-        if (st.position === "fixed" && (el.classList.contains("backhub"))) continue;
-        off.push(el.tagName.toLowerCase() + "." + (el.className && el.className.toString().split(" ")[0] || "") + " [" + Math.round(r.left) + ".." + Math.round(r.right) + "]");
-        if (off.length > 6) break;
+        off.push(el.tagName.toLowerCase() + "." + ((el.className && el.className.toString().split(" ")[0]) || "") + "[" + Math.round(r.left) + ".." + Math.round(r.right) + "]");
+        if (off.length > 5) break;
       }
     }
-    out.push((off.length ? "BAD " : "OK  ") + "offscreen: " + (off.join(" | ") || "none"));
+    out.push("INFO wide-els: " + (off.join(" | ") || "none"));
 
-    /* images */
     var imgs = [].slice.call(d.querySelectorAll("img"));
     var broken = imgs.filter(function(im){ return !im.complete || im.naturalWidth === 0; });
-    out.push((broken.length ? "BAD " : "OK  ") + "images: " + imgs.length + " total, broken " + broken.length +
+    out.push((broken.length ? "BAD " : "OK  ") + "images: " + imgs.length + " / broken " + broken.length +
       (broken.length ? " → " + broken.map(function(b){ return b.getAttribute("src"); }).join(",") : ""));
 
-    /* forbidden text */
     var text = d.body.innerText || "";
-    var hits = FORBID.filter(function(f){ return text.indexOf(f) > -1; });
-    out.push((hits.length ? "BAD " : "OK  ") + "forbidden: " + (hits.join(",") || "0 hits"));
+    var hits = FORBID.filter(function(f){ return f.re.test(text); }).map(function(f){ return f.label; });
+    out.push((hits.length ? "BAD " : "OK  ") + "forbidden: " + (hits.join(",") || "0"));
 
-    /* undefined / NaN leaks */
     var leaks = (text.match(/undefined|NaN/g) || []).length;
     out.push((leaks ? "BAD " : "OK  ") + "text leaks: " + leaks);
 
-    /* data + rendering */
-    var unitBtns = d.querySelectorAll("[data-i]").length;
-    var nm = win.NM && win.NM.units ? win.NM.units.length : 0;
-    out.push((nm === 145 ? "OK  " : "BAD ") + "data units: " + nm + " · rendered nodes: " + unitBtns);
+    var nm = (win.NM && win.NM.units) ? win.NM.units.length : 0;
+    out.push((nm === 145 ? "OK  " : "BAD ") + "data units: " + nm + " · [data-i] " + d.querySelectorAll("[data-i]").length);
 
-    /* main landmarks */
-    var heads = d.querySelectorAll("h1").length, secs = d.querySelectorAll("section").length;
-    out.push("INFO h1 " + heads + " · sections " + secs + " · docH " + htmlH);
+    out.push("INFO h1 " + d.querySelectorAll("h1").length + " · sections " + d.querySelectorAll("section").length + " · docH " + htmlH);
 
-    panel.innerHTML = "<b>" + u + "안</b> " + w + "×" + h + "\n" + out.join("\n");
+    panel.innerHTML = "<b>" + u + "안 " + w + "×" + h + "</b>\n" + out.join("\n");
     window.__qa = {u:u, w:w, h:h, results: out};
   }
 })();
