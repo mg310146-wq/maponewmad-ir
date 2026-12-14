@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=17';
-import { createPlate } from './plate.js?v=17';
+import { createScene } from './exterior.js?v=18';
+import { createPlate } from './plate.js?v=18';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -222,7 +222,7 @@ function setStep(n) {
   drawer.setAttribute('aria-hidden', showDrawer ? 'false' : 'true');
   if (n === 1) { if (plate) plate.stop(); if (ext) ext.start(); }
   if (n === 2) { if (ext) ext.stop(); if (plate) plate.start(); }
-  if (n === 3) { if (plate) plate.stop(); }
+  if (n === 3) { if (plate) plate.stop(); renderChips(); }
 }
 
 const isPhone = () => matchMedia('(max-width: 860px)').matches;
@@ -486,7 +486,7 @@ $$('#steps button').forEach((b) => b.addEventListener('click', () => {
   const n = Number(b.dataset.step);
   if (n === 1) { if (ext) ext.resetView(); setStep(1); }
   if (n === 2 && state.floor) { if (!plate) enterPlan(); else setStep(2); }
-  if (n === 3 && state.unit) setStep(3);
+  if (n === 3 && state.unit) openInterior(state.space);
 }));
 
 /* floor stepping inside the section view */
@@ -532,7 +532,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   try {
-    const res = await fetch('./assets/iso/plans.json?v=17');
+    const res = await fetch('./assets/iso/plans.json?v=18');
     plans = await res.json();
   } catch (err) {
     console.error('plans.json load failed', err);
