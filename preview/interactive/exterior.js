@@ -610,7 +610,7 @@ export function createScene(canvas, opts = {}) {
   function applySiteLook() {
     scene.fog.density = siteLook ? 0.00012 : (cur.fogD || 0.0011);
     matCity.color.set(siteLook ? 0x8c9096 : 0x1e242b);
-    matGround.color.copy(siteLook ? new THREE.Color(0x131417) : cur.ground);
+    matGround.color.copy(siteLook ? new THREE.Color(0x2b2e33) : cur.ground);
     matCityLights.opacity = siteLook ? Math.max(0.55, cur.city || 0) : (cur.city || 0);
     matRiver.color.copy(siteLook ? new THREE.Color(0x101b23) : cur.river);
     matRiver.envMapIntensity = siteLook ? 2.2 : 1.5;
