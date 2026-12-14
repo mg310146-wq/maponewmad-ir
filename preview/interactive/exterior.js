@@ -490,7 +490,7 @@ export function createScene(canvas, opts = {}) {
 
   /* the plaza plane sits at y=0 and hides the river mesh below it, so the
      stretch of water the site view looks across is drawn just above it */
-  const matWater = new THREE.MeshStandardMaterial({ color: 0x0f1a21, roughness: 0.34, metalness: 0.82, envMapIntensity: 1.7 });
+  const matWater = new THREE.MeshStandardMaterial({ color: 0x121c24, roughness: 0.74, metalness: 0.22, envMapIntensity: 0.45 });
   const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 360), matWater);
   water.rotation.x = -Math.PI / 2;
   water.position.set(0, 0.03, -270);
