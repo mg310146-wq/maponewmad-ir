@@ -223,8 +223,8 @@ export function createPlate(canvas, opts = {}) {
     if (flat) {
       controls.autoRotate = false;
       controls.enabled = false;
-      camera.up.set(0, 0, -1);
-      camera.position.set(0, 25, 0);
+      camera.up.set(0, 1, 0);
+      camera.position.set(0, 24, 0.55);
       controls.target.set(0, 0, 0);
       camera.lookAt(0, 0, 0);
       camera.updateMatrixWorld();
@@ -310,7 +310,7 @@ export function createPlate(canvas, opts = {}) {
     camera.aspect = w / h;
     camera.fov = w / h < 0.9 ? 38 : 30;
     camera.updateProjectionMatrix();
-    fitCamera(false);
+    if (!flat) fitCamera(false);
   }
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
