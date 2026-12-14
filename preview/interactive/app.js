@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=38';
-import { createPlate } from './plate.js?v=38';
+import { createScene } from './exterior.js?v=39';
+import { createPlate } from './plate.js?v=39';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -577,7 +577,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   try {
-    const res = await fetch('./assets/iso/plans.json?v=38');
+    const res = await fetch('./assets/iso/plans.json?v=39');
     plans = await res.json();
   } catch (err) {
     console.error('plans.json load failed', err);
@@ -601,6 +601,9 @@ async function boot() {
 
   setStep(1);
   setMode('city');
+  say('마포 뉴매드 · 입지 뷰');
+
+  plans = await plansPromise;
 
   // deep link: #u=1201 / #f=12 / #t=A
   const h = new URLSearchParams(location.hash.replace(/^#/, ''));
