@@ -173,6 +173,7 @@ export function createPlate(canvas, opts = {}) {
     applyLevel();
     computePinWorlds(entry);
     fitCamera(true);
+    renderer.render(scene, camera);
   }
 
   function computePinWorlds(entry) {
@@ -284,7 +285,7 @@ export function createPlate(canvas, opts = {}) {
       setPins(pins);
       computePinWorlds(opts.plans[type]);
     },
-    setLevel(lv) { level = lv; applyLevel(); fitCamera(false); },
+    setLevel(lv) { level = lv; applyLevel(); fitCamera(false); renderer.render(scene, camera); },
     pinsFromPins(list) { pins = list; computePinWorlds(opts.plans[type]); },
     start() {
       if (running) return;

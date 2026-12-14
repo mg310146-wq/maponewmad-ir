@@ -42,9 +42,9 @@ const MOODS = [
   },
   { // dusk — default
     skyTop: 0x2a4a72, skyHor: 0xe8b98d, skyBot: 0x3a3b3a,
-    sun: 0xffd2a8, sunI: 2.4, sunPos: [-175, 85, 150],
+    sun: 0xffd2a8, sunI: 1.95, sunPos: [-175, 85, 150],
     hemiSky: 0xd8dfe8, hemiGround: 0x4a423a, hemiI: 1.15,
-    fog: 0x5c5a56, fogD: 0.0009, env: 0.95, exposure: 1.02,
+    fog: 0x5c5a56, fogD: 0.0011, env: 0.95, exposure: 0.93,
     win: 0.22, bloom: 0.16, city: 0.3, stars: 0.0,
     river: 0x24333b, ground: 0x35373a
   },
@@ -302,7 +302,7 @@ function buildCrown() {
 }
 
 /* ------------------------------------------------------------- materials ---- */
-const matStone = new THREE.MeshStandardMaterial({ color: 0xf7f2e7, roughness: 0.56, metalness: 0.04 });
+const matStone = new THREE.MeshStandardMaterial({ color: 0xe8dfd0, roughness: 0.6, metalness: 0.05 });
 const matBronze = new THREE.MeshStandardMaterial({ color: 0x93724f, roughness: 0.34, metalness: 0.78 });
 const matGlassDark = new THREE.MeshStandardMaterial({
   color: 0x42596a, roughness: 0.24, metalness: 0.45,
@@ -500,7 +500,7 @@ export function createScene(canvas, opts = {}) {
     new THREE.MeshStandardMaterial({ color: 0x31363a, roughness: 0.9 })));
 
   /* city */
-  const matCity = new THREE.MeshStandardMaterial({ color: 0x2f353c, roughness: 0.9, metalness: 0.05 });
+  const matCity = new THREE.MeshStandardMaterial({ color: 0x1e242b, roughness: 0.92, metalness: 0.05 });
   const CITY = isMobile ? 170 : 260;
   const city = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), matCity, CITY);
   const cityLights = [];
@@ -780,8 +780,8 @@ export function createScene(canvas, opts = {}) {
     if (hl.visible) {
       hl.userData.t = Math.min(1, (hl.userData.t || 0) + dt / 500);
       const pulse = 0.5 - 0.5 * Math.cos(now / 620);
-      hlMat.opacity = (0.04 + 0.07 * pulse) * hl.userData.t;
-      hlEdgeMat.opacity = (0.45 + 0.4 * pulse) * hl.userData.t;
+      hlMat.opacity = (0.10 + 0.15 * pulse) * hl.userData.t;
+      hlEdgeMat.opacity = (0.70 + 0.3 * pulse) * hl.userData.t;
     } else {
       hlMat.opacity *= 0.88;
       hlEdgeMat.opacity *= 0.86;

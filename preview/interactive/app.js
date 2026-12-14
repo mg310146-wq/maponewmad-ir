@@ -318,6 +318,7 @@ function updateModel(key) {
   inUseKey = key;
   plate.setModel(key, pinsFor(key));
   plate.setLevel(state.level);
+  if (state.step === 2) plate.start();
 }
 
 $('#planBack').addEventListener('click', () => { if (ext) ext.resetView(); setStep(1); });
