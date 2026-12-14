@@ -240,8 +240,12 @@ export function createPlate(canvas, opts = {}) {
 
   let fitted = { dist: 22, y: 10 };
   function fitCamera(entrance) {
-    const size = SPAN;
-    const dist = (size * 0.92) / Math.tan((camera.fov * Math.PI) / 360) * 0.80;
+    const vFov = (camera.fov * Math.PI) / 180;
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(camera.aspect, 0.2));
+    const dist = Math.max(
+      (SPAN * 0.5) / Math.tan(vFov / 2),
+      (SPAN * 0.5) / Math.tan(hFov / 2)
+    ) * 1.24;
     const polar = 0.78;   // ~45° from vertical
     const az = 0.72;
     const ty = 0.3;

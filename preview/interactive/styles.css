@@ -382,8 +382,8 @@ img,canvas{display:block}
   .typebar{left:var(--pad);right:var(--pad);bottom:auto;top:calc(68svh - 40px);max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .typebar::-webkit-scrollbar{display:none}
   .typebar button{flex:0 0 auto;min-width:42px;padding:5px 8px 4px}
-  .plan-tools{left:var(--pad);bottom:auto;top:auto;bottom:146px}
-  #app[data-step="2"] .steps{bottom:148px}
+  .plan-tools{left:var(--pad);right:var(--pad);bottom:auto;top:auto;bottom:158px;gap:10px;flex-wrap:wrap}
+  #app[data-step="2"] .steps{bottom:110px}
   #app[data-tap="1"] .steps{opacity:0;pointer-events:none}
   #app[data-tap="1"] .hero{opacity:0}
   .drag-hint{display:none}
@@ -397,7 +397,11 @@ img,canvas{display:block}
     border-radius:18px 18px 0 0;padding:0 16px 16px;
     transform:translateY(calc(100% - 0px));
   }
-  .drawer.on{transform:translateY(calc(100% - 132px))}
+  .drawer.on{transform:translateY(calc(100% - 96px))}
+  .drawer:not(.expanded) .unit,
+  .drawer:not(.expanded) .drawer-label,
+  .drawer:not(.expanded) .ulist,
+  .drawer:not(.expanded) .drawer-foot{display:none}
   .drawer.on.expanded{transform:none}
   .drawer-grip{display:block;width:100%;height:26px;position:relative}
   .drawer-grip span{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:38px;height:3px;border-radius:2px;background:rgba(255,255,255,.24)}
