@@ -367,7 +367,7 @@ img,canvas{display:block}
   .steps button{padding:6px 10px;font-size:9.5px}
 
   .stage-ext::after{background:
-    linear-gradient(180deg,rgba(8,8,9,.6),transparent 22%,transparent 38%,rgba(8,8,9,.72) 58%,rgba(8,8,9,.94) 74%,rgba(8,8,9,.98) 100%)}
+    linear-gradient(180deg,rgba(8,8,9,.55),transparent 18%,transparent 46%,rgba(8,8,9,.55) 63%,rgba(8,8,9,.92) 79%,rgba(8,8,9,.98) 100%)}
 
   /* plan: canvas on top, drawer as bottom sheet */
   #glPlan{height:67svh}
