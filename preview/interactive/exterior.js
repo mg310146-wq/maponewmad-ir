@@ -616,15 +616,15 @@ export function createScene(canvas, opts = {}) {
     g.strokeRect(0.5, 0.5, 63, 63);
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(70, 70);
+    t.repeat.set(70, 46);
     return t;
   })();
   const mapGrid = new THREE.Mesh(
-    new THREE.PlaneGeometry(3200, 3200),
+    new THREE.PlaneGeometry(3200, 2100),
     new THREE.MeshBasicMaterial({ map: gridTex, transparent: true, opacity: 0.13, depthWrite: false, color: 0xbfc4c9 })
   );
   mapGrid.rotation.x = -Math.PI / 2;
-  mapGrid.position.y = 0.06;
+  mapGrid.position.set(0, 0.06, 990);
   mapGrid.visible = false;
   scene.add(mapGrid);
 
