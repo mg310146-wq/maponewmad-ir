@@ -80,6 +80,7 @@ export function createPlate(canvas, opts = {}) {
 
   const matPaperSide = new THREE.MeshStandardMaterial({ color: 0xeae3d6, roughness: 0.88, metalness: 0 });
   const matPaperUnder = new THREE.MeshStandardMaterial({ color: 0xd8d0c1, roughness: 0.95, metalness: 0 });
+  const matPaperSideLoft = new THREE.MeshStandardMaterial({ color: 0xefe7d8, roughness: 0.9, metalness: 0 });
   const matWall = new THREE.MeshStandardMaterial({ color: 0xfbf6ec, roughness: 0.66, metalness: 0.02 });
   const matWallLoft = new THREE.MeshStandardMaterial({ color: 0xfbf6ec, roughness: 0.66, metalness: 0.02, transparent: true, opacity: 0.72, depthWrite: false });
 
@@ -91,12 +92,9 @@ export function createPlate(canvas, opts = {}) {
     grp.userData.size = { w, d };
 
     const top = new THREE.MeshStandardMaterial({
-      map: texFor(entry.img), color: 0xf8f1e3, roughness: 0.95, metalness: 0,
-      transparent: isLoft, opacity: isLoft ? 0.55 : 1, depthWrite: !isLoft
+      map: texFor(entry.img), color: 0xefe4d1, roughness: 0.95, metalness: 0
     });
-    const sideMat = isLoft
-      ? new THREE.MeshStandardMaterial({ color: 0xefe7d8, roughness: 0.9, transparent: true, opacity: 0.5, depthWrite: false })
-      : matPaperSide;
+    const sideMat = isLoft ? matPaperSideLoft : matPaperSide;
     const slab = new THREE.Mesh(
       new THREE.BoxGeometry(w, SLAB_H, d),
       [sideMat, sideMat, top, sideMat, sideMat, sideMat]
@@ -197,18 +195,17 @@ export function createPlate(canvas, opts = {}) {
       const w = g.w * cell, d = g.h * cell;
       return {
         id: p.id, level: p.level,
-        v: new THREE.Vector3((p.nx - 0.5) * w, (isLoft ? loftY : 0) + WALL_H + 0.16, (p.ny - 0.5) * d),
+        v: new THREE.Vector3((p.nx - 0.5) * w, WALL_H + 0.16, (p.ny - 0.5) * d),
         lo: !!isLoft
       };
     });
   }
 
   function applyLevel() {
-    if (f1) f1.visible = true;
-    if (loft) loft.visible = level === 'both';
-    const targetY = level === 'both' ? loftY * 0.5 + 0.1 : 0.15;
-    controls.target.set(0, targetY, 0);
-    controls.update();
+    if (f1) f1.visible = level !== 'loft';
+    if (loft) { loft.visible = level === 'loft'; loft.position.y = 0; }
+    controls.target.set(0, 0.15, 0);
+    if (!flat) controls.update();
   }
 
   /* --------------------------------------------------------------- camera */
@@ -243,11 +240,11 @@ export function createPlate(canvas, opts = {}) {
 
   let fitted = { dist: 22, y: 10 };
   function fitCamera(entrance) {
-    const size = SPAN * (level === 'both' ? 1.12 : 1.0);
+    const size = SPAN;
     const dist = (size * 0.92) / Math.tan((camera.fov * Math.PI) / 360) * 0.80;
     const polar = 0.78;   // ~45° from vertical
     const az = 0.72;
-    const ty = level === 'both' ? loftY * 0.5 + 0.2 : 0.3;
+    const ty = 0.3;
     const p = new THREE.Vector3(
       Math.sin(az) * Math.sin(polar) * dist,
       Math.cos(polar) * dist + ty,
@@ -290,7 +287,7 @@ export function createPlate(canvas, opts = {}) {
     for (const pw of pinsWorld) {
       const el = pinEls.get(pw.id);
       if (!el) continue;
-      const hidden = pw.lo && level !== 'both';
+      const hidden = pw.lo ? level !== 'loft' : level !== 'f1';
       const s = projectPin(pw.v);
       if (!hidden && s.z < 1 && s.x > -80 && s.x < canvas.clientWidth + 80) {
         el.style.display = '';

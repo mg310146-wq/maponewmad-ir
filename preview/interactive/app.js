@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=16';
-import { createPlate } from './plate.js?v=16';
+import { createScene } from './exterior.js?v=17';
+import { createPlate } from './plate.js?v=17';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -335,7 +335,7 @@ $$('.seg-toggle button').forEach((b) => {
     state.level = b.dataset.level;
     $$('.seg-toggle button').forEach((x) => x.classList.toggle('on', x === b));
     if (plate) plate.setLevel(state.level);
-    say(state.level === 'both' ? '다락 층을 함께 표시' : '1층만 표시');
+    say(state.level === 'loft' ? '다락 층' : '1층');
   });
 });
 
@@ -532,7 +532,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   try {
-    const res = await fetch('./assets/iso/plans.json?v=16');
+    const res = await fetch('./assets/iso/plans.json?v=17');
     plans = await res.json();
   } catch (err) {
     console.error('plans.json load failed', err);
