@@ -707,7 +707,7 @@ export function createScene(canvas, opts = {}) {
   }
 
   /* ---- site / city context ------------------------------------------- */
-  const CITY = {
+  const CITY_VIEW = {
     pos: new THREE.Vector3(250, 205, -690).multiplyScalar(isMobile ? 1.12 : 1),
     target: new THREE.Vector3(-10, 48, -70)
   };
@@ -715,7 +715,7 @@ export function createScene(canvas, opts = {}) {
     hl.visible = false; hlEdges.visible = false; activeFloorGroup = null;
     controls.maxDistance = 1100;
     controls.minDistance = 40;
-    tweenTo(CITY.pos, CITY.target, 1500, done);
+    tweenTo(CITY_VIEW.pos, CITY_VIEW.target, 1500, done);
   }
   function towerView(done) {
     controls.maxDistance = 380;
