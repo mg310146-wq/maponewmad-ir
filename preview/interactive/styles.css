@@ -399,12 +399,16 @@ img,canvas{display:block}
   .drawer-label{margin-top:12px}
   .ulist{max-height:none;flex:1 1 auto;min-height:0}
 
-  .int-copy{left:var(--pad);right:var(--pad);max-width:none;bottom:clamp(150px,26vh,210px)}
-  .int-copy h2{font-size:clamp(32px,9vw,44px)}
-  .int-chips{left:var(--pad);right:var(--pad);bottom:clamp(96px,17vh,130px)}
-  .int-chips button{padding:8px 12px;font-size:11px}
-  .int-foot{left:var(--pad);right:var(--pad);bottom:16px;justify-content:space-between}
-  .int-note{font-size:7.5px;text-align:right}
+  #app[data-step="3"] .steps{display:none}
+  .int-copy{left:var(--pad);right:var(--pad);max-width:none;bottom:228px}
+  .int-copy h2{font-size:clamp(30px,8.4vw,42px)}
+  .int-copy p:last-child{font-size:11.5px;margin-top:9px}
+  .int-chips{left:var(--pad);right:var(--pad);bottom:170px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .int-chips::-webkit-scrollbar{display:none}
+  .int-chips button{flex:0 0 auto;padding:8px 11px;font-size:10.5px}
+  .int-chips button span{display:none}
+  .int-foot{left:var(--pad);right:var(--pad);bottom:116px;justify-content:space-between}
+  .int-note{font-size:7px;text-align:right;max-width:58%}
   .top{height:52px}
   .top .cta{padding:6px 12px;font-size:10px}
 }
