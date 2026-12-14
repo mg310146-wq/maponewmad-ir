@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>마포 뉴매드 · 인터랙티브 쇼케이스</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="마포 뉴매드 145실. 외관 타워에서 층을 눌러 들어가 3D 단면 평면과 내부, 호실 명세까지 이어서 보는 인터랙티브 시안.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="마포 뉴매드 · 인터랙티브 쇼케이스">
+<meta property="og:description" content="층을 눌러 들어가, 3D 단면 평면과 한강을 마주한 내부까지.">
+<link rel="preload" href="../assets/img/duplex.jpg" as="image">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div id="app" data-step="1">
+
+  <!-- ============================================================ exterior -->
+  <div class="stage stage-ext" id="stageExt">
+    <canvas id="glExt" aria-label="마포 뉴매드 외관 타워. 마우스를 층에 올리거나 층을 눌러 열람합니다."></canvas>
+    <div class="ext-grain" aria-hidden="true"></div>
+
+    <div class="hero">
+      <p class="eyebrow"><span class="dot"></span>MAPO NEWMAD<span class="sep"></span>서울 마포구 마포대로 26</p>
+      <h1>강을 마주한<br><em>스물 층</em>의 주거.</h1>
+      <p class="lede">마포역 4번 출구 88미터. 145실 전부가 복층입니다. 층에 마우스를 올리면 남은 호실과 매각가가 열립니다.</p>
+      <ul class="facts">
+        <li><b>145<small>실</small></b><span>매각 대상</span></li>
+        <li><b>88<small>m</small></b><span>마포역 4번 출구</span></li>
+        <li><b>3.92<small>m</small></b><span>거실 층고</span></li>
+        <li><b>1,711.3<small>억</small></b><span>145실 합계</span></li>
+      </ul>
+    </div>
+
+    <div class="ext-hint" id="extHint">
+      <span class="k">01 / EXTERIOR</span>
+      <span>층을 눌러 들어갑니다 · 드래그로 회전</span>
+    </div>
+
+    <!-- cursor tooltip -->
+    <div class="tip" id="tip" aria-hidden="true">
+      <div class="tip-fl"><b id="tipFloor">12</b><small>F</small></div>
+      <div class="tip-body">
+        <span class="tip-seg" id="tipSeg">RESIDENCE</span>
+        <div class="tip-row"><span>매각 가능</span><b id="tipCount">14실</b></div>
+        <div class="tip-row"><span>타입</span><b id="tipTypes">A · B · D</b></div>
+        <div class="tip-row price"><span>매각가</span><b id="tipPrice">10.4 – 20.8억</b></div>
+      </div>
+    </div>
+
+    <!-- touch sheet -->
+    <div class="tapcard" id="tapcard" hidden>
+      <div class="tp-top">
+        <div class="tp-fl"><b id="tpFloor">12</b><small>F</small></div>
+        <div>
+          <span class="tp-seg" id="tpSeg">RESIDENCE</span>
+          <p class="tp-sub" id="tpSub">매각 가능 14실 · A · B · D</p>
+        </div>
+        <button class="tp-close" id="tpClose" aria-label="닫기">✕</button>
+      </div>
+      <dl class="tp-dl">
+        <div><dt>매각가</dt><dd id="tpPrice">10.4 – 20.8억</dd></div>
+        <div><dt>전용면적</dt><dd id="tpArea">39.8 – 80.0㎡</dd></div>
+      </dl>
+      <button class="btn solid wide" id="tpOpen">이 층 평면 보기</button>
+    </div>
+
+    <button class="mood" id="moodBtn" aria-label="시간대 조명 바꾸기">
+      <span class="on" data-m="0">낮</span><span data-m="1">황혼</span><span data-m="2">야간</span>
+    </button>
+  </div>
+
+  <!-- ================================================================ plan -->
+  <div class="stage stage-plan" id="stagePlan" aria-hidden="true">
+    <canvas id="glPlan" aria-label="선택한 층과 타입의 3D 단면 모형. 드래그로 돌려 볼 수 있습니다."></canvas>
+    <div class="plan-vignette" aria-hidden="true"></div>
+
+    <div class="plan-head">
+      <p class="k">02 / SECTION</p>
+      <h2><span id="planFloor">12F</span> <em id="planSeg">복층 주거</em>
+        <span class="floor-nav">
+          <button id="floorDown" aria-label="아래 층">↓</button>
+          <button id="floorUp" aria-label="위 층">↑</button>
+        </span>
+      </h2>
+      <p class="plan-sub" id="planSub">A 타입 · 전용 49.44㎡ · 거실 3.92m + 다락</p>
+    </div>
+
+    <div class="typebar" id="typebar" role="tablist" aria-label="타입 선택"></div>
+
+    <div class="pintip" id="pintip" aria-hidden="true"></div>
+    <div class="pin-layer" id="pinLayer"></div>
+
+    <div class="plan-tools">
+      <div class="seg-toggle" role="group" aria-label="층 보기">
+        <button data-level="f1" class="on">1F</button>
+        <button data-level="both">+ 다락</button>
+      </div>
+      <button class="ghost-btn" id="planBack">← 외관</button>
+      <span class="drag-hint">드래그 회전 · 휠 확대</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ interior -->
+  <div class="stage stage-int" id="stageInt" aria-hidden="true">
+    <div class="int-bg" id="intBg">
+      <div class="int-img on" id="intA"></div>
+      <div class="int-img" id="intB"></div>
+    </div>
+    <div class="int-shade" aria-hidden="true"></div>
+
+    <div class="int-copy">
+      <p class="k">03 / INTERIOR</p>
+      <h2 id="intTitle">거실</h2>
+      <p id="intSub">복층 거실 · 층고 3.92m · <span id="intType">A TYPE</span></p>
+    </div>
+
+    <div class="int-chips" id="intChips" role="tablist" aria-label="공간 전환"></div>
+
+    <div class="int-foot">
+      <button class="ghost-btn" id="intBack">← 평면</button>
+      <span class="int-note">이미지는 CG로 실제와 다를 수 있습니다.</span>
+    </div>
+  </div>
+
+  <!-- ============================================================== chrome -->
+  <header class="top">
+    <a class="brand" href="./" aria-label="마포 뉴매드 인터랙티브 쇼케이스">
+      <b>MAPO</b><i></i><span>NEWMAD</span>
+    </a>
+    <p class="top-note">145실 · 일괄 매각 · OFF-MARKET</p>
+    <a class="cta" href="mailto:ir@maponewmad.com?subject=%5B%EB%A7%88%ED%8F%AC%20%EB%89%B4%EB%A7%A4%EB%93%9C%5D%20%EB%A7%A4%EA%B0%81%20%EB%AC%B8%EC%9D%98">매각 문의</a>
+  </header>
+
+  <nav class="steps" id="steps" aria-label="단계">
+    <button data-step="1" class="on"><b>01</b> 외관</button>
+    <button data-step="2" disabled><b>02</b> 단면</button>
+    <button data-step="3" disabled><b>03</b> 내부</button>
+  </nav>
+
+  <!-- ============================================================= drawer -->
+  <aside class="drawer" id="drawer" aria-label="호실 명세" aria-hidden="true">
+    <button class="drawer-grip" id="drawerGrip" aria-label="호실 명세 펼치기"><span></span></button>
+
+    <div class="drawer-head">
+      <div>
+        <p class="k" id="dwK">12F · RESIDENCE</p>
+        <h3 id="dwTitle">12F <small id="dwCount">14실</small></h3>
+      </div>
+      <button class="icon-btn" id="dwClose" aria-label="명세 접기">✕</button>
+    </div>
+
+    <div class="unit" id="dwUnit">
+      <div class="unit-top">
+        <span class="unit-no" id="uNo">1201</span>
+        <span class="unit-ty" id="uTy">B TYPE</span>
+        <span class="unit-price" id="uPrice">10.4억</span>
+      </div>
+      <dl class="unit-dl">
+        <div><dt>전용면적</dt><dd id="uEx">39.83㎡</dd></div>
+        <div><dt>계약면적</dt><dd id="uCt">85.49㎡</dd></div>
+        <div><dt>타입 · 테마</dt><dd id="uTh">B · Tepee</dd></div>
+        <div><dt>상태</dt><dd id="uSt">매각 가능</dd></div>
+      </dl>
+      <div class="unit-nav">
+        <button id="uPrev" aria-label="이전 호실">←</button>
+        <span id="uIdx">1 / 14</span>
+        <button id="uNext" aria-label="다음 호실">→</button>
+      </div>
+      <a class="mail" id="uMail" href="mailto:ir@maponewmad.com">
+        <span>이 호실 자료 요청</span><span>→</span>
+      </a>
+    </div>
+
+    <p class="drawer-label">이 층의 매각 가능 호실</p>
+    <div class="ulist" id="uList" role="list"></div>
+    <p class="drawer-foot">정본 145실 · 합계 1,711.3억<br>문의 ir@maponewmad.com</p>
+  </aside>
+
+  <div class="sheet-scrim" id="scrim" hidden></div>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <p class="sr" role="status" id="live" aria-live="polite"></p>
+</div>
+
+<script src="../assets/data.js"></script>
+<script type="importmap">
+{ "imports": { "three": "../3d/vendor/three.module.js" } }
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
