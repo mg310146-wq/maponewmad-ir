@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=40';
-import { createPlate } from './plate.js?v=40';
+import { createScene } from './exterior.js?v=41';
+import { createPlate } from './plate.js?v=41';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -243,7 +243,9 @@ function pinsFor(typeKey) {
     out.push({ id, label: sp.label, level: 'f1', nx: x, ny: y });
   }
   if (entry.loft) {
-    const [x, y] = snap(0.52, 0.46, entry.loft.grid);
+    const rooms = (entry.loft.grid.rooms || []);
+    const anchor = rooms.length ? [rooms[0].x, rooms[0].y] : [0.52, 0.46];
+    const [x, y] = snap(anchor[0], anchor[1], entry.loft.grid);
     out.push({ id: 'loft', label: '다락', level: 'loft', nx: x, ny: y });
   }
   return out;
@@ -577,7 +579,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   /* the massing drawings load in parallel so the 3D stage can appear at once */
-  const plansPromise = fetch('./assets/iso/plans.json?v=40').then((r) => r.json()).catch((err) => {
+  const plansPromise = fetch('./assets/iso/plans.json?v=41').then((r) => r.json()).catch((err) => {
     console.error('plans.json load failed', err);
     return {};
   });

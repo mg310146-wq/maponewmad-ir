@@ -164,8 +164,8 @@ img,canvas{display:block}
   display:flex;flex-wrap:wrap;gap:6px;max-width:min(420px,42vw);
 }
 .typebar button{
-  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-  min-width:52px;padding:8px 11px 7px;border-radius:9px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;
+  min-width:54px;min-height:40px;line-height:1.15;padding:8px 11px;border-radius:9px;
   border:1px solid var(--line-2);background:rgba(255,255,255,.02);
   transition:all .25s var(--ease);
 }

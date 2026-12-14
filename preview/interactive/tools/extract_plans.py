@@ -89,7 +89,45 @@ def wall_grid(crop):
                 rows.append([r, s, c - s])
             else:
                 c += 1
-    return {'w': cw, 'h': ch, 'rows': rows}, (cw, ch)
+
+    # rooms: free cells that the outside cannot reach; the biggest ones are the
+    # open living space and the secondary rooms, used as hotspot anchors
+    free = ~solid
+    seen = np.zeros_like(free, dtype=bool)
+    stack = []
+    for r in range(ch):
+        for c in (0, cw - 1):
+            if free[r, c] and not seen[r, c]:
+                seen[r, c] = True; stack.append((r, c))
+    for c in range(cw):
+        for r in (0, ch - 1):
+            if free[r, c] and not seen[r, c]:
+                seen[r, c] = True; stack.append((r, c))
+    while stack:
+        r, c = stack.pop()
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            rr, cc = r + dr, c + dc
+            if 0 <= rr < ch and 0 <= cc < cw and free[rr, cc] and not seen[rr, cc]:
+                seen[rr, cc] = True; stack.append((rr, cc))
+    inside = free & ~seen
+    lab, n = ndimage.label(inside, structure=np.ones((3, 3)))
+    rooms = []
+    if n:
+        for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+            if sl is None:
+                continue
+            m = lab[sl] == i
+            area = int(m.sum())
+            if area < (cw * ch) * 0.004:
+                continue
+            ys, xs = np.nonzero(m)
+            rooms.append({
+                'a': area,
+                'x': round(float((xs.mean() + sl[1].start) / cw), 4),
+                'y': round(float((ys.mean() + sl[0].start) / ch), 4)
+            })
+        rooms.sort(key=lambda d: -d['a'])
+    return {'w': cw, 'h': ch, 'rows': rows, 'rooms': rooms[:4]}, (cw, ch)
 
 
 def paper(im):
