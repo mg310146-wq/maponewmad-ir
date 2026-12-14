@@ -229,8 +229,8 @@ img,canvas{display:block}
 }
 .int-img.on{opacity:1;transform:scale(1.005)}
 .int-shade{position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(90deg,rgba(6,7,8,.86) 0%,rgba(6,7,8,.34) 30%,rgba(6,7,8,.06) 52%,rgba(6,7,8,.5) 100%),
-  linear-gradient(180deg,rgba(6,7,8,.42),transparent 26%,transparent 66%,rgba(6,7,8,.9) 100%)}
+  linear-gradient(90deg,rgba(6,7,8,.92) 0%,rgba(6,7,8,.62) 24%,rgba(6,7,8,.14) 50%,rgba(6,7,8,.55) 100%),
+  linear-gradient(180deg,rgba(6,7,8,.55),transparent 22%,transparent 52%,rgba(6,7,8,.94) 100%)}
 .int-copy{position:absolute;left:var(--pad);bottom:clamp(96px,15vh,150px);z-index:4;max-width:min(520px,44vw)}
 .int-copy h2{margin-top:9px;font-size:clamp(34px,5.4vw,68px);font-weight:300;letter-spacing:-.035em;line-height:1}
 .int-copy p:last-child{margin-top:12px;font-size:12.5px;line-height:1.7;color:#c2bdb3}
