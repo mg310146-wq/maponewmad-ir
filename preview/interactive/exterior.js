@@ -339,7 +339,7 @@ export function createScene(canvas, opts = {}) {
   scene.fog = new THREE.FogExp2(0x525a63, 0.0017);
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.8, 4000);
-  const HOME = { pos: new THREE.Vector3(132, 92, 186), target: new THREE.Vector3(0, 46, 0) };
+  const HOME = { pos: new THREE.Vector3(132, 92, 186).multiplyScalar(isMobile ? 1.26 : 1), target: new THREE.Vector3(0, 46, 0) };
   camera.position.copy(HOME.pos);
 
   const controls = new OrbitControls(camera, canvas);
