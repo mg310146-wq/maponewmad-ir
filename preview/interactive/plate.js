@@ -319,16 +319,7 @@ export function createPlate(canvas, opts = {}) {
   controls.addEventListener('start', () => { controls.autoRotate = false; entranceFrom = null; });
 
   /* ----------------------------------------------------------------- api */
-  window.__plate = {
-    topView() {
-      controls.autoRotate = false;
-      camera.position.set(0.001, 26, 0.001);
-      controls.target.set(0, 0, 0);
-      controls.update();
-      renderer.render(scene, camera);
-    },
-    get info() {
-      return {
+  return {
         running, type, level, cell,
         children: model.children.length,
         f1: !!f1, loft: !!loft,
