@@ -108,11 +108,11 @@ export function createPlate(canvas, opts = {}) {
 
     if (rows && rows.length) {
       const parts = [];
-      const pad = cell * 0.03;
+      const pad = 0;
       for (const [r, c, len] of rows) {
         const bw = len * cell + pad;
         const bd = cell + pad * 2;
-        const g = new THREE.BoxGeometry(bw, WALL_H + (r % 2) * 0.0012, bd);
+        const g = new THREE.BoxGeometry(bw, WALL_H, bd);
         g.translate((c + len / 2) * cell - w / 2, WALL_H / 2, (r + 0.5) * cell - d / 2);
         parts.push(g);
       }

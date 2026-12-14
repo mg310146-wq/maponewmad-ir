@@ -21,7 +21,7 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'assets', 'iso')
 TYPES = ['a', 'a1', 'b', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l']
 WALL_T = 105          # luminance below this counts as a wall
 MIN_COMP = 320        # ignore small dark blobs (the floor captions)
-COLS = 210            # wall grid resolution across the plan
+COLS = 640            # wall grid resolution across the plan
 PAPER = (233, 227, 214)
 
 
@@ -72,11 +72,11 @@ def crop_halves(im):
 def wall_grid(crop):
     g = np.asarray(crop.convert('L'))
     h, w = g.shape
-    sy = max(2, int(round(w / COLS)))
+    sy = max(1, int(round(w / COLS)))
     sx = sy
     ch, cw = h // sy, w // sx
     wall = (g < WALL_T)[:ch * sy, :cw * sx].reshape(ch, sy, cw, sx).mean(axis=(1, 3))
-    solid = wall > 0.42
+    solid = wall > 0.34
     rows = []
     for r in range(ch):
         line = solid[r]
