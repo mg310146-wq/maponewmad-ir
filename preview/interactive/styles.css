@@ -474,14 +474,15 @@ img,canvas{display:block}
 
 /* ------------------------------------------------------- flat plan sheet */
 .plan-sheet{
-  position:absolute;inset:0;z-index:3;display:grid;place-items:center;
+  position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
   padding:clamp(80px,12vh,120px) clamp(24px,5vw,80px) clamp(120px,18vh,180px);
   opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s;
   pointer-events:none;
 }
 .plan-sheet.on{opacity:1;visibility:visible}
 .plan-sheet img{
-  max-width:100%;max-height:100%;width:auto;object-fit:contain;
+  max-width:100%;max-height:min(100%, calc(100svh - 280px));width:auto;height:auto;object-fit:contain;
   background:#e9e3d6;border-radius:2px;
   box-shadow:0 40px 120px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08);
 }
