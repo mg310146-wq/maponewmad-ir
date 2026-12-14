@@ -600,12 +600,12 @@ export function createScene(canvas, opts = {}) {
   /* site look (city view) */
   let siteLook = false;
   function applySiteLook() {
-    scene.fog.density = siteLook ? 0.00021 : (cur.fogD || 0.0011);
-    matCity.color.set(siteLook ? 0x343b44 : 0x1e242b);
-    matGround.color.copy(siteLook ? new THREE.Color(0x23262b) : cur.ground);
-    matCityLights.opacity = siteLook ? Math.max(0.7, cur.city || 0) : (cur.city || 0);
-    matRiver.color.copy(siteLook ? new THREE.Color(0x1b2830) : cur.river);
-    matRiver.envMapIntensity = siteLook ? 2.4 : 1.5;
+    scene.fog.density = siteLook ? 0.00012 : (cur.fogD || 0.0011);
+    matCity.color.set(siteLook ? 0x8c9096 : 0x1e242b);
+    matGround.color.copy(siteLook ? new THREE.Color(0x131417) : cur.ground);
+    matCityLights.opacity = siteLook ? Math.max(0.55, cur.city || 0) : (cur.city || 0);
+    matRiver.color.copy(siteLook ? new THREE.Color(0x101b23) : cur.river);
+    matRiver.envMapIntensity = siteLook ? 2.6 : 1.5;
   }
 
   /* mood */
@@ -720,8 +720,8 @@ export function createScene(canvas, opts = {}) {
 
   /* ---- site / city context ------------------------------------------- */
   const CITY_VIEW = {
-    pos: new THREE.Vector3(330, 320, -860).multiplyScalar(isMobile ? 1.18 : 1),
-    target: new THREE.Vector3(-20, 30, -220)
+    pos: new THREE.Vector3(196, 138, -322).multiplyScalar(isMobile ? 1.24 : 1),
+    target: new THREE.Vector3(6, 42, -24)
   };
   function cityView(done) {
     hl.visible = false; hlEdges.visible = false; activeFloorGroup = null;
@@ -740,9 +740,9 @@ export function createScene(canvas, opts = {}) {
   const SITE_POINTS = {
     station: [-31, 7, 30],
     road: [70, 4, 44],
-    hanriver: [-60, 2, -360],
-    bridge: [-230, 12, -330],
-    yeouido: [-430, 8, -600]
+    hanriver: [-120, 2, -210],
+    bridge: [-260, 12, -330],
+    yeouido: [-470, 8, -520]
   };
 
   /* pointer */
