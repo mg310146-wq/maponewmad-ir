@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=20';
-import { createPlate } from './plate.js?v=20';
+import { createScene } from './exterior.js?v=21';
+import { createPlate } from './plate.js?v=21';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -73,6 +73,7 @@ const typesOfFloor = (f) => {
 
 /* ------------------------------------------------------------------- state */
 const state = { step: 1, floor: '12', type: 'A', unit: null, space: 'living', level: 'f1' };
+let pendingSpace = null;
 
 const app = $('#app');
 const stages = { 1: $('#stageExt'), 2: $('#stagePlan'), 3: $('#stageInt') };
@@ -269,6 +270,7 @@ function enterPlan() {
   updateModel(cur.key);
   renderDrawer(f);
   if (!drawer.classList.contains('on') && !isPhone()) drawer.classList.add('on');
+  if (pendingSpace) { const sp = pendingSpace; pendingSpace = null; setTimeout(() => openInterior(sp), 650); }
   say(`${FLOOR_LABEL(f)} ${SEG_KO[s.seg]} ${s.count}실`);
 }
 
@@ -532,7 +534,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   try {
-    const res = await fetch('./assets/iso/plans.json?v=20');
+    const res = await fetch('./assets/iso/plans.json?v=21');
     plans = await res.json();
   } catch (err) {
     console.error('plans.json load failed', err);
@@ -566,7 +568,7 @@ async function boot() {
   }
 
   // deep link: #space=terrace
-  if (h.get('space')) setTimeout(() => { if (state.unit) openInterior(h.get('space')); }, 1400);
+  if (h.get('space')) pendingSpace = h.get('space');
 
   say('마포 뉴매드 인터랙티브 쇼케이스');
 }

@@ -370,16 +370,16 @@ img,canvas{display:block}
     linear-gradient(180deg,rgba(8,8,9,.55),transparent 18%,transparent 46%,rgba(8,8,9,.55) 63%,rgba(8,8,9,.92) 79%,rgba(8,8,9,.98) 100%)}
 
   /* plan: canvas on top, drawer as bottom sheet */
-  #glPlan{height:67svh}
+  #glPlan{height:68svh}
   .plan-head{top:62px;left:var(--pad);right:var(--pad);max-width:none}
   .plan-head h2{font-size:21px}
   .plan-head h2 em{font-size:.46em}
   .plan-sub{font-size:10.5px}
-  .typebar{left:var(--pad);right:var(--pad);bottom:auto;top:calc(67svh - 40px);max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .typebar{left:var(--pad);right:var(--pad);bottom:auto;top:calc(68svh - 40px);max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .typebar::-webkit-scrollbar{display:none}
   .typebar button{flex:0 0 auto;min-width:42px;padding:5px 8px 4px}
-  .plan-tools{left:var(--pad);bottom:auto;top:calc(67svh + 10px)}
-  #app[data-step="2"] .steps,#app[data-step="3"] .steps{bottom:74px}
+  .plan-tools{left:var(--pad);bottom:auto;top:calc(68svh + 12px)}
+  #app[data-step="2"] .steps,#app[data-step="3"] .steps{bottom:120px}
   .drag-hint{display:none}
   .pin span{display:none}
   .pin{padding:6px}
@@ -391,7 +391,7 @@ img,canvas{display:block}
     border-radius:18px 18px 0 0;padding:0 16px 16px;
     transform:translateY(calc(100% - 0px));
   }
-  .drawer.on{transform:translateY(calc(100% - 58px))}
+  .drawer.on{transform:translateY(calc(100% - 104px))}
   .drawer.on.expanded{transform:none}
   .drawer-grip{display:block;width:100%;height:26px;position:relative}
   .drawer-grip span{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:38px;height:3px;border-radius:2px;background:rgba(255,255,255,.24)}
