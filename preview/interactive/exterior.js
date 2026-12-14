@@ -597,6 +597,17 @@ export function createScene(canvas, opts = {}) {
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
+  /* site look (city view) */
+  let siteLook = false;
+  function applySiteLook() {
+    scene.fog.density = siteLook ? 0.00021 : (cur.fogD || 0.0011);
+    matCity.color.set(siteLook ? 0x343b44 : 0x1e242b);
+    matGround.color.copy(siteLook ? new THREE.Color(0x23262b) : cur.ground);
+    matCityLights.opacity = siteLook ? Math.max(0.7, cur.city || 0) : (cur.city || 0);
+    matRiver.color.copy(siteLook ? new THREE.Color(0x1b2830) : cur.river);
+    matRiver.envMapIntensity = siteLook ? 2.4 : 1.5;
+  }
+
   /* mood */
   const cur = {};
   for (const k of MOOD_KEYS) cur[k] = new THREE.Color(MOODS[2][k]);
@@ -640,6 +651,7 @@ export function createScene(canvas, opts = {}) {
     matRiver.color.copy(cur.river);
     matCityLights.opacity = cur.city;
     matStars.opacity = cur.stars;
+    if (typeof applySiteLook === 'function') applySiteLook();
     bloom.strength = cur.bloom;
     bloom.enabled = cur.bloom > 0.02;
     document.documentElement.style.setProperty('--sky-glow', `rgba(255,190,120,${0.06 + cur.win * 0.12})`);
@@ -708,16 +720,18 @@ export function createScene(canvas, opts = {}) {
 
   /* ---- site / city context ------------------------------------------- */
   const CITY_VIEW = {
-    pos: new THREE.Vector3(250, 205, -690).multiplyScalar(isMobile ? 1.12 : 1),
-    target: new THREE.Vector3(-10, 48, -70)
+    pos: new THREE.Vector3(330, 320, -860).multiplyScalar(isMobile ? 1.18 : 1),
+    target: new THREE.Vector3(-20, 30, -220)
   };
   function cityView(done) {
     hl.visible = false; hlEdges.visible = false; activeFloorGroup = null;
-    controls.maxDistance = 1100;
+    siteLook = true; applySiteLook();
+    controls.maxDistance = 1600;
     controls.minDistance = 40;
-    tweenTo(CITY_VIEW.pos, CITY_VIEW.target, 1500, done);
+    tweenTo(CITY_VIEW.pos, CITY_VIEW.target, 1600, done);
   }
   function towerView(done) {
+    siteLook = false; applySiteLook();
     controls.maxDistance = 380;
     controls.minDistance = 70;
     tweenTo(HOME.pos, HOME.target, 1300, done);
@@ -725,10 +739,10 @@ export function createScene(canvas, opts = {}) {
   /* real 3D anchors for the location labels */
   const SITE_POINTS = {
     station: [-31, 7, 30],
-    road: [64, 4, 40],
-    hanriver: [10, 2, -430],
-    bridge: [-150, 14, -330],
-    yeouido: [-340, 9, -740]
+    road: [70, 4, 44],
+    hanriver: [-60, 2, -360],
+    bridge: [-230, 12, -330],
+    yeouido: [-430, 8, -600]
   };
 
   /* pointer */
