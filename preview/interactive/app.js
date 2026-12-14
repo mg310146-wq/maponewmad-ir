@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=46';
-import { createPlate } from './plate.js?v=46';
+import { createScene } from './exterior.js?v=47';
+import { createPlate } from './plate.js?v=47';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -165,6 +165,11 @@ function setMode(mode, instant) {
   $$('.mode-toggle button').forEach((b) => b.classList.toggle('on', b.dataset.mode === mode));
   tip.classList.remove('on');
   closeTap();
+  sitePins.setAttribute('aria-hidden', mode === 'city' ? 'false' : 'true');
+  const hint = $('#extHint');
+  if (hint) hint.lastElementChild.textContent = mode === 'city'
+    ? '지도를 돌려 입지 확인 · 타워를 눌러 들어가기'
+    : '층을 눌러 들어갑니다 · 드래그로 회전';
   if (mode === 'city') {
     sitePins.classList.add('on');
     if (ext && !instant) ext.cityView();
@@ -600,7 +605,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   /* the massing drawings load in parallel so the 3D stage can appear at once */
-  const plansPromise = fetch('./assets/iso/plans.json?v=46').then((r) => r.json()).catch((err) => {
+  const plansPromise = fetch('./assets/iso/plans.json?v=47').then((r) => r.json()).catch((err) => {
     console.error('plans.json load failed', err);
     return {};
   });
