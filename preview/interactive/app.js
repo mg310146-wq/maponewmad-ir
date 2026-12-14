@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=25';
-import { createPlate } from './plate.js?v=25';
+import { createScene } from './exterior.js?v=26';
+import { createPlate } from './plate.js?v=26';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -72,7 +72,7 @@ const typesOfFloor = (f) => {
 };
 
 /* ------------------------------------------------------------------- state */
-const state = { step: 1, floor: '12', type: 'A', unit: null, space: 'living', level: 'f1' };
+const state = { step: 1, floor: '12', type: 'A', unit: null, space: 'living', level: 'f1', mode: 'city' };
 let pendingSpace = null;
 
 const app = $('#app');
@@ -110,7 +110,7 @@ function typeList(types, max = 3) {
 }
 
 function hoverFloor(f, x, y) {
-  if (state.step !== 1) return;
+  if (state.step !== 1 || state.mode !== 'tower') return;
   if (!f) { tip.classList.remove('on'); return; }
   const s = floorSummary(f);
   if (!s) { tip.classList.remove('on'); return; }
@@ -154,6 +154,47 @@ function closeTap() {
 }
 $('#tpClose').addEventListener('click', closeTap);
 $('#tpOpen').addEventListener('click', () => { if (tapFloor) { closeTap(); goPlan(tapFloor); } });
+
+/* ------------------------------------------------------------- site mode */
+const sitePins = $('#sitePins');
+const siteEls = $$('.site-pin').map((el) => ({ el, p: el.dataset.p }));
+
+function setMode(mode, instant) {
+  state.mode = mode;
+  app.dataset.mode = mode;
+  $$('.mode-toggle button').forEach((b) => b.classList.toggle('on', b.dataset.mode === mode));
+  tip.classList.remove('on');
+  closeTap();
+  if (mode === 'city') {
+    sitePins.classList.add('on');
+    if (ext && !instant) ext.cityView();
+    else if (ext) ext.cityView();
+    say('입지 뷰');
+  } else {
+    sitePins.classList.remove('on');
+    if (ext) ext.towerView();
+    say('타워 뷰 · 층을 눌러 들어갑니다');
+  }
+}
+$$('.mode-toggle button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+$('#toTower').addEventListener('click', () => setMode('tower'));
+
+/* keep the location labels glued to their 3D anchors */
+function siteLoop() {
+  requestAnimationFrame(siteLoop);
+  if (!ext || state.step !== 1 || state.mode !== 'city') return;
+  const sp = ext.sitePoints;
+  for (const { el, p } of siteEls) {
+    const pt = sp[p];
+    if (!pt) continue;
+    const q = ext.project(pt[0], pt[1], pt[2]);
+    const vis = q.z < 1 && q.x > -0.1 && q.x < 1.1 && q.y > 0.02 && q.y < 0.98;
+    el.style.opacity = vis ? '' : '0';
+    el.style.left = `${q.x * 100}%`;
+    el.style.top = `${q.y * 100}%`;
+  }
+}
+siteLoop();
 
 /* ================================================================== PLAN */
 let plate = null;
@@ -333,7 +374,7 @@ $('#flatBtn').addEventListener('click', () => {
   say(flat ? '도면으로 보기' : '3D 모형으로 보기');
 });
 
-$('#planBack').addEventListener('click', () => { if (ext) ext.resetView(); setStep(1); });
+$('#planBack').addEventListener('click', () => { setStep(1); setMode('tower'); });
 $$('.seg-toggle button').forEach((b) => {
   b.addEventListener('click', () => {
     state.level = b.dataset.level;
@@ -488,7 +529,7 @@ scrim.addEventListener('click', () => { drawer.classList.remove('expanded'); scr
 /* ================================================================ CHROME */
 $$('#steps button').forEach((b) => b.addEventListener('click', () => {
   const n = Number(b.dataset.step);
-  if (n === 1) { if (ext) ext.resetView(); setStep(1); }
+  if (n === 1) { setStep(1); setMode('tower'); }
   if (n === 2 && state.floor) { if (!plate) enterPlan(); else setStep(2); }
   if (n === 3 && state.unit) openInterior(state.space);
 }));
@@ -536,7 +577,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   try {
-    const res = await fetch('./assets/iso/plans.json?v=25');
+    const res = await fetch('./assets/iso/plans.json?v=26');
     plans = await res.json();
   } catch (err) {
     console.error('plans.json load failed', err);
@@ -545,7 +586,10 @@ async function boot() {
 
   try {
     ext = createScene($('#glExt'), {
-      onFloor: (type, f) => { if (isPhone()) openTap(f); else goPlan(f); },
+      onFloor: (type, f) => {
+        if (state.mode === 'city') { setMode('tower'); return; }
+        if (isPhone()) openTap(f); else goPlan(f);
+      },
       onHover: (f, x, y) => hoverFloor(f, x, y)
     });
     ext.start();
@@ -556,6 +600,7 @@ async function boot() {
   }
 
   setStep(1);
+  setMode('city');
 
   // deep link: #u=1201 / #f=12 / #t=A
   const h = new URLSearchParams(location.hash.replace(/^#/, ''));

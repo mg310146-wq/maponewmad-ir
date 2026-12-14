@@ -426,3 +426,43 @@ img,canvas{display:block}
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
   .int-img{transition:opacity .3s !important;transform:none !important}
 }
+
+
+/* ------------------------------------------------------------ site / city */
+.mode-toggle{
+  position:absolute;left:var(--pad);top:70px;z-index:8;display:flex;
+  border:1px solid var(--line-2);border-radius:999px;overflow:hidden;
+  background:rgba(10,10,12,.5);backdrop-filter:blur(10px);
+}
+.mode-toggle button{padding:7px 14px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--dim);transition:all .25s}
+.mode-toggle button.on{background:rgba(247,244,238,.92);color:#141310}
+
+.hero-site{display:none}
+#app[data-mode="city"] .hero{display:none}
+#app[data-mode="city"] .hero-site{display:block}
+.hero .acts{display:flex;gap:10px;margin-top:clamp(18px,2.8vh,26px)}
+.btn .ar{font-family:var(--mono);font-size:11px}
+.btn.ghost{border:1px solid rgba(255,255,255,.3);color:var(--ink)}
+
+.site-pins{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.site-pin{
+  position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;
+  transform:translate(-50%,-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:#e8e3d9;
+  opacity:0;transition:opacity .5s var(--ease);
+}
+.site-pin i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.site-pin span{background:rgba(10,10,12,.5);padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.site-pin.gold{color:var(--sand)}
+.site-pin.gold i{background:var(--sand);box-shadow:0 0 12px 2px rgba(214,189,151,.65)}
+.site-pins.on .site-pin{opacity:1}
+
+@media (max-width:860px){
+  .mode-toggle{top:60px}
+  .mode-toggle button{padding:6px 12px;font-size:8.5px}
+  .hero .acts{margin-top:14px}
+  .hero .btn{padding:11px 18px;font-size:12px}
+  .site-pin{font-size:7.5px;letter-spacing:.12em}
+  .site-pin span{padding:3px 7px}
+  #app[data-mode="city"] .hero-site{bottom:112px}
+}

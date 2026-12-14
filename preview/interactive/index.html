@@ -10,7 +10,7 @@
 <meta property="og:title" content="마포 뉴매드 · 인터랙티브 쇼케이스">
 <meta property="og:description" content="층을 눌러 들어가, 3D 단면 평면과 한강을 마주한 내부까지.">
 <link rel="preload" href="../assets/img/duplex.jpg" as="image">
-<link rel="stylesheet" href="./styles.css?v=25">
+<link rel="stylesheet" href="./styles.css?v=26">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
     <canvas id="glExt" aria-label="마포 뉴매드 외관 타워. 마우스를 층에 올리거나 층을 눌러 열람합니다."></canvas>
     <div class="ext-grain" aria-hidden="true"></div>
 
-    <div class="hero">
+    <div class="hero" id="heroTower">
       <p class="eyebrow"><span class="dot"></span>MAPO NEWMAD<span class="sep"></span>서울 마포구 마포대로 26</p>
       <h1>강을 마주한<br><em>스물 층</em>의 주거.</h1>
       <p class="lede">마포역 4번 출구 88미터. 145실 전부가 복층입니다. 층에 마우스를 올리면 남은 호실과 매각가가 열립니다.</p>
@@ -31,6 +31,33 @@
         <li><b>3.92<small>m</small></b><span>거실 층고</span></li>
         <li><b>1,711.3<small>억</small></b><span>145실 합계</span></li>
       </ul>
+    </div>
+
+    <div class="hero hero-site" id="heroSite">
+      <p class="eyebrow"><span class="dot"></span>SITE<span class="sep"></span>마포대로 · 한강 · 여의도</p>
+      <h1>강과 도심 사이,<br><em>마포</em>의 중심.</h1>
+      <p class="lede">마포역 4번 출구에서 88미터. 마포대로를 따라 여의도와 공덕, 광화문이 한 정거장권에 이어집니다. 지도를 돌려 입지를 보고, 타워를 눌러 들어가십시오.</p>
+      <div class="acts">
+        <button class="btn solid" id="toTower">타워로 들어가기 <span class="ar">→</span></button>
+      </div>
+      <ul class="facts">
+        <li><b>88<small>m</small></b><span>마포역 4번 출구</span></li>
+        <li><b>1<small>분</small></b><span>마포대교 · 한강</span></li>
+        <li><b>5<small>분</small></b><span>여의도 금융권</span></li>
+      </ul>
+    </div>
+
+    <div class="site-pins" id="sitePins" aria-hidden="true">
+      <div class="site-pin gold" data-p="station"><i></i><span>마포역 4번 출구 · 88m</span></div>
+      <div class="site-pin" data-p="road"><i></i><span>마포대로</span></div>
+      <div class="site-pin" data-p="hanriver"><i></i><span>한강</span></div>
+      <div class="site-pin" data-p="bridge"><i></i><span>마포대교</span></div>
+      <div class="site-pin" data-p="yeouido"><i></i><span>여의도</span></div>
+    </div>
+
+    <div class="mode-toggle" role="group" aria-label="뷰 전환">
+      <button data-mode="city" class="on">입지</button>
+      <button data-mode="tower">타워</button>
     </div>
 
     <div class="ext-hint" id="extHint">
@@ -184,7 +211,7 @@
   <p class="sr" role="status" id="live" aria-live="polite"></p>
 </div>
 
-<script src="../assets/data.js?v=25"></script>
+<script src="../assets/data.js?v=26"></script>
 <script>
 /* console error collector (QA) */
 window.__errs = [];
@@ -194,6 +221,6 @@ addEventListener('unhandledrejection', (e) => { (window.__errs = window.__errs |
 <script type="importmap">
 { "imports": { "three": "../3d/vendor/three.module.js" } }
 </script>
-<script type="module" src="./app.js?v=25"></script>
+<script type="module" src="./app.js?v=26"></script>
 </body>
 </html>

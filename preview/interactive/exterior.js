@@ -706,6 +706,31 @@ export function createScene(canvas, opts = {}) {
     tweenTo(HOME.pos, HOME.target, 950);
   }
 
+  /* ---- site / city context ------------------------------------------- */
+  const CITY = {
+    pos: new THREE.Vector3(250, 205, -690).multiplyScalar(isMobile ? 1.12 : 1),
+    target: new THREE.Vector3(-10, 48, -70)
+  };
+  function cityView(done) {
+    hl.visible = false; hlEdges.visible = false; activeFloorGroup = null;
+    controls.maxDistance = 1100;
+    controls.minDistance = 40;
+    tweenTo(CITY.pos, CITY.target, 1500, done);
+  }
+  function towerView(done) {
+    controls.maxDistance = 380;
+    controls.minDistance = 70;
+    tweenTo(HOME.pos, HOME.target, 1300, done);
+  }
+  /* real 3D anchors for the location labels */
+  const SITE_POINTS = {
+    station: [-31, 7, 30],
+    road: [64, 4, 40],
+    hanriver: [10, 2, -430],
+    bridge: [-150, 14, -330],
+    yeouido: [-340, 9, -740]
+  };
+
   /* pointer */
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
@@ -830,7 +855,8 @@ export function createScene(canvas, opts = {}) {
   window.__setMood = applyMood;
   window.__api = { focusFloor, resetView, setMood: applyMood };
   return {
-    start, stop, focusFloor, resetView, setMood: applyMood, project, projectFloor,
+    start, stop, focusFloor, resetView, cityView, towerView, sitePoints: SITE_POINTS,
+    setMood: applyMood, project, projectFloor,
     get camera() { return camera; },
     dispose() { stop(); ro.disconnect(); renderer.dispose(); }
   };
