@@ -260,6 +260,9 @@ img,canvas{display:block}
 .brand i{width:15px;height:1px;background:var(--sand);opacity:.8;align-self:center}
 .brand span{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--sand)}
 .top-note{margin-left:auto;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--dim)}
+@media (min-width:861px){
+  #app:not([data-step="1"]) .top{padding-right:calc(var(--drawer) + 22px)}
+}
 .top .cta{
   border:1px solid rgba(214,189,151,.5);color:var(--sand);border-radius:999px;
   padding:7px 15px;font-size:10.5px;letter-spacing:.04em;white-space:nowrap;transition:all .3s var(--ease);
@@ -289,9 +292,10 @@ img,canvas{display:block}
   background:linear-gradient(180deg,rgba(12,12,14,.9),rgba(10,10,12,.94));
   border-left:1px solid var(--line-2);
   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  transform:translateX(102%);transition:transform .7s var(--ease);
+  transform:translateX(102%);transition:transform .7s var(--ease),visibility .7s;
+  visibility:hidden;
 }
-.drawer.on{transform:none}
+.drawer.on{transform:none;visibility:visible}
 .drawer-grip{display:none}
 .drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .drawer-head h3{margin-top:8px;font-size:clamp(26px,2.4vw,34px);font-weight:300;letter-spacing:-.03em;line-height:1}

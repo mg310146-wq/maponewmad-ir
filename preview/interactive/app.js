@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=22';
-import { createPlate } from './plate.js?v=22';
+import { createScene } from './exterior.js?v=23';
+import { createPlate } from './plate.js?v=23';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -434,7 +434,7 @@ function selectUnit(u, { scroll = true } = {}) {
   uPrice.textContent = eokShort(u.p);
   uEx.textContent = `${u.ex.toFixed(2)}㎡ (${pyeong(u.ex)}평)`;
   uCt.textContent = `${u.ct.toFixed(2)}㎡ (${pyeong(u.ct)}평)`;
-  uTh.textContent = u.theme && u.theme !== '-' ? `${u.ty} · ${u.theme}` : u.ty;
+  uTh.textContent = u.th && u.th !== '-' ? `${u.ty} · ${u.th}` : u.ty;
   uSt.textContent = u.st === 'lease' ? '임대 운영 중' : u.st === 'rented' ? '임대 중' : '매각 가능';
   uIdx.textContent = `${i + 1} / ${arr.length}`;
   $$('#uList button').forEach((b) => b.classList.toggle('on', b.dataset.u === u.u));
@@ -534,7 +534,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   try {
-    const res = await fetch('./assets/iso/plans.json?v=22');
+    const res = await fetch('./assets/iso/plans.json?v=23');
     plans = await res.json();
   } catch (err) {
     console.error('plans.json load failed', err);
