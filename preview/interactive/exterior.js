@@ -753,7 +753,7 @@ export function createScene(canvas, opts = {}) {
 
   /* ---- site / city context ------------------------------------------- */
   const CITY_VIEW = {
-    pos: new THREE.Vector3(268, 236, -566).multiplyScalar(isMobile ? 1.2 : 1),
+    pos: new THREE.Vector3(268, 236, -566).multiplyScalar(isMobile ? 0.98 : 1),
     target: new THREE.Vector3(4, 18, -70)
   };
   function cityView(done) {
