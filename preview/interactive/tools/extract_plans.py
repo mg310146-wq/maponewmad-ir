@@ -62,9 +62,9 @@ def crop_halves(im):
         sy = np.where(sub.any(axis=1))[0]
         if len(sx) == 0:
             boxes.append(None); continue
-        pad = 6
+        pad = 5
         bx0 = max(0, x0 + sx[0] - pad); bx1 = min(im.width, x0 + sx[-1] + pad)
-        by0 = max(0, int(ys[0]) - pad); by1 = min(im.height, int(ys[-1]) + pad)
+        by0 = max(0, int(sy[0]) - pad); by1 = min(im.height, int(sy[-1]) + pad)
         boxes.append((bx0, by0, bx1 + 1, by1 + 1))
     return boxes
 
@@ -93,10 +93,10 @@ def wall_grid(crop):
 
 
 def paper(im):
-    """White paper -> warm ivory; black ink stays black (out = ink * paper)."""
+    """White paper -> warm ivory; ink stays dark, mids get a little more weight."""
     a = np.asarray(im.convert('RGB')).astype(np.float32) / 255.0
     base = np.array(PAPER, dtype=np.float32) / 255.0
-    out = np.clip(a * base, 0, 1)
+    out = np.clip((a ** 0.92) * base, 0, 1)
     return Image.fromarray((out * 255).astype(np.uint8))
 
 

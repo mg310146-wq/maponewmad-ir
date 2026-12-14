@@ -5,9 +5,9 @@ import * as THREE from 'three';
 import { OrbitControls } from '../3d/vendor/controls/OrbitControls.js';
 import { mergeGeometries } from '../3d/vendor/utils/BufferGeometryUtils.js';
 
-const WALL_H = 1.02;        // cutaway wall height (world units)
+const WALL_H = 0.66;        // cutaway wall height (world units)
 const SLAB_H = 0.42;        // plate thickness
-const GAP = 0.62;           // air between 1F walls and the loft plate
+const GAP = 0.46;           // air between 1F walls and the loft plate
 const SPAN = 10.0;          // longest side of the plate, world units
 
 export function createPlate(canvas, opts = {}) {
@@ -208,7 +208,7 @@ export function createPlate(canvas, opts = {}) {
   function fitCamera(entrance) {
     const size = Math.max(SPAN, SPAN * 0.9);
     const dist = (size * 0.92) / Math.tan((camera.fov * Math.PI) / 360) * 0.62;
-    const polar = 0.86;   // ~49° from vertical
+    const polar = 0.78;   // ~45° from vertical
     const az = 0.72;
     const ty = level === 'both' ? loftY * 0.5 + 0.2 : 0.3;
     const p = new THREE.Vector3(
@@ -283,6 +283,7 @@ export function createPlate(canvas, opts = {}) {
   /* ----------------------------------------------------------------- api */
   window.__plate = {
     topView() {
+      controls.autoRotate = false;
       camera.position.set(0.001, 26, 0.001);
       controls.target.set(0, 0, 0);
       controls.update();
