@@ -605,6 +605,29 @@ export function createScene(canvas, opts = {}) {
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
+  /* faint survey grid, only in the site view — grounds the massing like a map */
+  const gridTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 64, 64);
+    g.strokeStyle = 'rgba(255,255,255,.55)';
+    g.lineWidth = 1;
+    g.strokeRect(0.5, 0.5, 63, 63);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(70, 70);
+    return t;
+  })();
+  const mapGrid = new THREE.Mesh(
+    new THREE.PlaneGeometry(3200, 3200),
+    new THREE.MeshBasicMaterial({ map: gridTex, transparent: true, opacity: 0.13, depthWrite: false, color: 0xbfc4c9 })
+  );
+  mapGrid.rotation.x = -Math.PI / 2;
+  mapGrid.position.y = 0.06;
+  mapGrid.visible = false;
+  scene.add(mapGrid);
+
   /* site look (city view) */
   let siteLook = false;
   function applySiteLook() {
@@ -615,6 +638,7 @@ export function createScene(canvas, opts = {}) {
     matRiver.color.copy(siteLook ? new THREE.Color(0x101b23) : cur.river);
     matRiver.envMapIntensity = siteLook ? 2.2 : 1.5;
     matRoad.color.set(siteLook ? 0x3b3e43 : 0x25272b);
+    mapGrid.visible = siteLook;
   }
 
   /* mood */
