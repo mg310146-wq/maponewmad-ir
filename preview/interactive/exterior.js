@@ -488,6 +488,13 @@ export function createScene(canvas, opts = {}) {
   bank.position.set(0, -0.5, -PD / 2 - 30);
   scene.add(bank);
 
+  /* the plaza plane sits at y=0 and hides the river mesh below it, so the
+     stretch of water the site view looks across is drawn just above it */
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 360), matRiver);
+  water.rotation.x = -Math.PI / 2;
+  water.position.set(0, 0.03, -270);
+  scene.add(water);
+
   /* bridges */
   const brAcc = { deck: [], pier: [] };
   for (const b of [{ z: -330, y: 7 }, { z: -700, y: 9.5 }]) {
@@ -720,8 +727,8 @@ export function createScene(canvas, opts = {}) {
 
   /* ---- site / city context ------------------------------------------- */
   const CITY_VIEW = {
-    pos: new THREE.Vector3(196, 138, -322).multiplyScalar(isMobile ? 1.24 : 1),
-    target: new THREE.Vector3(6, 42, -24)
+    pos: new THREE.Vector3(214, 152, -436).multiplyScalar(isMobile ? 1.22 : 1),
+    target: new THREE.Vector3(8, 40, -12)
   };
   function cityView(done) {
     hl.visible = false; hlEdges.visible = false; activeFloorGroup = null;
@@ -739,10 +746,9 @@ export function createScene(canvas, opts = {}) {
   /* real 3D anchors for the location labels */
   const SITE_POINTS = {
     station: [-31, 7, 30],
-    road: [70, 4, 44],
-    hanriver: [-120, 2, -210],
-    bridge: [-260, 12, -330],
-    yeouido: [-470, 8, -520]
+    road: [78, 4, 46],
+    hanriver: [-150, 1, -215],
+    bridge: [-40, 12, -330]
   };
 
   /* pointer */
