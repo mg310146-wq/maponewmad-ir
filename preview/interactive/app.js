@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=12';
-import { createPlate } from './plate.js?v=12';
+import { createScene } from './exterior.js?v=13';
+import { createPlate } from './plate.js?v=13';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -532,7 +532,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   try {
-    const res = await fetch('./assets/iso/plans.json?v=12');
+    const res = await fetch('./assets/iso/plans.json?v=13');
     plans = await res.json();
   } catch (err) {
     console.error('plans.json load failed', err);

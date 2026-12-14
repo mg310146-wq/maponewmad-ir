@@ -279,7 +279,7 @@ export function createPlate(canvas, opts = {}) {
       controls.target.lerpVectors(entranceFrom.target, fitted.target, e);
       if (entranceT >= 1) entranceFrom = null;
     }
-    controls.update();
+    if (!flat) controls.update();
     for (const pw of pinsWorld) {
       const el = pinEls.get(pw.id);
       if (!el) continue;
