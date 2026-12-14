@@ -106,7 +106,7 @@ export function createPlate(canvas, opts = {}) {
       for (const [r, c, len] of rows) {
         const bw = len * cell + pad;
         const bd = cell + pad * 2;
-        const g = new THREE.BoxGeometry(bw, WALL_H, bd);
+        const g = new THREE.BoxGeometry(bw, WALL_H + (r % 2) * 0.0012, bd);
         g.translate((c + len / 2) * cell - w / 2, WALL_H / 2, (r + 0.5) * cell - d / 2);
         parts.push(g);
       }
@@ -211,7 +211,7 @@ export function createPlate(canvas, opts = {}) {
       if (!grp) continue;
       grp.traverse((o) => {
         if (o.isMesh && o.userData.walls) {
-          o.scale.y = flat ? 0.08 : 1;
+          o.visible = !flat;
           o.castShadow = !flat;
         }
       });
