@@ -22,7 +22,7 @@ TYPES = ['a', 'a1', 'b', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l']
 WALL_T = 105          # luminance below this counts as a wall
 MIN_COMP = 320        # ignore small dark blobs (the floor captions)
 COLS = 210            # wall grid resolution across the plan
-PAPER = (247, 244, 238)
+PAPER = (233, 227, 214)
 
 
 def crop_halves(im):

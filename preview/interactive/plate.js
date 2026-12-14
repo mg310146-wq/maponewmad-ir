@@ -38,22 +38,26 @@ export function createPlate(canvas, opts = {}) {
   controls.autoRotateSpeed = 0.42;
 
   /* light */
-  scene.add(new THREE.HemisphereLight(0xdfe7f4, 0x14151a, 1.15));
-  const key = new THREE.DirectionalLight(0xfff2dd, 2.45);
-  key.position.set(7.5, 12, 6);
+  scene.add(new THREE.HemisphereLight(0xcfd9ea, 0x14151a, 0.62));
+  const key = new THREE.DirectionalLight(0xfff0d8, 2.15);
+  key.position.set(8.5, 11.5, 5.2);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   const sc = key.shadow.camera;
   sc.left = -13; sc.right = 13; sc.top = 13; sc.bottom = -13; sc.near = 1; sc.far = 45;
-  key.shadow.bias = -0.0006;
-  key.shadow.normalBias = 0.02;
+  key.shadow.bias = -0.0005;
+  key.shadow.normalBias = 0.015;
+  key.shadow.radius = 2.6;
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x9fb6d6, 0.85);
+  const rim = new THREE.DirectionalLight(0x8fa8cc, 0.5);
   rim.position.set(-9, 6.5, -7.5);
   scene.add(rim);
+  const bounce = new THREE.DirectionalLight(0xffe7c4, 0.22);
+  bounce.position.set(-4, 2, 9);
+  scene.add(bounce);
 
   /* shadow catcher */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShadowMaterial({ opacity: 0.34 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShadowMaterial({ opacity: 0.5 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -SLAB_H - 0.001;
   floor.receiveShadow = true;
@@ -76,8 +80,8 @@ export function createPlate(canvas, opts = {}) {
 
   const matPaperSide = new THREE.MeshStandardMaterial({ color: 0xeae3d6, roughness: 0.88, metalness: 0 });
   const matPaperUnder = new THREE.MeshStandardMaterial({ color: 0xd8d0c1, roughness: 0.95, metalness: 0 });
-  const matWall = new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: 0.72, metalness: 0.02 });
-  const matWallLoft = new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: 0.72, metalness: 0.02, transparent: true, opacity: 0.94 });
+  const matWall = new THREE.MeshStandardMaterial({ color: 0xfbf6ec, roughness: 0.66, metalness: 0.02 });
+  const matWallLoft = new THREE.MeshStandardMaterial({ color: 0xfbf6ec, roughness: 0.66, metalness: 0.02, transparent: true, opacity: 0.94 });
 
   /* ------------------------------------------------------------- geometry */
   function buildLevel(entry, cell, isLoft) {
@@ -86,7 +90,7 @@ export function createPlate(canvas, opts = {}) {
     const grp = new THREE.Group();
     grp.userData.size = { w, d };
 
-    const top = new THREE.MeshStandardMaterial({ map: texFor(entry.img), roughness: 0.93, metalness: 0 });
+    const top = new THREE.MeshStandardMaterial({ map: texFor(entry.img), color: 0xf4ecdd, roughness: 0.95, metalness: 0 });
     const slab = new THREE.Mesh(
       new THREE.BoxGeometry(w, SLAB_H, d),
       [matPaperSide, matPaperSide, top, matPaperUnder, matPaperSide, matPaperSide]
