@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=24';
-import { createPlate } from './plate.js?v=24';
+import { createScene } from './exterior.js?v=25';
+import { createPlate } from './plate.js?v=25';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -142,11 +142,13 @@ function openTap(f) {
   tpSub.textContent = `매각 가능 ${s.count}실 · ${typeList(s.types, 4)}`;
   tpPrice.textContent = s.pMin === s.pMax ? eokShort(s.pMin) : `${(s.pMin / 1e8).toFixed(1)} – ${eokShort(s.pMax)}`;
   tpArea.textContent = s.exMin === s.exMax ? `${s.exMin.toFixed(1)}㎡` : `${s.exMin.toFixed(1)} – ${s.exMax.toFixed(1)}㎡`;
+  app.dataset.tap = '1';
   tapcard.hidden = false;
   requestAnimationFrame(() => tapcard.classList.add('on'));
   tip.classList.remove('on');
 }
 function closeTap() {
+  app.dataset.tap = '';
   tapcard.classList.remove('on');
   setTimeout(() => { if (!tapcard.classList.contains('on')) tapcard.hidden = true; }, 380);
 }
@@ -534,7 +536,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   try {
-    const res = await fetch('./assets/iso/plans.json?v=24');
+    const res = await fetch('./assets/iso/plans.json?v=25');
     plans = await res.json();
   } catch (err) {
     console.error('plans.json load failed', err);

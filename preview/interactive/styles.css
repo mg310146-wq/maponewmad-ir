@@ -382,8 +382,10 @@ img,canvas{display:block}
   .typebar{left:var(--pad);right:var(--pad);bottom:auto;top:calc(68svh - 40px);max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .typebar::-webkit-scrollbar{display:none}
   .typebar button{flex:0 0 auto;min-width:42px;padding:5px 8px 4px}
-  .plan-tools{left:var(--pad);bottom:auto;top:calc(68svh + 12px)}
-  #app[data-step="2"] .steps,#app[data-step="3"] .steps{bottom:120px}
+  .plan-tools{left:var(--pad);bottom:auto;top:auto;bottom:146px}
+  #app[data-step="2"] .steps{bottom:148px}
+  #app[data-tap="1"] .steps{opacity:0;pointer-events:none}
+  #app[data-tap="1"] .hero{opacity:0}
   .drag-hint{display:none}
   .pin span{display:none}
   .pin{padding:6px}
@@ -395,7 +397,7 @@ img,canvas{display:block}
     border-radius:18px 18px 0 0;padding:0 16px 16px;
     transform:translateY(calc(100% - 0px));
   }
-  .drawer.on{transform:translateY(calc(100% - 104px))}
+  .drawer.on{transform:translateY(calc(100% - 132px))}
   .drawer.on.expanded{transform:none}
   .drawer-grip{display:block;width:100%;height:26px;position:relative}
   .drawer-grip span{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:38px;height:3px;border-radius:2px;background:rgba(255,255,255,.24)}
@@ -412,6 +414,7 @@ img,canvas{display:block}
   .int-chips button{flex:0 0 auto;padding:8px 11px;font-size:10.5px}
   .int-chips button span{display:none}
   .int-foot{left:var(--pad);right:var(--pad);bottom:116px;justify-content:space-between}
+  #app[data-step="3"] .drawer.on{transform:translateY(calc(100% - 104px))}
   .int-note{font-size:7px;text-align:right;max-width:58%}
   .top{height:52px}
   .top .cta{padding:6px 12px;font-size:10px}
