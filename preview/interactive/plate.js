@@ -277,6 +277,20 @@ export function createPlate(canvas, opts = {}) {
   controls.addEventListener('start', () => { controls.autoRotate = false; entranceFrom = null; });
 
   /* ----------------------------------------------------------------- api */
+  window.__plate = {
+    get info() {
+      return {
+        running, type, level, cell,
+        children: model.children.length,
+        f1: !!f1, loft: !!loft,
+        cam: camera.position.toArray().map((n) => +n.toFixed(2)),
+        target: controls.target.toArray().map((n) => +n.toFixed(2)),
+        obj: pinsWorld.length,
+        info: renderer.info.render,
+        size: [renderer.domElement.width, renderer.domElement.height]
+      };
+    }
+  };
   return {
     setModel(t, pinList) {
       type = t;
