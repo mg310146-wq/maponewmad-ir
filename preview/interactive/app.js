@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=42';
-import { createPlate } from './plate.js?v=42';
+import { createScene } from './exterior.js?v=43';
+import { createPlate } from './plate.js?v=43';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -313,6 +313,7 @@ function enterPlan() {
   planSub.textContent = summaryLine(f, cur, total);
   renderTypebar(types);
   updateModel(cur.key);
+  if (flat) applyFlatView();
   renderDrawer(f);
   if (!drawer.classList.contains('on') && !isPhone()) drawer.classList.add('on');
   if (pendingSpace) { const sp = pendingSpace; pendingSpace = null; setTimeout(() => openInterior(sp), 650); }
@@ -369,11 +370,30 @@ function updateModel(key) {
 }
 
 let flat = false;
+const planSheet = $('#planSheet'), planSheetImg = $('#planSheetImg'), planSheetCap = $('#planSheetCap');
+
+function sheetFor() {
+  const entry = plans && plans[inUseKey];
+  if (!entry) return;
+  const lv = state.level === 'loft' && entry.loft ? 'loft' : 'f1';
+  if (!entry[lv]) return;
+  planSheetImg.src = `./assets/iso/${entry[lv].img}`;
+  planSheetCap.textContent = `${state.type} 타입 · ${lv === 'loft' ? '다락 층' : '1층'} · 정본 도면`;
+}
+
+function applyFlatView() {
+  planSheet.classList.toggle('on', flat);
+  planSheet.setAttribute('aria-hidden', flat ? 'false' : 'true');
+  $('#glPlan').style.opacity = flat ? '.12' : '1';
+  $('#pinLayer').style.opacity = flat ? '0' : '1';
+  $('#flatBtn').textContent = flat ? '모형으로 보기' : '도면으로 보기';
+  if (flat) sheetFor();
+}
+
 $('#flatBtn').addEventListener('click', () => {
   flat = !flat;
-  $('#flatBtn').textContent = flat ? '모형으로 보기' : '도면으로 보기';
-  if (plate) plate.setFlat(flat);
-  say(flat ? '도면으로 보기' : '3D 모형으로 보기');
+  applyFlatView();
+  say(flat ? '정본 도면으로 보기' : '3D 모형으로 보기');
 });
 
 $('#planBack').addEventListener('click', () => { setStep(1); setMode('tower'); });
@@ -382,6 +402,7 @@ $$('.seg-toggle button').forEach((b) => {
     state.level = b.dataset.level;
     $$('.seg-toggle button').forEach((x) => x.classList.toggle('on', x === b));
     if (plate) plate.setLevel(state.level);
+    if (flat) sheetFor();
     say(state.level === 'loft' ? '다락 층' : '1층');
   });
 });
@@ -579,7 +600,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   /* the massing drawings load in parallel so the 3D stage can appear at once */
-  const plansPromise = fetch('./assets/iso/plans.json?v=42').then((r) => r.json()).catch((err) => {
+  const plansPromise = fetch('./assets/iso/plans.json?v=43').then((r) => r.json()).catch((err) => {
     console.error('plans.json load failed', err);
     return {};
   });
