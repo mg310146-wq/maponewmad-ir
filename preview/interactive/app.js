@@ -1,7 +1,7 @@
 /* Mapo Newmad — interactive showcase controller
    01 exterior tower → 02 3D cutaway section → 03 interior + unit register */
-import { createScene } from './exterior.js?v=9';
-import { createPlate } from './plate.js?v=9';
+import { createScene } from './exterior.js?v=10';
+import { createPlate } from './plate.js?v=10';
 
 const N = window.NM;
 const $ = (s, r = document) => r.querySelector(s);
@@ -321,6 +321,14 @@ function updateModel(key) {
   if (state.step === 2) plate.start();
 }
 
+let flat = false;
+$('#flatBtn').addEventListener('click', () => {
+  flat = !flat;
+  $('#flatBtn').textContent = flat ? '모형으로 보기' : '도면으로 보기';
+  if (plate) plate.setFlat(flat);
+  say(flat ? '도면으로 보기' : '3D 모형으로 보기');
+});
+
 $('#planBack').addEventListener('click', () => { if (ext) ext.resetView(); setStep(1); });
 $$('.seg-toggle button').forEach((b) => {
   b.addEventListener('click', () => {
@@ -358,7 +366,7 @@ function showSpace(id) {
   clear.classList.remove('on');
   intFlip = !intFlip;
   intTitle.textContent = s.label;
-  intSub.innerHTML = `${s.sub} · <span id="intType">${state.type} TYPE</span>`;
+  intSub.innerHTML = `${s.sub} · <span id="intType">${(state.unit && state.unit.ty) || state.type} TYPE${state.unit ? ` · ${state.unit.u}호` : ''}</span>`;
   renderChips();
   say(`${s.label} 내부`);
 }
@@ -407,7 +415,9 @@ function renderDrawer(f) {
       if (state.step === 2 && isPhone()) drawer.classList.add('expanded');
     }
   }));
-  if (arr.length) selectUnit(arr.find((u) => u.u === (state.unit && state.unit.u)) || arr[0], { scroll: false });
+  const keep = arr.find((u) => u.u === (state.unit && state.unit.u));
+  const same = arr.find((u) => u.ty === state.type);
+  if (arr.length) selectUnit(keep && keep.ty === state.type ? keep : (same || arr[0]), { scroll: false });
 }
 
 let inUseKey = null;
@@ -428,7 +438,8 @@ function selectUnit(u, { scroll = true } = {}) {
   $$('#uList button').forEach((b) => b.classList.toggle('on', b.dataset.u === u.u));
   uMail.href = mailto(u);
   if (state.step === 3) {
-    intSub.innerHTML = `${(SPACES.find((s) => s.id === state.space) || SPACES[0]).sub} · <span id="intType">${u.ty} TYPE</span>`;
+    const sp = SPACES.find((s) => s.id === state.space) || SPACES[0];
+    intSub.innerHTML = `${sp.sub} · <span id="intType">${u.ty} TYPE · ${u.u}호</span>`;
   }
   $$('#steps button').forEach((b) => { if (Number(b.dataset.step) === 3) b.disabled = false; });
   if (scroll && !isPhone()) {
@@ -521,7 +532,7 @@ $('#moodBtn').addEventListener('click', () => {
 /* ================================================================== BOOT */
 async function boot() {
   try {
-    const res = await fetch('./assets/iso/plans.json?v=9');
+    const res = await fetch('./assets/iso/plans.json?v=10');
     plans = await res.json();
   } catch (err) {
     console.error('plans.json load failed', err);

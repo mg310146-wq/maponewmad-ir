@@ -10,7 +10,7 @@
 <meta property="og:title" content="마포 뉴매드 · 인터랙티브 쇼케이스">
 <meta property="og:description" content="층을 눌러 들어가, 3D 단면 평면과 한강을 마주한 내부까지.">
 <link rel="preload" href="../assets/img/duplex.jpg" as="image">
-<link rel="stylesheet" href="./styles.css?v=9">
+<link rel="stylesheet" href="./styles.css?v=10">
 </head>
 <body>
 
@@ -97,6 +97,7 @@
         <button data-level="f1" class="on">1F</button>
         <button data-level="both">+ 다락</button>
       </div>
+      <button class="ghost-btn" id="flatBtn">도면으로 보기</button>
       <button class="ghost-btn" id="planBack">← 외관</button>
       <span class="drag-hint">드래그 회전 · 휠 확대</span>
     </div>
@@ -183,7 +184,7 @@
   <p class="sr" role="status" id="live" aria-live="polite"></p>
 </div>
 
-<script src="../assets/data.js?v=9"></script>
+<script src="../assets/data.js?v=10"></script>
 <script>
 /* console error collector (QA) */
 window.__errs = [];
@@ -193,6 +194,6 @@ addEventListener('unhandledrejection', (e) => { (window.__errs = window.__errs |
 <script type="importmap">
 { "imports": { "three": "../3d/vendor/three.module.js" } }
 </script>
-<script type="module" src="./app.js?v=9"></script>
+<script type="module" src="./app.js?v=10"></script>
 </body>
 </html>

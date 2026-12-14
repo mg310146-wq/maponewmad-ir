@@ -57,7 +57,7 @@ export function createPlate(canvas, opts = {}) {
   scene.add(bounce);
 
   /* shadow catcher */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShadowMaterial({ opacity: 0.5 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.ShadowMaterial({ opacity: 0.4 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -SLAB_H - 0.001;
   floor.receiveShadow = true;
@@ -90,7 +90,7 @@ export function createPlate(canvas, opts = {}) {
     const grp = new THREE.Group();
     grp.userData.size = { w, d };
 
-    const top = new THREE.MeshStandardMaterial({ map: texFor(entry.img), color: 0xf4ecdd, roughness: 0.95, metalness: 0 });
+    const top = new THREE.MeshStandardMaterial({ map: texFor(entry.img), color: 0xf8f1e3, roughness: 0.95, metalness: 0 });
     const slab = new THREE.Mesh(
       new THREE.BoxGeometry(w, SLAB_H, d),
       [matPaperSide, matPaperSide, top, matPaperUnder, matPaperSide, matPaperSide]
@@ -113,6 +113,7 @@ export function createPlate(canvas, opts = {}) {
       const walls = new THREE.Mesh(mergeGeometries(parts, false), isLoft ? matWallLoft : matWall);
       walls.castShadow = true;
       walls.receiveShadow = true;
+      walls.userData.walls = true;
       grp.add(walls);
     }
     return grp;
@@ -204,6 +205,32 @@ export function createPlate(canvas, opts = {}) {
   }
 
   /* --------------------------------------------------------------- camera */
+  let flat = false;
+  function applyFlat() {
+    for (const grp of [f1, loft]) {
+      if (!grp) continue;
+      grp.traverse((o) => {
+        if (o.isMesh && o.userData.walls) {
+          o.scale.y = flat ? 0.08 : 1;
+          o.castShadow = !flat;
+        }
+      });
+    }
+    if (flat) {
+      controls.autoRotate = false;
+      camera.position.set(0, 24, 0.02);
+      controls.target.set(0, 0, 0);
+      camera.up.set(0, 0, -1);
+    } else {
+      camera.up.set(0, 1, 0);
+      fitCamera(false);
+    }
+    camera.lookAt(0, 0, 0);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  function setFlat(v) { flat = !!v; applyFlat(); }
+
   let fitted = { dist: 22, y: 10 };
   function fitCamera(entrance) {
     const size = Math.max(SPAN, SPAN * 0.9);
@@ -310,7 +337,8 @@ export function createPlate(canvas, opts = {}) {
       setPins(pins);
       computePinWorlds(opts.plans[type]);
     },
-    setLevel(lv) { level = lv; applyLevel(); fitCamera(false); renderer.render(scene, camera); },
+    setLevel(lv) { level = lv; applyLevel(); if (flat) applyFlat(); else fitCamera(false); renderer.render(scene, camera); },
+    setFlat,
     pinsFromPins(list) { pins = list; computePinWorlds(opts.plans[type]); },
     start() {
       if (running) return;
