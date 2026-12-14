@@ -490,7 +490,8 @@ export function createScene(canvas, opts = {}) {
 
   /* the plaza plane sits at y=0 and hides the river mesh below it, so the
      stretch of water the site view looks across is drawn just above it */
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 360), matRiver);
+  const matWater = new THREE.MeshStandardMaterial({ color: 0x0f1a21, roughness: 0.34, metalness: 0.82, envMapIntensity: 1.7 });
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 360), matWater);
   water.rotation.x = -Math.PI / 2;
   water.position.set(0, 0.03, -270);
   scene.add(water);
@@ -612,7 +613,8 @@ export function createScene(canvas, opts = {}) {
     matGround.color.copy(siteLook ? new THREE.Color(0x131417) : cur.ground);
     matCityLights.opacity = siteLook ? Math.max(0.55, cur.city || 0) : (cur.city || 0);
     matRiver.color.copy(siteLook ? new THREE.Color(0x101b23) : cur.river);
-    matRiver.envMapIntensity = siteLook ? 2.6 : 1.5;
+    matRiver.envMapIntensity = siteLook ? 2.2 : 1.5;
+    matRoad.color.set(siteLook ? 0x3b3e43 : 0x25272b);
   }
 
   /* mood */
@@ -727,8 +729,8 @@ export function createScene(canvas, opts = {}) {
 
   /* ---- site / city context ------------------------------------------- */
   const CITY_VIEW = {
-    pos: new THREE.Vector3(214, 152, -436).multiplyScalar(isMobile ? 1.22 : 1),
-    target: new THREE.Vector3(8, 40, -12)
+    pos: new THREE.Vector3(268, 236, -566).multiplyScalar(isMobile ? 1.2 : 1),
+    target: new THREE.Vector3(4, 18, -70)
   };
   function cityView(done) {
     hl.visible = false; hlEdges.visible = false; activeFloorGroup = null;
