@@ -17,7 +17,7 @@
 <div id="app" data-step="1">
 
   <!-- ============================================================ exterior -->
-  <div class="stage stage-ext" id="stageExt">
+  <div class="stage stage-ext on" id="stageExt">
     <canvas id="glExt" aria-label="마포 뉴매드 외관 타워. 마우스를 층에 올리거나 층을 눌러 열람합니다."></canvas>
     <div class="ext-grain" aria-hidden="true"></div>
 
@@ -184,6 +184,12 @@
 </div>
 
 <script src="../assets/data.js"></script>
+<script>
+/* console error collector (QA) */
+window.__errs = [];
+addEventListener('error', (e) => { (window.__errs = window.__errs || []).push(String((e && (e.message || e.error)) || e)); });
+addEventListener('unhandledrejection', (e) => { (window.__errs = window.__errs || []).push('rejection: ' + (e.reason && e.reason.message ? e.reason.message : e.reason)); });
+</script>
 <script type="importmap">
 { "imports": { "three": "../3d/vendor/three.module.js" } }
 </script>

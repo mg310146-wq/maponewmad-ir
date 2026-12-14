@@ -539,6 +539,8 @@ async function boot() {
     stages[1].style.background = 'url(../assets/img/aerial.jpg) center/cover no-repeat';
   }
 
+  setStep(1);
+
   // deep link: #u=1201 / #f=12 / #t=A
   const h = new URLSearchParams(location.hash.replace(/^#/, ''));
   if (h.get('f') || h.get('u')) {
