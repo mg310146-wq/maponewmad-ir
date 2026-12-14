@@ -178,6 +178,7 @@ export function createPlate(canvas, opts = {}) {
     applyLevel();
     computePinWorlds(entry);
     fitCamera(true);
+    if (flat) applyFlat();
     renderer.render(scene, camera);
   }
 
@@ -218,15 +219,17 @@ export function createPlate(canvas, opts = {}) {
     }
     if (flat) {
       controls.autoRotate = false;
-      camera.position.set(0, 24, 0.02);
+      controls.enabled = false;
+      camera.up.set(0, 1, 0);
+      camera.position.set(0, 25, 0.001);
       controls.target.set(0, 0, 0);
-      camera.up.set(0, 0, -1);
+      camera.lookAt(0, 0, 0);
     } else {
+      controls.enabled = true;
+      controls.autoRotate = true;
       camera.up.set(0, 1, 0);
       fitCamera(false);
     }
-    camera.lookAt(0, 0, 0);
-    controls.update();
     renderer.render(scene, camera);
   }
   function setFlat(v) { flat = !!v; applyFlat(); }
