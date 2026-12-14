@@ -81,7 +81,7 @@ export function createPlate(canvas, opts = {}) {
   const matPaperSide = new THREE.MeshStandardMaterial({ color: 0xeae3d6, roughness: 0.88, metalness: 0 });
   const matPaperUnder = new THREE.MeshStandardMaterial({ color: 0xd8d0c1, roughness: 0.95, metalness: 0 });
   const matWall = new THREE.MeshStandardMaterial({ color: 0xfbf6ec, roughness: 0.66, metalness: 0.02 });
-  const matWallLoft = new THREE.MeshStandardMaterial({ color: 0xfbf6ec, roughness: 0.66, metalness: 0.02, transparent: true, opacity: 0.94 });
+  const matWallLoft = new THREE.MeshStandardMaterial({ color: 0xfbf6ec, roughness: 0.66, metalness: 0.02, transparent: true, opacity: 0.72, depthWrite: false });
 
   /* ------------------------------------------------------------- geometry */
   function buildLevel(entry, cell, isLoft) {
@@ -90,10 +90,16 @@ export function createPlate(canvas, opts = {}) {
     const grp = new THREE.Group();
     grp.userData.size = { w, d };
 
-    const top = new THREE.MeshStandardMaterial({ map: texFor(entry.img), color: 0xf8f1e3, roughness: 0.95, metalness: 0 });
+    const top = new THREE.MeshStandardMaterial({
+      map: texFor(entry.img), color: 0xf8f1e3, roughness: 0.95, metalness: 0,
+      transparent: isLoft, opacity: isLoft ? 0.55 : 1, depthWrite: !isLoft
+    });
+    const sideMat = isLoft
+      ? new THREE.MeshStandardMaterial({ color: 0xefe7d8, roughness: 0.9, transparent: true, opacity: 0.5, depthWrite: false })
+      : matPaperSide;
     const slab = new THREE.Mesh(
       new THREE.BoxGeometry(w, SLAB_H, d),
-      [matPaperSide, matPaperSide, top, matPaperUnder, matPaperSide, matPaperSide]
+      [sideMat, sideMat, top, sideMat, sideMat, sideMat]
     );
     slab.position.y = -SLAB_H / 2;
     slab.receiveShadow = true;
@@ -102,7 +108,7 @@ export function createPlate(canvas, opts = {}) {
 
     if (rows && rows.length) {
       const parts = [];
-      const pad = cell * 0.10;
+      const pad = cell * 0.03;
       for (const [r, c, len] of rows) {
         const bw = len * cell + pad;
         const bd = cell + pad * 2;
@@ -237,8 +243,8 @@ export function createPlate(canvas, opts = {}) {
 
   let fitted = { dist: 22, y: 10 };
   function fitCamera(entrance) {
-    const size = Math.max(SPAN, SPAN * 0.9);
-    const dist = (size * 0.92) / Math.tan((camera.fov * Math.PI) / 360) * 0.62;
+    const size = SPAN * (level === 'both' ? 1.12 : 1.0);
+    const dist = (size * 0.92) / Math.tan((camera.fov * Math.PI) / 360) * 0.80;
     const polar = 0.78;   // ~45° from vertical
     const az = 0.72;
     const ty = level === 'both' ? loftY * 0.5 + 0.2 : 0.3;
