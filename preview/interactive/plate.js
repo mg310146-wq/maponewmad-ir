@@ -220,10 +220,11 @@ export function createPlate(canvas, opts = {}) {
     if (flat) {
       controls.autoRotate = false;
       controls.enabled = false;
-      camera.up.set(0, 1, 0);
-      camera.position.set(0, 25, 0.001);
+      camera.up.set(0, 0, -1);
+      camera.position.set(0, 25, 0);
       controls.target.set(0, 0, 0);
       camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
     } else {
       controls.enabled = true;
       controls.autoRotate = true;
