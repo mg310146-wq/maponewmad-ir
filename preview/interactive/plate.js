@@ -282,6 +282,12 @@ export function createPlate(canvas, opts = {}) {
 
   /* ----------------------------------------------------------------- api */
   window.__plate = {
+    topView() {
+      camera.position.set(0.001, 26, 0.001);
+      controls.target.set(0, 0, 0);
+      controls.update();
+      renderer.render(scene, camera);
+    },
     get info() {
       return {
         running, type, level, cell,
